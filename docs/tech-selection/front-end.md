@@ -7,8 +7,8 @@
 | **Responsables** | Arthur (rôle C, client web) ; Léo pour la partie mobile (rôle D) |
 | **Date** | 30/11/2026 |
 | **Choix web** | **React, en application cliente pure** |
-| **Choix mobile** | À trancher après l'exploration du 01/12/2026 ([section 7](#7-client-mobile)) |
-| **Statut** | **Brouillon préparé pour Arthur et Léo, à relire et à corriger par eux.** Choix à confirmer avec le reste de la stack (P-08) |
+| **Choix mobile** | **React Native en premier essai, Kotlin natif en repli** ; confirmé après l'exploration du 01/12/2026 ([section 7](#7-client-mobile)) |
+| **Statut** | Choix **validés par l'équipe le 30/11/2026** (P-08). Texte préparé pour Arthur et Léo, **à relire et à corriger par eux** |
 | **Preuve pratique** | Explorations de code du 01/12/2026 (M-C1, M-D1) |
 | **À compléter** | L'expérience de l'équipe sur chaque option |
 
@@ -136,6 +136,8 @@ Le client mobile a un périmètre réduit : connexion, liste des workflows, acti
 | **Internationalisation** | Mécanisme du système | Mécanisme du framework | Bibliothèque partageable avec le web |
 | **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
 
+**Décision du 30/11/2026 (P-08).** React Native est exploré en premier, parce qu'il garde le même langage que le serveur et le web : Léo écrit aussi du code serveur. Kotlin natif est l'option de repli, pour sa chaîne de build plus courte.
+
 **Critère de décision.** La question d'architecture de Léo porte sur ce point : celle des trois options qui produit un APK installable depuis un clone neuf, de façon fiable et en un temps acceptable, l'emporte. À temps de build comparable, le langage partagé départage.
 
 ---
@@ -144,4 +146,4 @@ Le client mobile a un périmètre réduit : connexion, liste des workflows, acti
 
 - La comparaison repose sur les caractéristiques des options, pas sur un essai des trois : seule l'option retenue est explorée en code.
 - L'expérience de l'équipe reste à renseigner, et peut inverser le choix.
-- Le choix mobile n'est pas fait.
+- Le choix mobile est provisoire : il dépend de l'exploration du 01/12/2026.

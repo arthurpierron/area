@@ -278,7 +278,10 @@ Les attendus détaillés de chaque jalon sont en [section 7](#7-jalons-et-deadli
 | Cible de déploiement | VPS exécutant le même Docker Compose qu'en local, derrière un proxy HTTPS. Fournisseur **à confirmer** |
 | Gestion de projet | Kanban sur GitHub Project, en itérations d'une semaine |
 | Hébergement du dépôt | GitHub. Outil d'intégration continue **à confirmer** |
-| Stack (back-end, web, mobile, persistance) | **À confirmer** : tranchée le 30/11/2026 en fin de journée (tâche P-08 de [PLANNING.md](PLANNING.md)) |
+| Back-end | Node.js avec TypeScript. Framework **à confirmer** après l'exploration du 01/12/2026 ([document de sélection](../docs/tech-selection/back-end.md)) |
+| Client web | React, en application cliente pure ([document de sélection](../docs/tech-selection/front-end.md)) |
+| Client mobile | React Native en premier essai, Kotlin natif en repli. **À confirmer** après l'exploration du 01/12/2026 |
+| Persistance | PostgreSQL ([document de sélection](../docs/tech-selection/persistance.md)) |
 
 ### 4.3 Choix libres encore ouverts
 
@@ -948,7 +951,7 @@ docs/
 | 2 | Date du jalon 3 et format de la soutenance. | Pédagogie |
 | 3 | Dates des soutenances et points de suivi hors sujet. | Pédagogie |
 | 4 | Barème et pondération de l'évaluation. | Pédagogie |
-| 5 | Choix techniques déjà arrêtés : stack, hébergement, outils. | Équipe |
+| 5 | ~~Choix techniques déjà arrêtés : stack, hébergement, outils.~~ Voir la [section 4.2](#42-choix-déjà-arrêtés-par-léquipe). Restent : framework back-end, technologie mobile, outil de CI, fournisseur du VPS. | Équipe |
 | 6 | ~~Hébergeur du dépôt~~ : GitHub. Outil de CI : encore à confirmer. | Équipe |
 | 7 | ~~Cible de déploiement.~~ VPS avec Docker Compose, décidé le 30/11/2026. Fournisseur encore à confirmer. | Équipe |
 | 8 | ~~Méthode de gestion de projet et outil de suivi.~~ Kanban sur GitHub Project, décidé le 30/11/2026. | Équipe |
@@ -961,7 +964,7 @@ docs/
 | # | Décision | Échéance conseillée [P] |
 |---|---|---|
 | 12 | ~~Validation de la sélection de features ([section 5.3](#53-synthèse-de-la-sélection)).~~ Fait le 30/11/2026. Sa justification d'apprentissage est en brouillon, à relire par chaque membre. | Jalon 1 |
-| 13 | Stack back-end, front-end, persistance et client mobile. | Jalon 1 |
+| 13 | ~~Stack back-end, front-end, persistance et client mobile.~~ Décidé le 30/11/2026 : Node.js avec TypeScript, React, PostgreSQL ; mobile en React Native, à confirmer le 01/12/2026. | Jalon 1 |
 | 14 | ~~Liste des services, Actions et REActions, avec le cas d'usage réel de chacun.~~ Fait le 30/11/2026 : [liste-areas.md](../docs/planning/liste-areas.md). | Jalon 1 |
 | 15 | ~~Fournisseur d'identité OIDC.~~ Google, décidé le 30/11/2026. | Jalon 1 |
 | 16 | ~~Les deux langues supportées.~~ Français et anglais, décidé le 30/11/2026. | Jalon 1 |

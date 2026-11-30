@@ -7,7 +7,7 @@
 | **Responsable** | Thomas (rôle B, authentification, services et hooks) |
 | **Date** | 30/11/2026 |
 | **Choix** | **Node.js avec TypeScript** |
-| **Statut** | **Brouillon préparé pour Thomas, à relire et à corriger par lui.** Choix à confirmer avec le reste de la stack (P-08) |
+| **Statut** | Choix **validé par l'équipe le 30/11/2026** (P-08). Texte préparé pour Thomas, **à relire et à corriger par lui** |
 | **Preuve pratique** | Exploration de code du 01/12/2026 (M-B1) : voir la [section 6](#6-preuve-pratique) |
 | **À compléter** | L'expérience de l'équipe sur chaque option ; le framework retenu ([section 4](#4-choix)) |
 

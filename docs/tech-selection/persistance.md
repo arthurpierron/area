@@ -7,7 +7,7 @@
 | **Auteur** | Gabin (rôle A, moteur de workflows) |
 | **Date** | 30/11/2026 |
 | **Choix** | **PostgreSQL** |
-| **Statut** | Proposé ; à confirmer avec le reste de la stack le 30/11/2026 (P-08) |
+| **Statut** | **Validé par l'équipe le 30/11/2026** (P-08) |
 | **Preuve pratique** | Exploration de code du 01/12/2026 (M-A1) : voir la [section 6](#6-preuve-pratique) |
 | **À compléter** | L'expérience de l'équipe sur chaque option ([section 3](#3-comparaison)) |
 
