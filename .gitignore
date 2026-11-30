@@ -1,1 +1,12 @@
+# PDF du sujet : non redistribués
 /ressources/subject
+
+# Secrets : seul .env.example est versionné
+.env
+.env.*
+!.env.example
+
+# Fichiers des systèmes et des éditeurs
+.DS_Store
+Thumbs.db
+.idea/
