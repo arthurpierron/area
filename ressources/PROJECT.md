@@ -160,7 +160,7 @@
 - **[S]** La stack livrée rend le serveur et le client web joignables en local et **produit une application Android installable**. La documentation indique les commandes ainsi que les endpoints et artefacts obtenus.
 - **[S]** Jalon MVP : un produit déployable de façon reproductible.
 - **[S]** Jalon final : les automatisations déploient le produit **sans étape manuelle**.
-- **À confirmer** : la cible de déploiement (hébergement), que le sujet ne précise pas.
+- **[E]** Cible de déploiement décidée le 30/11/2026 : un VPS exécutant le même Docker Compose qu'en local, derrière un proxy HTTPS. Le fournisseur du VPS reste **à confirmer**.
 
 ### 3.8 Quotas de livraison
 
@@ -267,7 +267,18 @@ Les attendus détaillés de chaque jalon sont en [section 7](#7-jalons-et-deadli
 
 ### 4.2 Choix déjà arrêtés par l'équipe
 
-**À confirmer.** Aucun choix technique (stack, hébergement, outils) n'a été communiqué à la rédaction de ce document.
+**[E]** Décisions prises par l'équipe le 30/11/2026. Le détail des services, de leurs Actions et REActions et des AREA planifiées est dans [liste-areas.md](../docs/planning/liste-areas.md).
+
+| Sujet | Décision |
+|---|---|
+| Services | GitHub, Telegram, Gmail, Notion, Discord |
+| Services exigeant OAuth2 | GitHub, Gmail, Notion (3 sur 5) |
+| Fournisseur OIDC | Google |
+| Langues | Français et anglais |
+| Cible de déploiement | VPS exécutant le même Docker Compose qu'en local, derrière un proxy HTTPS. Fournisseur **à confirmer** |
+| Gestion de projet | Kanban sur GitHub Project, en itérations d'une semaine |
+| Hébergement du dépôt | GitHub. Outil d'intégration continue **à confirmer** |
+| Stack (back-end, web, mobile, persistance) | **À confirmer** : tranchée le 30/11/2026 en fin de journée (tâche P-08 de [PLANNING.md](PLANNING.md)) |
 
 ### 4.3 Choix libres encore ouverts
 
@@ -314,15 +325,15 @@ Point à vérifier dans tous les cas : la production de l'APK **depuis Docker Co
 | Sujet | Options | Remarques |
 |---|---|---|
 | Détection des Actions (hooks) | Interrogation périodique (polling), webhooks fournis par les services, ou combinaison des deux. | Décision d'architecture à documenter [S]. Le polling fonctionne partout mais impose de gérer la déduplication et les quotas d'API ; les webhooks sont immédiats mais exigent un serveur joignable depuis l'extérieur. |
-| Intégration continue | Dépend de l'hébergeur du dépôt. | **À confirmer** : hébergeur du dépôt. |
-| Hébergement du déploiement | VPS avec Docker Compose, plateforme gérée, machine de l'école. | **À confirmer**. Le déploiement doit être automatisé au jalon final [S]. |
+| Intégration continue | Dépend de l'hébergeur du dépôt. | Dépôt hébergé sur GitHub **[E]**. Outil **à confirmer**. |
+| Hébergement du déploiement | VPS avec Docker Compose, plateforme gérée, machine de l'école. | **[E]** VPS avec Docker Compose, décidé le 30/11/2026 ; fournisseur à confirmer. Le déploiement doit être automatisé au jalon final [S]. |
 | Fournisseur de modèle (AI-NODE) | API hébergée d'un fournisseur, ou modèle local (par exemple via Ollama). | L'API hébergée est plus simple et plus performante mais payante et envoie des données à l'extérieur ; le modèle local est gratuit et privé mais exige des ressources machine. L'abstraction exigée par AI-NODE permet de changer. |
 | Transcription et lecture d'image (AI-MULTIMODAL) | Modèle de transcription (type Whisper), OCR (type Tesseract), ou modèle multimodal hébergé. | Le sujet demande un son **ou** une image. Limites de taille et de durée à fixer. |
 | Scan des dépendances (SEC-DEPS) | Outil natif du gestionnaire de paquets, scanner dédié (type Trivy, OWASP Dependency-Check), service de l'hébergeur du dépôt. | Doit couvrir le serveur et les deux clients. |
 | Scan des secrets (SYS-SECRETS) | Scanner dédié (type Gitleaks, TruffleHog). | Doit couvrir le contenu courant **et l'historique**. |
 | Audit d'accessibilité | Web : axe, Lighthouse, test au clavier et au lecteur d'écran. Android : Accessibility Scanner, TalkBack. | Le rapport doit nommer l'outil et les écrans mesurés [S]. |
-| Langues | Deux langues au minimum. | **À confirmer** : lesquelles. |
-| Gestion de projet | Méthode et outils à présenter au jalon 1 [S]. | **À confirmer**. |
+| Langues | Deux langues au minimum. | **[E]** Français et anglais, décidé le 30/11/2026. |
+| Gestion de projet | Méthode et outils à présenter au jalon 1 [S]. | **[E]** Kanban sur GitHub Project, en itérations d'une semaine, décidé le 30/11/2026. |
 
 ---
 
@@ -898,9 +909,9 @@ docs/
 
 | Besoin | Outil | Statut |
 |---|---|---|
-| Hébergement du dépôt et CI | À confirmer | À confirmer |
-| Suivi des tâches (tableau, assignation, dépendances, échéances) | À confirmer | À confirmer : exigé au jalon 1 [S] |
-| Méthode de gestion de projet | À confirmer | À confirmer : exigée au jalon 1 [S] |
+| Hébergement du dépôt et CI | GitHub ; outil de CI à confirmer | [E] pour le dépôt |
+| Suivi des tâches (tableau, assignation, dépendances, échéances) | GitHub Project | [E] décidé le 30/11/2026 |
+| Méthode de gestion de projet | Kanban, en itérations d'une semaine | [E] décidé le 30/11/2026 |
 | Communication d'équipe | À confirmer | À confirmer |
 | Rythme des points d'équipe | Proposition : un point hebdomadaire et une revue avant chaque jalon | [P] |
 
@@ -938,9 +949,9 @@ docs/
 | 3 | Dates des soutenances et points de suivi hors sujet. | Pédagogie |
 | 4 | Barème et pondération de l'évaluation. | Pédagogie |
 | 5 | Choix techniques déjà arrêtés : stack, hébergement, outils. | Équipe |
-| 6 | Hébergeur du dépôt et outil de CI. | Équipe |
-| 7 | Cible de déploiement. | Équipe |
-| 8 | Méthode de gestion de projet et outil de suivi. | Équipe |
+| 6 | ~~Hébergeur du dépôt~~ : GitHub. Outil de CI : encore à confirmer. | Équipe |
+| 7 | ~~Cible de déploiement.~~ VPS avec Docker Compose, décidé le 30/11/2026. Fournisseur encore à confirmer. | Équipe |
+| 8 | ~~Méthode de gestion de projet et outil de suivi.~~ Kanban sur GitHub Project, décidé le 30/11/2026. | Équipe |
 | 9 | ~~Attribution des rôles et des responsables de features.~~ Fait le 30/11/2026 ([section 8.1](#81-répartition-des-rôles)). | Équipe |
 | 10 | Disponibilité de chaque membre. | Équipe |
 | 11 | Version du sujet principal (illisible sur le PDF fourni). | Pédagogie |
@@ -951,9 +962,9 @@ docs/
 |---|---|---|
 | 12 | ~~Validation de la sélection de features ([section 5.3](#53-synthèse-de-la-sélection)).~~ Fait le 30/11/2026. Sa justification d'apprentissage est en brouillon, à relire par chaque membre. | Jalon 1 |
 | 13 | Stack back-end, front-end, persistance et client mobile. | Jalon 1 |
-| 14 | Liste des services, Actions et REActions, avec le cas d'usage réel de chacun. | Jalon 1 |
-| 15 | Fournisseur d'identité OIDC. | Jalon 1 |
-| 16 | Les deux langues supportées. | Jalon 1 |
+| 14 | ~~Liste des services, Actions et REActions, avec le cas d'usage réel de chacun.~~ Fait le 30/11/2026 : [liste-areas.md](../docs/planning/liste-areas.md). | Jalon 1 |
+| 15 | ~~Fournisseur d'identité OIDC.~~ Google, décidé le 30/11/2026. | Jalon 1 |
+| 16 | ~~Les deux langues supportées.~~ Français et anglais, décidé le 30/11/2026. | Jalon 1 |
 | 17 | Question d'architecture de chaque membre. | Jalon 1 |
 | 18 | Forme du builder (canvas, liste d'étapes, assistant) et sa justification. | Semaine 2 |
 | 19 | Découpage en conteneurs. | Semaine 2 |
