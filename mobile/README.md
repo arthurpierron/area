@@ -33,12 +33,12 @@ Durées mesurées :
 
 L'APK pèse 19 Mo. Pour le récupérer :
 
-- `make apk` le copie dans `./client.apk` ;
+- `make apk` le copie dans `./client.apk` depuis le conteneur `mobile` : il fonctionne après `make up` et jusqu'à `make down`, qui supprime les conteneurs ;
 - ou depuis un téléphone sur le même réseau : `http://<IP du poste>:8081/client.apk`. Sous Windows, autorisez le port 8081 dans le pare-feu ; sous Android, autorisez l'installation depuis des sources inconnues.
 
 Pour un émulateur x86_64, mettez `MOBILE_ABIS=arm64-v8a,x86_64` dans `.env` (par défaut : `arm64-v8a` seul).
 
-Image seule, sans Compose :
+Image seule, sans Compose (à lancer depuis `mobile/`) :
 
 ```sh
 docker build -t area-mobile .
@@ -47,6 +47,7 @@ docker run --rm -v "$PWD/out:/apk" area-mobile
 
 Limites :
 
+- le dossier `ios/`, le `Gemfile` et `.bundle/` viennent du modèle React Native : ils ne sont ni pris en charge ni construits (Android uniquement) ;
 - l'image de build n'existe qu'en amd64 : sur un poste arm64 (Apple Silicon), elle tourne émulée, bien plus lentement ;
 - l'APK est signé avec la clé de debug publique : démonstration uniquement, pas de publication sur un store.
 

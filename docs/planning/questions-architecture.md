@@ -149,7 +149,7 @@ Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du servic
 
 - **APK** : construit pendant le build de l'image du service `mobile`, en plusieurs étapes, avec un cache BuildKit pour npm et pour Gradle. À l'exécution, ce service ponctuel copie l'APK dans le volume `apk` et s'arrête avec le code 0 ; `web` monte ce volume en lecture seule et le sert sur `/client.apk`.
 - **Durées mesurées** : téléchargement de l'image de build 1 min 25 s ; premier build, caches vides, 4 min 27 s ; reconstruction après une ligne modifiée dans `fr.json` 2 min 40 s ; sources inchangées 2 s. Depuis un clone neuf : `docker compose build --no-cache` 3 min 52 s (caches npm et Gradle chauds), puis `docker compose up -d` 6,5 s.
-- **Secrets** : aucun secret ni clé de signature dans les images ; l'APK est signé avec la clé de debug publique du modèle. Détail dans la [preuve pratique](../tech-selection/front-end.md#preuve-pratique-pour-le-mobile).
+- **Secrets** : aucun secret dans les images finales ; l'image finale `mobile` ne contient que l'APK, signé pendant l'étape de build avec la clé de debug publique du modèle. Détail dans la [preuve pratique](../tech-selection/front-end.md#preuve-pratique-pour-le-mobile).
 - **Découpage des hooks** : non investigué, les hooks ne sont pas encore écrits. La vérification 4 reste à faire.
 
 ---

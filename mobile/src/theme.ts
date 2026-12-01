@@ -10,6 +10,7 @@ export const theme = {
   },
   spacing: { small: 8, medium: 16, large: 24 },
   fontSizes: { body: 16, title: 28 },
+  fontWeights: { title: 'bold' },
   radius: 8,
   borderWidth: 2,
   // Android and WCAG 2.5.8 recommend at least 48 dp for touch targets.

@@ -6,6 +6,14 @@ android/local.properties
 ios
 .env
 .env.*
-*.apk
+**/*.apk
+**/.cxx
+.kotlin
+android/.kotlin
+coverage
+.metro-health-check*
+*.jsbundle
+Gemfile
+.bundle
 Dockerfile
 .dockerignore

@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: theme.fontSizes.title,
-    fontWeight: 'bold',
+    fontWeight: theme.fontWeights.title,
     color: theme.colors.text,
     marginBottom: theme.spacing.medium,
   },
