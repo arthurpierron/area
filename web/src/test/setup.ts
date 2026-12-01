@@ -1,0 +1,13 @@
+import { cleanup } from '@testing-library/react'
+import { afterEach, beforeEach } from 'vitest'
+import i18n from '../i18n'
+
+beforeEach(async () => {
+  localStorage.clear()
+  await i18n.changeLanguage('fr')
+})
+
+afterEach(() => {
+  cleanup()
+})
+import '@testing-library/jest-dom/vitest'

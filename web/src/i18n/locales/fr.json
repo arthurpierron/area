@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "AREA",
+    "skipToContent": "Aller au contenu principal",
+    "mainNav": "Navigation principale"
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos"
+  },
+  "language": {
+    "label": "Langue"
+  },
+  "home": {
+    "title": "Automatisez vos services",
+    "intro": "AREA relie vos services : quand une Action se produit, des REActions s'exécutent sans que vous ayez à ouvrir l'application.",
+    "createButton": "Créer ma première AREA",
+    "created_one": "Vous avez demandé {{count}} AREA. Le builder arrive bientôt.",
+    "created_other": "Vous avez demandé {{count}} AREA. Le builder arrive bientôt."
+  },
+  "about": {
+    "title": "À propos de ce client",
+    "body": "Exploration de code du client web : React en application cliente pure, deux langues, règles d'accessibilité vérifiées par le linter et par un audit automatisé."
+  }
+}

@@ -1,0 +1,131 @@
+/* Colours chosen for WCAG AA contrast (>= 4.5:1 for text on its background). */
+:root {
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #4a4a4a;
+  --accent: #1d4ed8;
+  --accent-text: #ffffff;
+  --focus: #b45309;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* Always-visible focus indicator for keyboard users (WCAG 2.4.7). */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1:focus,
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #d4d4d4;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  color: var(--accent);
+}
+
+nav a[aria-current='page'] {
+  font-weight: 700;
+}
+
+.language-switcher {
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.language-switcher legend {
+  float: left;
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  min-height: 44px; /* comfortable touch target */
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+button[aria-pressed='true'],
+button.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+main {
+  max-width: 48rem;
+  padding: 1.5rem;
+}
+
+.status {
+  color: var(--muted);
+  min-height: 1.5em;
+}
+
+@media (max-width: 30rem) {
+  .language-switcher {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
