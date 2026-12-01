@@ -110,6 +110,7 @@
 - **[S]** Les clients gèrent la présentation et l'interaction. La logique et les règles métier appartiennent au serveur applicatif.
 - **[S]** Le serveur sert une description **OpenAPI** de son API HTTP, accompagnée d'une interface navigable. Cette description est le **contrat** entre clients et serveur, construits en parallèle par des membres différents. Elle couvre tous les endpoints appelés par les clients, réponses d'erreur comprises. **Un test échoue lorsque l'implémentation et la description divergent.**
 - **[S]** Les **frameworks full-stack sont fortement déconseillés** : une base de code unique brouille la frontière exigée entre clients et serveur et complique la répartition du travail.
+- **[S]** Le client web et le client mobile **n'utilisent pas le même framework** (précision pédagogique reçue sur Teams avant la défense du jalon Plan). Le choix React pour le web et React Native pour le mobile est à faire confirmer par un examinateur le 02/12/2026 ; l'argumentaire est en [section 7 de front-end.md](../docs/tech-selection/front-end.md#consigne--un-framework-différent-pour-le-web-et-le-mobile).
 - **[S]** Le client web supporte les navigateurs courants. Le client mobile cible Android et permet de **configurer l'adresse réseau du serveur**.
 - **[S]** **Découverte des services** : pendant que la stack tourne, le serveur expose une description lisible par machine des Services, Actions et REActions disponibles. Elle donne assez d'informations pour que les clients découvrent identifiants, descriptions et paramètres **sans coder le catalogue en dur**. Le schéma exact relève de la modélisation du groupe : il doit être documenté, versionnable et cohérent avec ce que les clients proposent réellement.
 - **[S]** Les hooks tournent de façon autonome et la logique métier est isolée derrière des abstractions (attendu du jalon final).
@@ -280,7 +281,7 @@ Les attendus détaillés de chaque jalon sont en [section 7](#7-jalons-et-deadli
 | Hébergement du dépôt | GitHub. Outil d'intégration continue **à confirmer** |
 | Back-end | Node.js avec TypeScript. Framework **à confirmer** après l'exploration du 01/12/2026 ([document de sélection](../docs/tech-selection/back-end.md)) |
 | Client web | React, en application cliente pure ([document de sélection](../docs/tech-selection/front-end.md)) |
-| Client mobile | React Native en premier essai, Kotlin natif en repli. **À confirmer** après l'exploration du 01/12/2026 |
+| Client mobile | React Native, retenu après l'exploration du 01/12/2026. **À confirmer** le 02/12/2026 au regard de la consigne « framework différent du web » ; sinon Kotlin natif, l'option de repli ([document de sélection](../docs/tech-selection/front-end.md#7-client-mobile)) |
 | Persistance | PostgreSQL ([document de sélection](../docs/tech-selection/persistance.md)) |
 
 ### 4.3 Choix libres encore ouverts

@@ -7,7 +7,7 @@
 | **Responsables** | Arthur (rôle C, client web) ; Léo pour la partie mobile (rôle D) |
 | **Date** | 30/11/2026 |
 | **Choix web** | **React, en application cliente pure** |
-| **Choix mobile** | **React Native**, retenu le 01/12/2026 après l'exploration ([section 7](#7-client-mobile)) |
+| **Choix mobile** | **React Native**, retenu le 01/12/2026 après l'exploration ; **à confirmer** le 02/12/2026 au regard de la consigne « framework différent du web », sinon Kotlin natif ([section 7](#7-client-mobile)) |
 | **Statut** | Choix **validés par l'équipe le 30/11/2026** (P-08). Texte préparé pour Arthur et Léo, **à relire et à corriger par eux** |
 | **Preuve pratique** | Explorations de code du 01/12/2026 (M-C1, M-D1) |
 | **À compléter** | L'expérience de l'équipe sur chaque option |
@@ -162,6 +162,26 @@ Exploration de code du 01/12/2026 (M-D1), dans [`mobile/`](../../mobile/) : Reac
 | L'APK s'installe et TalkBack le lit | Installer l'APK sur un téléphone, activer TalkBack, parcourir l'écran | **À vérifier par Léo** : ni `adb` ni appareil sur le poste de l'exploration |
 
 **Décision du 01/12/2026.** React Native est retenu. Le critère posé le 30/11/2026 (P-08) était : celle des options qui produit un APK installable depuis un clone neuf, de façon fiable et en un temps acceptable, l'emporte ; à temps de build comparable, le langage partagé départage. Le résultat : l'APK se construit depuis un clone neuf avec `docker compose up`, de façon fiable (même taille à l'octet près dans le clone neuf), en 4 min 27 s à froid et environ 2 min 40 s après un changement, ce qui est acceptable. Le web et le mobile partagent le langage et la bibliothèque d'internationalisation. L'étape de repli n'a pas servi : l'exploration a réussi au premier essai, donc Kotlin natif n'a pas été construit. Il reste l'option de repli, pour sa chaîne de build plus courte.
+
+### Consigne : un framework différent pour le web et le mobile
+
+**Consigne.** Précision pédagogique reçue sur Teams : le client web et le client mobile ne doivent pas utiliser le même framework. Elle ne figure pas dans le sujet. Elle est arrivée après la décision du 01/12/2026 ; nous demandons le 02/12/2026 à un examinateur si React (web) et React Native (mobile) comptent comme deux frameworks différents.
+
+**Pourquoi nous les considérons comme différents.**
+
+| Point | Web : React + React DOM | Mobile : React Native |
+|---|---|---|
+| Ce qui est rendu | Un arbre DOM dans un navigateur | Des vues Android natives, sans DOM ni HTML |
+| Composants de base | `div`, `button`, `img`, formulaires HTML | `View`, `Text`, `Pressable`, `Image` |
+| Mise en page et style | CSS | `StyleSheet` et moteur Yoga (flexbox seulement) |
+| Accessibilité | ARIA et HTML sémantique, `jsx-a11y` | Propriétés `accessibilityRole` et `accessibilityLabel` reliées à TalkBack, `eslint-plugin-react-native-a11y` |
+| Chaîne de build | Vite, sortie HTML et JavaScript | Metro, Hermes, Gradle et NDK, sortie APK |
+| Tests | Testing Library DOM, jsdom, axe-core | Testing Library React Native, Jest |
+| Code partagé dans le dépôt | Aucun avec `mobile/` : `package.json`, composants et écrans propres | Aucun avec `web/` : `package.json`, composants et écrans propres |
+
+**Ce qui est commun, à dire franchement.** Le modèle de composants et les hooks de la bibliothèque React, le langage TypeScript et la bibliothèque d'internationalisation i18next. Un examinateur peut juger que cela suffit à en faire « le même framework ».
+
+**Si la réponse est non.** Le mobile passe en Kotlin natif avec Jetpack Compose, l'option de repli de cette section. Le contrat avec Docker Compose ne change pas : le service `mobile` produit toujours `/out/client.apk`, servi par le web sur `/client.apk`.
 
 ---
 
