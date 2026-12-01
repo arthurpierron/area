@@ -1,0 +1,15 @@
+{
+  "app": {
+    "name": "AREA"
+  },
+  "home": {
+    "title": "Automatisez vos services",
+    "intro": "AREA relie vos services : quand une Action se produit, des REActions s'exécutent sans que vous ayez à ouvrir l'application."
+  },
+  "language": {
+    "label": "Langue",
+    "hint": "Change la langue de l'application",
+    "fr": "Français",
+    "en": "English"
+  }
+}

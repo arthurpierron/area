@@ -1,0 +1,15 @@
+{
+  "app": {
+    "name": "AREA"
+  },
+  "home": {
+    "title": "Automate your services",
+    "intro": "AREA connects your services: when an Action happens, REActions run without you having to open the app."
+  },
+  "language": {
+    "label": "Language",
+    "hint": "Changes the app language",
+    "fr": "Français",
+    "en": "English"
+  }
+}
