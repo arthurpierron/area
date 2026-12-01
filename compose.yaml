@@ -1,4 +1,8 @@
-# Stack AREA : base de données et serveur.
+# Stack AREA : quatre services.
+#   db     : base PostgreSQL
+#   server : API
+#   web    : client web (nginx), sert aussi l'APK sur /client.apk
+#   mobile : service ponctuel qui construit l'APK Android puis s'arrête (code 0)
 # Copier .env.example en .env (ou lancer `make up`, qui le fait seul) avant de démarrer.
 # Les variables obligatoires font échouer la commande avec un message clair si elles manquent.
 services:
@@ -33,5 +37,26 @@ services:
       db:
         condition: service_healthy
 
+  web:
+    build: ./web
+    ports:
+      - "${WEB_PORT:-8081}:80"
+    volumes:
+      # L'APK déposé par le service mobile, en lecture seule
+      - apk:/usr/share/nginx/apk:ro
+    depends_on:
+      mobile:
+        condition: service_completed_successfully
+
+  mobile:
+    build:
+      context: ./mobile
+      args:
+        MOBILE_ABIS: "${MOBILE_ABIS:-arm64-v8a}"
+    volumes:
+      - apk:/apk
+    restart: "no"
+
 volumes:
   db-data:
+  apk:

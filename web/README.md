@@ -17,7 +17,9 @@ Depuis `web/` :
 | `npm test` | Tests : langues, clavier, focus, audit axe-core WCAG A/AA |
 | `npm run build` | Vérification des types et build de production dans `dist/` |
 
-Avec Docker :
+Avec Docker, la stack complète (base, serveur, web, build de l'APK) se lance depuis la racine du dépôt avec `docker compose up` : le web est sur http://localhost:8081 et l'APK sur http://localhost:8081/client.apk.
+
+L'image web seule se construit et se lance aussi (`/client.apk` renvoie alors 404, car l'APK vient du service `mobile` de Compose) :
 
 ```sh
 docker build -t area-web .

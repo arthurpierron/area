@@ -1,4 +1,4 @@
-.PHONY: help install dev test typecheck build start up down logs clean
+.PHONY: help install dev test typecheck build start up down logs apk clean
 
 help: ## Affiche cette aide
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -33,6 +33,9 @@ down: ## Arrête la stack Docker Compose
 
 logs: ## Affiche les logs de la stack
 	docker compose logs -f
+
+apk: ## Copie l'APK produit dans ./client.apk
+	docker compose cp mobile:/out/client.apk ./client.apk
 
 clean: ## Supprime les fichiers générés
 	rm -rf dist coverage

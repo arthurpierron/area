@@ -18,7 +18,37 @@ Depuis `mobile/` :
 
 ## Docker et Compose
 
-À compléter (tâche suivante).
+Depuis la racine du dépôt :
+
+```sh
+docker compose up --build
+```
+
+Le service `mobile` construit l'APK, le copie dans le volume partagé puis s'arrête avec le code 0 ; les autres services continuent de tourner.
+
+Durées mesurées :
+
+- premier build : environ 4 min 30 s avec les caches vides, plus environ 1 min 30 s pour télécharger la première fois l'image de build (6,5 Go) ;
+- après un changement d'une ligne : environ 2 min 40 s.
+
+L'APK pèse 19 Mo. Pour le récupérer :
+
+- `make apk` le copie dans `./client.apk` ;
+- ou depuis un téléphone sur le même réseau : `http://<IP du poste>:8081/client.apk`. Sous Windows, autorisez le port 8081 dans le pare-feu ; sous Android, autorisez l'installation depuis des sources inconnues.
+
+Pour un émulateur x86_64, mettez `MOBILE_ABIS=arm64-v8a,x86_64` dans `.env` (par défaut : `arm64-v8a` seul).
+
+Image seule, sans Compose :
+
+```sh
+docker build -t area-mobile .
+docker run --rm -v "$PWD/out:/apk" area-mobile
+```
+
+Limites :
+
+- l'image de build n'existe qu'en amd64 : sur un poste arm64 (Apple Silicon), elle tourne émulée, bien plus lentement ;
+- l'APK est signé avec la clé de debug publique : démonstration uniquement, pas de publication sur un store.
 
 ## Règles à respecter
 
