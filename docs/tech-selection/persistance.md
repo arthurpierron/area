@@ -9,7 +9,7 @@
 | **Choix** | **PostgreSQL** |
 | **Statut** | **Validé par l'équipe le 30/11/2026** (P-08) |
 | **Preuve pratique** | Exploration de code du 01/12/2026 (M-A1) : voir la [section 6](#6-preuve-pratique) |
-| **À compléter** | L'expérience de l'équipe sur chaque option ([section 3](#3-comparaison)) |
+| **À compléter** | L'expérience de Thomas et d'Arthur sur chaque option ([section 3](#3-comparaison)) |
 
 ---
 
@@ -58,7 +58,7 @@ Deux besoins pèsent plus que les autres :
 | **Dans Docker Compose** | Une image officielle, un conteneur | Une image officielle, un conteneur | Une image officielle, mais un replica set à initialiser pour les transactions |
 | **Contrôle de santé (SYS-HEALTH)** | Commande de disponibilité fournie | Commande de disponibilité fournie | Commande de disponibilité fournie |
 | **Accessibilité** | Sans objet | Sans objet | Sans objet |
-| **Expérience de l'équipe** | Léo : CartePro (avec Prisma), Octopus (déploiement) ; autres membres : *à compléter* | Léo : MySQL (Epytodo) ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
+| **Expérience de l'équipe** | Léo : CartePro (avec Prisma), Octopus (déploiement) ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : MySQL (Epytodo) ; Gabin : aucune ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* |
 
 **Accessibilité.** Aucune des trois options n'influe sur l'accessibilité des clients. Le seul lien est de stocker la langue préférée de l'utilisateur, ce que les trois permettent. Ce critère ne départage donc pas les options ; il est traité dans le document de sélection du front-end.
 
@@ -101,27 +101,28 @@ Aucune des deux n'est un mauvais outil. MongoDB serait un meilleur choix si le p
 - **Un schéma et des migrations à maintenir.** Chaque rôle écrit les migrations de ses propres tables, avec l'outillage commun livré le 01/12/2026 (M-A1).
 - **La base ne valide pas le contenu des colonnes `jsonb`.** La validation des paramètres de nœuds reste faite par le moteur à la sauvegarde du workflow, ce que le sujet exige de toute façon.
 - **Une seule instance, sans réplication ni sauvegarde testée.** SYS-BACKUP et SYS-K8S ne font pas partie de la sélection.
-- **L'outil de migrations dépend du back-end**, tranché le 30/11/2026 (P-08).
+- **L'outil de migrations dépend du back-end**, tranché le 30/11/2026 (P-08). Retenu le 01/12/2026 : des fichiers SQL et un exécuteur écrit en TypeScript ([justification](../architecture/persistance.md#7-loutillage-de-migrations)).
 - **Les fichiers sonores et les images d'AI-MULTIMODAL** ne sont pas couverts par ce choix. Leur stockage, en base ou sur disque, sera décidé avec leur représentation dans le modèle de données (F-D1).
 
 ---
 
 ## 6. Preuve pratique
 
-Chaque affirmation de ce document doit pouvoir être montrée en live. L'exploration de code du 01/12/2026 (M-A1) les démontre ; ce tableau sera complété avec le résultat observé.
+Chaque affirmation de ce document doit pouvoir être montrée en live. L'exploration de code du 01/12/2026 (M-A1) les démontre. Les quatre dernières sont aussi des tests automatisés, dans [`tests/integration/db/schema.test.ts`](../../tests/integration/db/schema.test.ts) ; le schéma et les commandes sont décrits dans [la documentation d'architecture](../architecture/persistance.md).
 
 | Affirmation | Comment la vérifier | Résultat |
 |---|---|---|
-| Les migrations se rejouent sur une base vide | Supprimer le volume, relancer `docker compose up`, constater le schéma | *À compléter le 01/12/2026* |
-| Une migration qui échoue ne laisse rien | Introduire une erreur dans la dernière instruction d'une migration, la lancer, constater que la première instruction n'a pas été appliquée | *À compléter le 01/12/2026* |
-| Une occurrence de hook ne s'enregistre qu'une fois | Insérer deux fois le même événement, compter une seule ligne | *À compléter le 01/12/2026* |
-| Des paramètres de nœuds différents tiennent dans la même table | Enregistrer deux nœuds de types différents, relire leurs paramètres | *À compléter le 01/12/2026* |
-| Le rôle applicatif ne peut pas modifier le schéma | Tenter de supprimer une table avec ce rôle, constater le refus | *À compléter le 01/12/2026* |
+| Les migrations se rejouent sur une base vide | Supprimer le volume, relancer `docker compose up`, constater le schéma | **Constaté le 01/12/2026.** Volume supprimé, puis `docker compose up` : le service `migrate` applique les six migrations et s'arrête avec le code 0, la base contient les neuf tables et le journal, le serveur répond sur `/health`. Un second `up` répond « schema already up to date » |
+| Une migration qui échoue ne laisse rien | Introduire une erreur dans la dernière instruction d'une migration, la lancer, constater que la première instruction n'a pas été appliquée | **Constaté le 01/12/2026.** Une migration d'essai crée une table, y insère une ligne, puis lit une table absente : la commande s'arrête avec le code 1 et nomme le fichier, la table créée par la première instruction n'existe pas, le journal s'arrête à la migration précédente. Test : « ne laisse rien d'une migration dont la dernière instruction échoue » |
+| Une occurrence de hook ne s'enregistre qu'une fois | Insérer deux fois le même événement, compter une seule ligne | **Constaté le 01/12/2026.** La première insertion écrit une ligne, la seconde zéro, la table en compte une. Test : « n'enregistre qu'une fois la même occurrence d'un hook » |
+| Des paramètres de nœuds différents tiennent dans la même table | Enregistrer deux nœuds de types différents, relire leurs paramètres | **Constaté le 01/12/2026.** Un nœud GitHub et un nœud Telegram, aux paramètres sans champ commun, sont relus à l'identique depuis `workflow_nodes`. Test : « range dans la même table des nœuds aux paramètres différents » |
+| Le rôle applicatif ne peut pas modifier le schéma | Tenter de supprimer une table avec ce rôle, constater le refus | **Constaté le 01/12/2026.** Connecté en `area_app`, `DROP TABLE users` répond « must be owner of table users » ; `ALTER TABLE`, `CREATE TABLE` et `TRUNCATE` sont refusés aussi, alors que l'insertion et la lecture passent. Test : « ne peut ni supprimer, ni modifier, ni créer une table » |
 
 ---
 
 ## 7. Limites de cette étude
 
 - La comparaison repose sur les fonctionnalités des trois moteurs, pas sur une mesure de performance : le volume de données d'AREA ne la justifie pas.
-- L'expérience de l'équipe sur chaque option reste à renseigner en section 3. Elle peut renforcer le choix, pas le fonder.
-- La version de PostgreSQL est fixée dans Docker Compose : `postgres:18-alpine` (M-D1, 01/12/2026). Le serveur ne s'y connecte qu'avec M-A1 : la variable `DATABASE_URL` lui est déjà transmise.
+- L'expérience de Thomas et d'Arthur reste à renseigner en section 3. Elle peut renforcer le choix, pas le fonder.
+- La version de PostgreSQL est fixée dans Docker Compose : `postgres:18-alpine` (M-D1, 01/12/2026). Les preuves de la section 6 ont été constatées sur cette version seulement.
+- Le serveur se connecte à la base au démarrage depuis M-A1, mais aucun endpoint ne la lit encore : les preuves portent sur le schéma et l'outillage, pas sur un parcours utilisateur.
