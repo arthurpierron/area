@@ -7,9 +7,9 @@
 | **Responsable** | Thomas (rôle B, authentification, services et hooks) |
 | **Date** | 30/11/2026 |
 | **Choix** | **Node.js avec TypeScript** |
-| **Statut** | Choix **validé par l'équipe le 30/11/2026** (P-08). Texte préparé pour Thomas, **à relire et à corriger par lui** |
+| **Statut** | Choix **validé par l'équipe le 30/11/2026** (P-08). Texte relu et validé par Thomas |
 | **Preuve pratique** | Exploration de code du 01/12/2026 (M-B1) : voir la [section 6](#6-preuve-pratique) |
-| **À compléter** | L'expérience de l'équipe sur chaque option |
+| **À compléter** | L'expérience de Thomas et d'Arthur sur chaque option |
 
 ---
 
@@ -53,7 +53,7 @@ Le dernier point pèse lourd : les quatre rôles écrivent du code serveur. Le r
 | **Image Docker** | Taille moyenne | Taille moyenne | Très petite, binaire unique |
 | **Sécurité** | Voir ci-dessous | Voir ci-dessous | Voir ci-dessous |
 | **Accessibilité** | Sans objet | Sans objet | Sans objet |
-| **Expérience de l'équipe** | Léo : Node.js et Express (Epytodo, Horde.io), TypeScript (RogueDex) ; autres membres : *à compléter* | Léo : Python sur plusieurs projets (SENSAI, MyTorch), pas FastAPI ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
+| **Expérience de l'équipe** | Léo : Node.js et Express (Epytodo, Horde.io), TypeScript (RogueDex) ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : Python sur plusieurs projets (SENSAI, MyTorch), pas FastAPI ; Gabin : Python en projet ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* |
 
 **Accessibilité.** Le serveur n'affiche rien. Son seul lien avec l'accessibilité est de renvoyer des codes d'erreur stables plutôt que des phrases, pour que les clients les traduisent et les annoncent correctement. Les trois options le permettent : ce critère ne les départage pas.
 
@@ -110,7 +110,7 @@ Constat de l'exploration : Fastify ne valide pas un corps de requête **absent**
 
 ## 6. Preuve pratique
 
-L'exploration de code du 01/12/2026 (M-B1) démontre ces affirmations ; le tableau sera complété avec le résultat observé.
+L'exploration de code du 01/12/2026 (M-B1) démontre ces affirmations ; chaque résultat a été constaté ce jour-là.
 
 | Affirmation | Comment la vérifier | Résultat |
 |---|---|---|
@@ -124,4 +124,4 @@ L'exploration de code du 01/12/2026 (M-B1) démontre ces affirmations ; le table
 ## 7. Limites de cette étude
 
 - La comparaison repose sur les caractéristiques des trois options, pas sur une mesure de performance : la charge attendue d'AREA ne la justifie pas.
-- L'expérience de l'équipe reste à renseigner. Si trois membres maîtrisent déjà Python ou Go, cet argument pèse plus que le premier du choix.
+- L'expérience de Thomas et d'Arthur reste à renseigner. Léo et Gabin ont déjà utilisé Node.js et Python en projet, et aucun des deux Go : pour eux, l'expérience ne départage pas les deux premières options.

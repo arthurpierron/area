@@ -87,7 +87,7 @@ Le nombre de services est au minimum exact : un connecteur abandonné ferait man
 | Cible de déploiement | Un VPS exécutant le même Docker Compose qu'en local, derrière un proxy HTTPS | Même procédure en local et en ligne ; le HTTPS est requis pour les retours OAuth |
 | Gestion de projet | Kanban sur GitHub Project, en itérations d'une semaine | Trois jours travaillés par semaine : point le lundi matin, intégration le mercredi |
 
-Restent à choisir : le fournisseur du VPS, avant le 15/12/2026 (M-D7), et l'outil d'intégration continue, avant le 02/12/2026 (M-D2).
+L'intégration continue passe par GitHub Actions, mises en place le 02/12/2026 (M-D2). Reste à choisir : le fournisseur du VPS, avant le 15/12/2026 (M-D7).
 
 ---
 

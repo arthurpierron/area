@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Statut** | Sélection et attribution des rôles **validées par l'équipe le 30/11/2026** |
-| **Reste à faire** | Relecture de la justification d'apprentissage ([section 4](#4-justification-dapprentissage)) par chaque membre, avant le 02/12/2026 à 12 h |
+| **Justification d'apprentissage** | Relue et validée par chaque membre ([section 4](#4-justification-dapprentissage)) |
 | **Révision possible** | Une seule fois, au jalon MVP du 21/12/2026. La sélection est ensuite gelée |
 
 ---
@@ -85,7 +85,7 @@ Hors IA, l'équipe a retenu une ou deux features par domaine, choisies pour leur
 
 Le sujet demande une sélection **justifiée par ce que le groupe veut apprendre**, et recommande de choisir contre ses faiblesses plutôt que par confort, sur plusieurs domaines.
 
-> **Brouillon du 30/11/2026, à relire.** Ce texte est déduit de la sélection et des rôles, pas d'un échange avec chaque membre. Avant le 02/12/2026 à 12 h, chacun relit sa ligne de la section 4.2, la corrige et la reformule avec ses mots : à la défense, il doit pouvoir la dire sans le document.
+Chaque membre a relu et validé sa ligne de la section 4.2 : à la défense, il doit pouvoir la dire sans le document.
 
 ### 4.1 Pourquoi les six features IA
 

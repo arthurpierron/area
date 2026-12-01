@@ -278,8 +278,8 @@ Les attendus détaillés de chaque jalon sont en [section 7](#7-jalons-et-deadli
 | Langues | Français et anglais |
 | Cible de déploiement | VPS exécutant le même Docker Compose qu'en local, derrière un proxy HTTPS. Fournisseur **à confirmer** |
 | Gestion de projet | Kanban sur GitHub Project, en itérations d'une semaine |
-| Hébergement du dépôt | GitHub. Outil d'intégration continue **à confirmer** |
-| Back-end | Node.js avec TypeScript. Framework **à confirmer** après l'exploration du 01/12/2026 ([document de sélection](../docs/tech-selection/back-end.md)) |
+| Hébergement du dépôt | GitHub. Intégration continue : GitHub Actions |
+| Back-end | Node.js avec TypeScript. Framework : Fastify avec `fastify-openapi-glue`, retenu pendant l'exploration du 01/12/2026 ([document de sélection](../docs/tech-selection/back-end.md)) |
 | Client web | React, en application cliente pure ([document de sélection](../docs/tech-selection/front-end.md)) |
 | Client mobile | Kotlin natif avec Jetpack Compose, décidé le 01/12/2026 : framework différent du web, comme l'exige la consigne ([document de sélection](../docs/tech-selection/front-end.md#7-client-mobile)) |
 | Persistance | PostgreSQL ([document de sélection](../docs/tech-selection/persistance.md)) |
@@ -329,7 +329,7 @@ Point à vérifier dans tous les cas : la production de l'APK **depuis Docker Co
 | Sujet | Options | Remarques |
 |---|---|---|
 | Détection des Actions (hooks) | Interrogation périodique (polling), webhooks fournis par les services, ou combinaison des deux. | Décision d'architecture à documenter [S]. Le polling fonctionne partout mais impose de gérer la déduplication et les quotas d'API ; les webhooks sont immédiats mais exigent un serveur joignable depuis l'extérieur. |
-| Intégration continue | Dépend de l'hébergeur du dépôt. | Dépôt hébergé sur GitHub **[E]**. Outil **à confirmer**. |
+| Intégration continue | Dépend de l'hébergeur du dépôt. | Dépôt hébergé sur GitHub **[E]**. Outil : GitHub Actions **[E]**. |
 | Hébergement du déploiement | VPS avec Docker Compose, plateforme gérée, machine de l'école. | **[E]** VPS avec Docker Compose, décidé le 30/11/2026 ; fournisseur à confirmer. Le déploiement doit être automatisé au jalon final [S]. |
 | Fournisseur de modèle (AI-NODE) | API hébergée d'un fournisseur, ou modèle local (par exemple via Ollama). | L'API hébergée est plus simple et plus performante mais payante et envoie des données à l'extérieur ; le modèle local est gratuit et privé mais exige des ressources machine. L'abstraction exigée par AI-NODE permet de changer. |
 | Transcription et lecture d'image (AI-MULTIMODAL) | Modèle de transcription (type Whisper), OCR (type Tesseract), ou modèle multimodal hébergé. | Le sujet demande un son **ou** une image. Limites de taille et de durée à fixer. |
@@ -872,10 +872,10 @@ Principes associés **[P]** :
 
 **Branches**
 - `main` est protégée et toujours déployable ; aucun push direct.
-- Une branche courte par tâche : `feat/<id>-<sujet>`, `fix/<sujet>`, `docs/<sujet>`, `chore/<sujet>`, où `<id>` est l'identifiant de la feature (`base-14`, `ai-node`…).
+- Une branche courte par tâche : `feat/<id>-<sujet>`, `fix/<sujet>`, `docs/<sujet>`, `chore/<sujet>`, où `<id>` est l'identifiant de la tâche dans PLANNING.md (`m-b1`, `f-a2`…).
 
 **Commits**
-- Format Conventional Commits : `type(périmètre): description` avec `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`.
+- Format : `[initiales][identifiant de tâche] type: description`, par exemple `[G.WI][P-03] docs: add persistence technology selection`. Les types sont ceux de Conventional Commits : `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci` ([méthode et outils, section 5](../docs/planning/methode-outils.md#5-conventions)).
 - Un commit correspond à un changement cohérent. ENG-EXT exige que le commit d'un nouveau nœud ne touche que ce nœud et son enregistrement : le découpage des commits est donc un critère d'acceptation.
 - Aucun secret dans un commit (SYS-SECRETS porte aussi sur l'historique).
 
@@ -913,10 +913,10 @@ docs/
 
 | Besoin | Outil | Statut |
 |---|---|---|
-| Hébergement du dépôt et CI | GitHub ; outil de CI à confirmer | [E] pour le dépôt |
+| Hébergement du dépôt et CI | GitHub ; GitHub Actions | [E] |
 | Suivi des tâches (tableau, assignation, dépendances, échéances) | GitHub Project | [E] décidé le 30/11/2026 |
 | Méthode de gestion de projet | Kanban, en itérations d'une semaine | [E] décidé le 30/11/2026 |
-| Communication d'équipe | À confirmer | À confirmer |
+| Communication d'équipe | Discord | [E] |
 | Rythme des points d'équipe | Proposition : un point hebdomadaire et une revue avant chaque jalon | [P] |
 
 ---
@@ -952,8 +952,8 @@ docs/
 | 2 | Date du jalon 3 et format de la soutenance. | Pédagogie |
 | 3 | Dates des soutenances et points de suivi hors sujet. | Pédagogie |
 | 4 | Barème et pondération de l'évaluation. | Pédagogie |
-| 5 | ~~Choix techniques déjà arrêtés : stack, hébergement, outils.~~ Voir la [section 4.2](#42-choix-déjà-arrêtés-par-léquipe). Restent : framework back-end, technologie mobile, outil de CI, fournisseur du VPS. | Équipe |
-| 6 | ~~Hébergeur du dépôt~~ : GitHub. Outil de CI : encore à confirmer. | Équipe |
+| 5 | ~~Choix techniques déjà arrêtés : stack, hébergement, outils.~~ Voir la [section 4.2](#42-choix-déjà-arrêtés-par-léquipe). Reste : fournisseur du VPS. | Équipe |
+| 6 | ~~Hébergeur du dépôt et outil de CI.~~ GitHub et GitHub Actions. | Équipe |
 | 7 | ~~Cible de déploiement.~~ VPS avec Docker Compose, décidé le 30/11/2026. Fournisseur encore à confirmer. | Équipe |
 | 8 | ~~Méthode de gestion de projet et outil de suivi.~~ Kanban sur GitHub Project, décidé le 30/11/2026. | Équipe |
 | 9 | ~~Attribution des rôles et des responsables de features.~~ Fait le 30/11/2026 ([section 8.1](#81-répartition-des-rôles)). | Équipe |
@@ -964,12 +964,12 @@ docs/
 
 | # | Décision | Échéance conseillée [P] |
 |---|---|---|
-| 12 | ~~Validation de la sélection de features ([section 5.3](#53-synthèse-de-la-sélection)).~~ Fait le 30/11/2026. Sa justification d'apprentissage est en brouillon, à relire par chaque membre. | Jalon 1 |
+| 12 | ~~Validation de la sélection de features ([section 5.3](#53-synthèse-de-la-sélection)).~~ Fait le 30/11/2026. Sa justification d'apprentissage a été relue par chaque membre. | Jalon 1 |
 | 13 | ~~Stack back-end, front-end, persistance et client mobile.~~ Décidé le 30/11/2026 : Node.js avec TypeScript, React, PostgreSQL ; mobile en Kotlin natif avec Jetpack Compose (décidé le 01/12/2026). | Jalon 1 |
 | 14 | ~~Liste des services, Actions et REActions, avec le cas d'usage réel de chacun.~~ Fait le 30/11/2026 : [liste-areas.md](../docs/planning/liste-areas.md). | Jalon 1 |
 | 15 | ~~Fournisseur d'identité OIDC.~~ Google, décidé le 30/11/2026. | Jalon 1 |
 | 16 | ~~Les deux langues supportées.~~ Français et anglais, décidé le 30/11/2026. | Jalon 1 |
-| 17 | Question d'architecture de chaque membre. | Jalon 1 |
+| 17 | ~~Question d'architecture de chaque membre.~~ Fait : [questions-architecture.md](../docs/planning/questions-architecture.md). | Jalon 1 |
 | 18 | Forme du builder (canvas, liste d'étapes, assistant) et sa justification. | Semaine 2 |
 | 19 | Découpage en conteneurs. | Semaine 2 |
 | 20 | Mécanisme de confirmation de compte. | Semaine 2 |

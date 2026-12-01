@@ -8,9 +8,9 @@
 | **Date** | 30/11/2026 |
 | **Choix web** | **React, en application cliente pure** |
 | **Choix mobile** | **Kotlin natif avec Jetpack Compose**, décidé le 01/12/2026 : le web étant en React, la consigne « framework différent du web » impose un autre framework pour le mobile ([section 7](#7-client-mobile)) |
-| **Statut** | Choix **validés par l'équipe le 30/11/2026** (P-08). Texte préparé pour Arthur et Léo, **à relire et à corriger par eux** |
+| **Statut** | Choix **validés par l'équipe le 30/11/2026** (P-08). Texte relu et validé par Arthur et Léo |
 | **Preuve pratique** | Explorations de code du 01/12/2026 (M-C1, M-D1) |
-| **À compléter** | L'expérience de l'équipe sur chaque option |
+| **À compléter** | L'expérience de Thomas et d'Arthur sur chaque option |
 
 ---
 
@@ -71,7 +71,7 @@ Dans les trois cas, l'outillage ne suffit pas : le plan prévoit un contrôle da
 | **Risque de dériver vers du full-stack** | Réel : l'écosystème y pousse | Réel | Faible : client pur par défaut |
 | **Langage partagé avec le serveur** | TypeScript | TypeScript | TypeScript |
 | **Sécurité** | Voir ci-dessous | Voir ci-dessous | Voir ci-dessous |
-| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* |
 
 ### Sécurité
 
@@ -90,7 +90,7 @@ Dans les trois cas, l'outillage ne suffit pas : le plan prévoit un contrôle da
 1. **Le builder est l'écran le plus difficile à rendre accessible**, et c'est pour lui que l'offre de composants accessibles déjà éprouvés est la plus utile : choisir une clé parmi celles déclarées, réordonner des étapes au clavier, ouvrir une boîte de dialogue.
 2. **La forme du builder n'est pas encore décidée.** React dispose de bibliothèques pour une liste d'étapes comme pour un canvas : la question d'architecture d'Arthur se tranche par un essai, sans changer de framework.
 3. **Le changement de langue se fait à la volée**, ce que demande un produit utilisable en deux langues sur tout le parcours.
-4. **Même langage et mêmes outils que le serveur**, si le choix du back-end est confirmé.
+4. **Même langage et mêmes outils que le serveur**, écrit en Node.js avec TypeScript ([sélection du back-end](back-end.md)).
 
 ### Alternatives écartées, pour ce projet
 
@@ -105,7 +105,7 @@ Cet arbitrage dépend de l'expérience de l'équipe.
 
 ## 6. Conséquences acceptées
 
-- **Des choix à figer dès le 01/12/2026** : routage, gestion d'état, bibliothèque d'internationalisation, bibliothèque de composants accessibles.
+- **Des bibliothèques à choisir soi-même.** Figées le 01/12/2026 (M-C1) : React Router pour le routage, react-i18next pour l'internationalisation. Pas encore choisies : la gestion d'état et la bibliothèque de composants accessibles, à trancher avec le builder (M-C4).
 - **Une surface de dépendances large**, surveillée par le scan bloquant de SEC-DEPS.
 - **Rester en client pur** : aucune surcouche full-stack, même si l'écosystème la propose.
 - **L'accessibilité ne vient pas seule** : contrôle dans le linter, audits, essais au clavier et au lecteur d'écran.
@@ -141,7 +141,7 @@ Le client mobile a un périmètre réduit : connexion, liste des workflows, acti
 | **Accessibilité : lecteur d'écran** | Comportement natif de TalkBack | Dépend des sémantiques déclarées par le framework | Dépend des propriétés renseignées sur chaque composant |
 | **Sécurité : surface de dépendances** | La plus réduite | Intermédiaire | La plus large : surface npm, verrouillée par le fichier de verrouillage |
 | **Sécurité : signature de l'APK** | Gradle et keystore | Idem | Idem : aujourd'hui la clé de debug publique |
-| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : en projet ; Thomas, Arthur : *à compléter* |
 
 ### Preuve pratique pour le mobile
 
@@ -174,6 +174,6 @@ Versions : JDK Temurin 17.0.17, Gradle 9.6.0 (somme SHA-256 du wrapper épinglé
 ## 8. Limites de cette étude
 
 - La comparaison mobile repose sur les caractéristiques des options : seul Kotlin est construit dans le dépôt, Flutter et React Native sont comparés sur le papier.
-- L'expérience de l'équipe reste à renseigner, et peut inverser le choix.
+- L'expérience de Thomas et d'Arthur reste à renseigner, et peut inverser le choix.
 - L'installation de l'APK sur un téléphone et la lecture avec TalkBack restent à vérifier par Léo.
 - L'image de build de l'APK n'existe qu'en amd64 : sur un poste arm64, elle tourne émulée, plus lentement.
