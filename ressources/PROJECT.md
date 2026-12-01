@@ -110,7 +110,7 @@
 - **[S]** Les clients gèrent la présentation et l'interaction. La logique et les règles métier appartiennent au serveur applicatif.
 - **[S]** Le serveur sert une description **OpenAPI** de son API HTTP, accompagnée d'une interface navigable. Cette description est le **contrat** entre clients et serveur, construits en parallèle par des membres différents. Elle couvre tous les endpoints appelés par les clients, réponses d'erreur comprises. **Un test échoue lorsque l'implémentation et la description divergent.**
 - **[S]** Les **frameworks full-stack sont fortement déconseillés** : une base de code unique brouille la frontière exigée entre clients et serveur et complique la répartition du travail.
-- **[S]** Le client web et le client mobile **n'utilisent pas le même framework** (précision pédagogique reçue sur Teams avant la défense du jalon Plan). Le choix React pour le web et React Native pour le mobile est à faire confirmer par un examinateur le 02/12/2026 ; l'argumentaire est en [section 7 de front-end.md](../docs/tech-selection/front-end.md#consigne--un-framework-différent-pour-le-web-et-le-mobile).
+- **[S]** Le client web et le client mobile **n'utilisent pas le même framework** (précision pédagogique reçue sur Teams avant la défense du jalon Plan). D'où Kotlin natif pour le mobile, à côté de React pour le web ([section 7 de front-end.md](../docs/tech-selection/front-end.md#7-client-mobile)).
 - **[S]** Le client web supporte les navigateurs courants. Le client mobile cible Android et permet de **configurer l'adresse réseau du serveur**.
 - **[S]** **Découverte des services** : pendant que la stack tourne, le serveur expose une description lisible par machine des Services, Actions et REActions disponibles. Elle donne assez d'informations pour que les clients découvrent identifiants, descriptions et paramètres **sans coder le catalogue en dur**. Le schéma exact relève de la modélisation du groupe : il doit être documenté, versionnable et cohérent avec ce que les clients proposent réellement.
 - **[S]** Les hooks tournent de façon autonome et la logique métier est isolée derrière des abstractions (attendu du jalon final).
@@ -281,7 +281,7 @@ Les attendus détaillés de chaque jalon sont en [section 7](#7-jalons-et-deadli
 | Hébergement du dépôt | GitHub. Outil d'intégration continue **à confirmer** |
 | Back-end | Node.js avec TypeScript. Framework **à confirmer** après l'exploration du 01/12/2026 ([document de sélection](../docs/tech-selection/back-end.md)) |
 | Client web | React, en application cliente pure ([document de sélection](../docs/tech-selection/front-end.md)) |
-| Client mobile | **À confirmer le 02/12/2026** au regard de la consigne « framework différent du web ». Deux versions prêtes : React Native (branche `feat/m-d1-compose-mobile`, retenu le 01/12/2026) et Kotlin natif avec Jetpack Compose (branche `feat/m-d1-kotlin-mobile`, repli, fusionnée seulement si l'examinateur refuse React + React Native) ; voir le [document de sélection](../docs/tech-selection/front-end.md#7-client-mobile) |
+| Client mobile | Kotlin natif avec Jetpack Compose, décidé le 01/12/2026 : framework différent du web, comme l'exige la consigne ([document de sélection](../docs/tech-selection/front-end.md#7-client-mobile)) |
 | Persistance | PostgreSQL ([document de sélection](../docs/tech-selection/persistance.md)) |
 
 ### 4.3 Choix libres encore ouverts
@@ -965,7 +965,7 @@ docs/
 | # | Décision | Échéance conseillée [P] |
 |---|---|---|
 | 12 | ~~Validation de la sélection de features ([section 5.3](#53-synthèse-de-la-sélection)).~~ Fait le 30/11/2026. Sa justification d'apprentissage est en brouillon, à relire par chaque membre. | Jalon 1 |
-| 13 | ~~Stack back-end, front-end, persistance et client mobile.~~ Décidé le 30/11/2026 : Node.js avec TypeScript, React, PostgreSQL ; mobile en React Native, à confirmer le 01/12/2026. | Jalon 1 |
+| 13 | ~~Stack back-end, front-end, persistance et client mobile.~~ Décidé le 30/11/2026 : Node.js avec TypeScript, React, PostgreSQL ; mobile en Kotlin natif avec Jetpack Compose (décidé le 01/12/2026). | Jalon 1 |
 | 14 | ~~Liste des services, Actions et REActions, avec le cas d'usage réel de chacun.~~ Fait le 30/11/2026 : [liste-areas.md](../docs/planning/liste-areas.md). | Jalon 1 |
 | 15 | ~~Fournisseur d'identité OIDC.~~ Google, décidé le 30/11/2026. | Jalon 1 |
 | 16 | ~~Les deux langues supportées.~~ Français et anglais, décidé le 30/11/2026. | Jalon 1 |

@@ -7,7 +7,7 @@
 | **Responsables** | Arthur (rôle C, client web) ; Léo pour la partie mobile (rôle D) |
 | **Date** | 30/11/2026 |
 | **Choix web** | **React, en application cliente pure** |
-| **Choix mobile** | **Kotlin natif avec Jetpack Compose**, bascule du 01/12/2026 : la consigne « framework différent du web » exclut React Native à côté de React. Cette branche porte la version Kotlin ; la version React Native est conservée sur la branche `feat/m-d1-compose-mobile` et ses mesures restent en [section 7](#7-client-mobile) à titre d'historique |
+| **Choix mobile** | **Kotlin natif avec Jetpack Compose**, décidé le 01/12/2026 : le web étant en React, la consigne « framework différent du web » impose un autre framework pour le mobile ([section 7](#7-client-mobile)) |
 | **Statut** | Choix **validés par l'équipe le 30/11/2026** (P-08). Texte préparé pour Arthur et Léo, **à relire et à corriger par eux** |
 | **Preuve pratique** | Explorations de code du 01/12/2026 (M-C1, M-D1) |
 | **À compléter** | L'expérience de l'équipe sur chaque option |
@@ -141,75 +141,39 @@ Le client mobile a un périmètre réduit : connexion, liste des workflows, acti
 | **Accessibilité : lecteur d'écran** | Comportement natif de TalkBack | Dépend des sémantiques déclarées par le framework | Dépend des propriétés renseignées sur chaque composant |
 | **Sécurité : surface de dépendances** | La plus réduite | Intermédiaire | La plus large : surface npm, verrouillée par le fichier de verrouillage |
 | **Sécurité : signature de l'APK** | Gradle et keystore | Idem | Idem : aujourd'hui la clé de debug publique |
-| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune avant l'exploration M-D1 ; autres membres : *à compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
 
-### Preuve pratique pour le mobile (React Native, historique)
+### Preuve pratique pour le mobile
 
-Exploration de code du 01/12/2026 (M-D1), dans [`mobile/`](../../mobile/) : React Native 0.88.1 (modèle de la ligne de commande communautaire, sans Expo), React 19.3, Hermes, nouvelle architecture, TypeScript ; i18next et react-i18next, comme le web ; règles `eslint-plugin-react-native-a11y` en erreur ; tests `@testing-library/react-native` par rôle et par libellé. Mesures faites sous Windows 11, Docker Desktop avec 16 Go de mémoire et 12 processeurs.
+Exploration de code du 01/12/2026 (M-D1), dans [`mobile/`](../../mobile/) : application Kotlin + Jetpack Compose, un écran (titre, texte, boutons Français / English, langue initiale = langue de l'appareil), APK produit par le service `mobile` de Docker Compose et servi par le web sur `/client.apk`.
 
-| Affirmation | Comment la vérifier | Résultat |
-|---|---|---|
-| L'APK se construit dans Docker, sans outil Android installé | `docker build -t area-mobile mobile/` | **Vérifié le 01/12/2026** : premier essai réussi, donc pas de bascule vers Kotlin. Le build lance le linter, la vérification des types et les tests, et échoue si l'un d'eux échoue. Android : compileSdk 37, targetSdk 36, minSdk 24, NDK 27.1.12297006, Gradle 9.4.1 |
-| Le premier build est acceptable | `docker build` avec les caches npm et Gradle vides | **Vérifié** : 4 min 27 s, plus 1 min 25 s pour télécharger l'image de build la première fois |
-| Une reconstruction est plus rapide | `docker build` après un changement d'une ligne dans `fr.json`, puis sans changement | **Vérifié** : 2 min 40 s après la modification, 2 s sans changement (toutes les couches en cache) |
-| L'APK est léger et autonome | Taille du fichier ; contenu de l'archive | **Vérifié** : 19 Mo (19 055 366 octets lors de la mesure ; la taille bouge de quelques octets quand le code JavaScript change), uniquement `lib/arm64-v8a`, avec `assets/index.android.bundle` : le JavaScript est embarqué, aucun serveur Metro n'est nécessaire. Paquet `com.area.mobile`, minSdk 24, targetSdk 36 |
-| L'APK est signé | `apksigner verify --print-certs` | **Vérifié** : signature valide, certificat `CN=Android Debug`. Limite : c'est la clé de debug publique du modèle, acceptable pour une démonstration, pas pour un store |
-| Les images restent de taille raisonnable | `docker image ls` | **Vérifié** : image de build 6,53 Go sur disque (1,85 Go de contenu compressé) ; image finale `mobile` 35,8 Mo, avec le seul fichier `/out/client.apk` ; pour comparaison, `postgres:18-alpine` 433 Mo, `server` 277 Mo, `web` 74,1 Mo |
-| Le linter signale une erreur d'accessibilité | `npm run lint:a11y-demo` dans `mobile/` | **Vérifié** : la commande échoue sur 2 erreurs volontaires de `mobile/a11y-demo/` (`react-native-a11y/has-valid-accessibility-descriptors` et `react-native-a11y/has-valid-accessibility-ignores-invert-colors`). `npm run lint`, sur le vrai code, passe |
-| Le code passe les contrôles | `npm run typecheck` et `npm test` dans `mobile/` | **Vérifié** : les types passent ; 4 tests passent (langues, parité des clés fr et en, rôles et libellés). Chaque bouton a un rôle, un libellé, une aide, `accessibilityState.selected` et une cible d'au moins 48 dp ; le titre a le rôle `header` |
-| Aucun secret n'entre dans les images ni dans les journaux | `docker compose config`, `docker history` des quatre images, inspection des conteneurs, journaux | **Vérifié** : aucune variable OAuth, OIDC ou de bot et aucun `env_file` dans la configuration ; aucun `change-me`, `POSTGRES_PASSWORD` ni `secret` dans l'historique des images ; aucun fichier `.env*` dans les conteneurs `server` et `web` ; aucun `change-me` dans les journaux ; l'image `mobile` ne contient que l'APK, sans `.env` ni keystore |
-| La stack démarre depuis un clone neuf | Clone de la branche, `cp .env.example .env`, `docker compose build --no-cache`, `docker compose up -d`, puis `curl` | **Vérifié** : build en 3 min 52 s (caches npm et Gradle chauds, cache de couches désactivé), démarrage en 6,5 s ; `db` sain, `server` sain, `web` démarré, `mobile` terminé avec le code 0 ; `/health` répond, `/` renvoie 200, `/client.apk` renvoie 200 avec le type `application/vnd.android.package-archive` ; APK de même taille à l'octet près |
-| L'APK s'installe et TalkBack le lit | Installer l'APK sur un téléphone, activer TalkBack, parcourir l'écran | **À vérifier par Léo** : ni `adb` ni appareil sur le poste de l'exploration |
-
-**Décision du 01/12/2026 (historique, remplacée par la bascule ci-dessous sur cette branche).** React Native est retenu. Le critère posé le 30/11/2026 (P-08) était : celle des options qui produit un APK installable depuis un clone neuf, de façon fiable et en un temps acceptable, l'emporte ; à temps de build comparable, le langage partagé départage. Le résultat : l'APK se construit depuis un clone neuf avec `docker compose up`, de façon fiable (même taille à l'octet près dans le clone neuf), en 4 min 27 s à froid et environ 2 min 40 s après un changement, ce qui est acceptable. Le web et le mobile partagent le langage et la bibliothèque d'internationalisation. L'étape de repli n'a pas servi : l'exploration a réussi au premier essai, donc Kotlin natif n'a pas été construit. Il reste l'option de repli, pour sa chaîne de build plus courte.
-
-### Preuve pratique pour le mobile (Kotlin)
-
-**Bascule du 01/12/2026.** La consigne « un framework différent pour le web et le mobile » ([plus bas](#consigne--un-framework-différent-pour-le-web-et-le-mobile)) peut faire refuser React + React Native. Le repli prévu par le plan est donc construit : [`mobile/`](../../mobile/) est une application Kotlin + Jetpack Compose, avec le même contrat (APK `/out/client.apk`, service `mobile` de Compose inchangé) et les mêmes fonctions (un écran, titre, texte, boutons Français / English, langue initiale = langue de l'appareil). Les mesures React Native ci-dessus restent comme historique.
-
-Versions : JDK Temurin 17.0.17, Gradle 9.6.0 (somme SHA-256 du wrapper épinglée), Android Gradle Plugin 9.5.3, Kotlin 2.4.21, Compose BOM 2026.11.01, compileSdk 37.1, targetSdk 36, minSdk 24, outils en ligne de commande Android 15859902 (somme SHA-1 vérifiée au build), build-tools 37.0.0. Pas de NDK. Mesures faites le 01/12/2026, mêmes machine et conditions que ci-dessus.
+Versions : JDK Temurin 17.0.17, Gradle 9.6.0 (somme SHA-256 du wrapper épinglée), Android Gradle Plugin 9.5.3, Kotlin 2.4.21, Compose BOM 2026.11.01, compileSdk 37.1, targetSdk 36, minSdk 24, outils en ligne de commande Android 15859902 (somme SHA-1 vérifiée au build), build-tools 37.0.0. Pas de NDK. Mesures faites le 01/12/2026 sous Windows 11, Docker Desktop avec 16 Go de mémoire et 12 processeurs.
 
 | Affirmation | Comment la vérifier | Résultat |
 |---|---|---|
 | L'APK se construit dans Docker, sans outil Android installé | `docker build -t area-mobile mobile/` | **Vérifié** : le build lance Android Lint, les tests unitaires et `assembleRelease`, et échoue si l'un d'eux échoue. Trois échecs de réglage ont été corrigés en route : Gradle 9.6.0 minimum pour AGP 9.5, compileSdk 37.1 exigé par Compose, deux règles Lint de Compose |
 | Le premier build est acceptable | `docker builder prune -af` (caches de couches et de Gradle vides), puis `docker build` | **Vérifié** : 2 min 27 s (dont 1 min 43 s de Gradle). L'image de base JDK était déjà en local : son téléchargement n'est pas compté |
-| Une reconstruction est plus rapide | `docker build` après un changement d'une ligne dans `strings.xml`, puis sans changement | **Vérifié** : 31 s après la modification, 2 s sans changement. Pour mémoire, React Native : 2 min 40 s et 2 s |
-| L'APK est léger et autonome | Taille du fichier ; `aapt2 dump badging` | **Vérifié** : 9 204 042 octets (9,2 Mo, contre 19 Mo en React Native). Paquet `com.area.mobile`, versionCode 1, nom `AREA`, minSdk 24, targetSdk 36, activité `com.area.mobile.MainActivity`. Quatre bibliothèques natives (`.so`) viennent de Compose, pour quatre architectures : aucune ne vient du projet |
+| Une reconstruction est plus rapide | `docker build` après un changement d'une ligne dans `strings.xml`, puis sans changement | **Vérifié** : 31 s après la modification, 2 s sans changement |
+| L'APK est léger et autonome | Taille du fichier ; `aapt2 dump badging` | **Vérifié** : 9 204 042 octets (9,2 Mo). Paquet `com.area.mobile`, versionCode 1, nom `AREA`, minSdk 24, targetSdk 36, activité `com.area.mobile.MainActivity`. Quatre bibliothèques natives (`.so`) viennent de Compose, pour quatre architectures : aucune ne vient du projet |
 | L'APK est signé | `apksigner verify --print-certs` dans l'image de build | **Vérifié** : signature V2 valide, certificat `CN=Android Debug`. Limite inchangée : clé de debug publique (`app/debug.keystore`), démonstration uniquement |
-| Les images restent de taille raisonnable | `docker image ls` | **Vérifié** : image de build 1,82 Go (6,53 Go en React Native) ; image finale `mobile` 24,7 Mo (35,8 Mo en React Native), avec le seul fichier `/out/client.apk` |
+| Les images restent de taille raisonnable | `docker image ls` | **Vérifié** : image de build 1,82 Go ; image finale `mobile` 24,7 Mo, avec le seul fichier `/out/client.apk` |
 | Android Lint signale une erreur d'accessibilité | `./gradlew lint -Pa11yDemo` dans l'image de build | **Vérifié** : échec (« BUILD FAILED ») sur `app/src/a11yDemo/res/layout/a11y_demo.xml:10`, `Missing contentDescription attribute on image [ContentDescription]`. `./gradlew lint` sans l'option, sur le vrai code, passe |
 | Le code passe les contrôles | Rapports de `testDebugUnitTest` | **Vérifié** : 3 tests passent (`LanguageTest` : 2, `StringsParityTest` : 1). Les tests de `testReleaseUnitTest` n'existent pas : AGP 9 ne crée pas cette tâche par défaut, `testDebugUnitTest` couvre les mêmes sources. **Pas de test d'interface Compose** : il demande un émulateur ou Robolectric, non ajouté |
-| Aucun secret n'entre dans les images ni dans les journaux | `docker run` sur l'image finale, `docker history`, `docker compose config` | **Vérifié** : l'image finale ne contient que `/out/client.apk` (ni `.env` ni keystore) ; aucun motif `change-me`, `password`, `secret` ou `token` dans l'historique des couches ; `MOBILE_ABIS` n'existe plus |
+| Aucun secret n'entre dans les images ni dans les journaux | `docker run` sur l'image finale, `docker history`, `docker compose config` | **Vérifié** : l'image finale ne contient que `/out/client.apk` (ni `.env` ni keystore) ; aucun motif `change-me`, `password`, `secret` ou `token` dans l'historique des couches |
 | La stack démarre | `docker compose up --build -d`, `docker compose ps -a`, `curl -fsSI .../client.apk` | **Vérifié** : `db` sain, `server` sain, `web` démarré, `mobile` terminé avec le code 0 ; `/` renvoie 200 ; `/client.apk` renvoie 200, `application/vnd.android.package-archive`, 9 204 042 octets. Port web 8082 pour la mesure (8081 occupé par une autre pile). `npm test` (24) et `npm run typecheck` à la racine, `npm run lint` et `npm test` (6) dans `web/` passent |
 | L'APK s'installe et TalkBack le lit | Installer l'APK sur un téléphone, activer TalkBack, parcourir l'écran | **À vérifier par Léo** : ni appareil ni `adb` sur le poste. Le basculement de langue dans l'application n'a pas non plus été exécuté sur un appareil |
 
-**Décision.** Kotlin natif est retenu **si l'examinateur refuse React + React Native** ; cette branche est fusionnée seulement dans ce cas. Le critère du 30/11/2026 est tenu aussi : APK installable depuis un clone neuf, en 2 min 27 s à froid et 31 s après un changement, plus court et plus léger que React Native. Ce que l'on perd : plus de langage ni de bibliothèque d'internationalisation partagés avec le web.
+**Décision du 01/12/2026 : Kotlin natif avec Jetpack Compose.** Le client mobile se développe en Kotlin avec Jetpack Compose ; c'est le cadre de toutes les tâches mobiles (M-D3 et suivantes).
 
-### Consigne : un framework différent pour le web et le mobile
-
-**Consigne.** Précision pédagogique reçue sur Teams : le client web et le client mobile ne doivent pas utiliser le même framework. Elle ne figure pas dans le sujet. Elle est arrivée après la décision du 01/12/2026 ; nous demandons le 02/12/2026 à un examinateur si React (web) et React Native (mobile) comptent comme deux frameworks différents.
-
-**Pourquoi nous les considérons comme différents.**
-
-| Point | Web : React + React DOM | Mobile : React Native |
-|---|---|---|
-| Ce qui est rendu | Un arbre DOM dans un navigateur | Des vues Android natives, sans DOM ni HTML |
-| Composants de base | `div`, `button`, `img`, formulaires HTML | `View`, `Text`, `Pressable`, `Image` |
-| Mise en page et style | CSS | `StyleSheet` et moteur Yoga (flexbox seulement) |
-| Accessibilité | ARIA et HTML sémantique, `jsx-a11y` | Propriétés `accessibilityRole` et `accessibilityLabel` reliées à TalkBack, `eslint-plugin-react-native-a11y` |
-| Chaîne de build | Vite, sortie HTML et JavaScript | Metro, Hermes, Gradle et NDK, sortie APK |
-| Tests | Testing Library DOM, jsdom, axe-core | Testing Library React Native, Jest |
-| Code partagé dans le dépôt | Aucun avec `mobile/` : `package.json`, composants et écrans propres | Aucun avec `web/` : `package.json`, composants et écrans propres |
-
-**Ce qui est commun, à dire franchement.** Le modèle de composants et les hooks de la bibliothèque React, le langage TypeScript et la bibliothèque d'internationalisation i18next. Un examinateur peut juger que cela suffit à en faire « le même framework ».
-
-**Si la réponse est non.** Le mobile passe en Kotlin natif (déjà construit sur la branche `feat/m-d1-kotlin-mobile`, voir la preuve pratique Kotlin ci-dessus) avec Jetpack Compose, l'option de repli de cette section. Le contrat avec Docker Compose ne change pas : le service `mobile` produit toujours `/out/client.apk`, servi par le web sur `/client.apk`.
+- **Consigne.** Précision pédagogique reçue sur Teams : le client web et le client mobile n'utilisent pas le même framework. Le web étant en React, React Native est écarté : il repose sur la même bibliothèque React.
+- **Pourquoi Kotlin plutôt que Flutter.** Chaîne de build la plus courte (JDK et SDK Android, sans NDK ni second langage), accessibilité native avec TalkBack et contrôlée par Android Lint, surface de dépendances la plus réduite. Le critère du 30/11/2026 (P-08) est tenu : APK installable depuis un clone neuf, en 2 min 27 s à froid et 31 s après un changement.
+- **Ce que l'on accepte.** Un langage de plus dans l'équipe, et aucun code partagé avec le web : traductions (`strings.xml`), tests et client d'API sont propres au mobile.
 
 ---
 
 ## 8. Limites de cette étude
 
-- La comparaison repose sur les caractéristiques des options, pas sur un essai des trois : pour le mobile, React Native et Kotlin ont été construits (mesures ci-dessus), Flutter est comparé sur le papier.
+- La comparaison mobile repose sur les caractéristiques des options : seul Kotlin est construit dans le dépôt, Flutter et React Native sont comparés sur le papier.
 - L'expérience de l'équipe reste à renseigner, et peut inverser le choix.
 - L'installation de l'APK sur un téléphone et la lecture avec TalkBack restent à vérifier par Léo.
 - L'image de build de l'APK n'existe qu'en amd64 : sur un poste arm64, elle tourne émulée, plus lentement.

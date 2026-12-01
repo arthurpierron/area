@@ -2,7 +2,7 @@
 
 Application cliente Android pure (Kotlin + Jetpack Compose). Aucune logique métier : tout passera par l'API du serveur.
 
-État au 01/12/2026 : tâche M-D1 — un écran, deux langues, règles d'accessibilité contrôlées. Cette branche remplace la version React Native, parce que le web et le mobile ne doivent pas utiliser le même framework ([détail](../docs/tech-selection/front-end.md#7-client-mobile)).
+État au 01/12/2026 : tâche M-D1 — un écran, deux langues, règles d'accessibilité contrôlées. Le mobile est en Kotlin parce que le web et le mobile ne doivent pas utiliser le même framework ([détail](../docs/tech-selection/front-end.md#7-client-mobile)) : tout nouveau code mobile s'écrit en Kotlin avec Jetpack Compose.
 
 ## Commandes
 
@@ -25,7 +25,7 @@ Depuis la racine du dépôt :
 docker compose up --build
 ```
 
-Le service `mobile` construit l'APK, le copie dans le volume partagé puis s'arrête avec le code 0 ; les autres services continuent de tourner. Durées et tailles mesurées : [section 7 de front-end.md](../docs/tech-selection/front-end.md#preuve-pratique-pour-le-mobile-kotlin).
+Le service `mobile` construit l'APK, le copie dans le volume partagé puis s'arrête avec le code 0 ; les autres services continuent de tourner. Durées et tailles mesurées : [section 7 de front-end.md](../docs/tech-selection/front-end.md#preuve-pratique-pour-le-mobile).
 
 Pour récupérer l'APK :
 

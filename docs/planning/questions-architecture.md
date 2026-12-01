@@ -147,10 +147,9 @@ Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du servic
 
 ### Résultat de l'exploration du 01/12/2026
 
-- **APK** : construit pendant le build de l'image du service `mobile`, en plusieurs étapes, avec un cache BuildKit pour Gradle (et pour npm dans la version React Native). À l'exécution, ce service ponctuel copie l'APK dans le volume `apk` et s'arrête avec le code 0 ; `web` monte ce volume en lecture seule et le sert sur `/client.apk`.
-- **Durées mesurées** : téléchargement de l'image de build 1 min 25 s ; premier build, caches vides, 4 min 27 s ; reconstruction après une ligne modifiée dans `fr.json` 2 min 40 s ; sources inchangées 2 s. Depuis un clone neuf : `docker compose build --no-cache` 3 min 52 s (caches npm et Gradle chauds), puis `docker compose up -d` 6,5 s.
-- **Secrets** : aucun secret dans les images finales ; l'image finale `mobile` ne contient que l'APK, signé pendant l'étape de build avec la clé de debug publique du modèle. Détail dans la [preuve pratique](../tech-selection/front-end.md#preuve-pratique-pour-le-mobile-react-native-historique).
-- **Version Kotlin (repli, branche `feat/m-d1-kotlin-mobile`)** : même contrat, mêmes services Compose. Mesures du 01/12/2026 : premier build, caches vides, 2 min 27 s ; après une ligne modifiée 31 s ; sources inchangées 2 s ; APK 9,2 Mo ; image finale 24,7 Mo ; image de build 1,82 Go. Détail dans la [preuve pratique Kotlin](../tech-selection/front-end.md#preuve-pratique-pour-le-mobile-kotlin). Fusionnée seulement si l'examinateur refuse React + React Native.
+- **APK** : application Kotlin + Jetpack Compose, construite pendant le build de l'image du service `mobile`, en plusieurs étapes, avec un cache BuildKit pour Gradle. À l'exécution, ce service ponctuel copie l'APK dans le volume `apk` et s'arrête avec le code 0 ; `web` monte ce volume en lecture seule et le sert sur `/client.apk`.
+- **Durées mesurées** : premier build, caches vides, 2 min 27 s ; après une ligne modifiée 31 s ; sources inchangées 2 s. APK 9,2 Mo ; image finale 24,7 Mo ; image de build 1,82 Go.
+- **Secrets** : aucun secret dans les images finales ; l'image finale `mobile` ne contient que l'APK, signé pendant l'étape de build avec la clé de debug Android publique. Détail dans la [preuve pratique](../tech-selection/front-end.md#preuve-pratique-pour-le-mobile).
 - **Découpage des hooks** : non investigué, les hooks ne sont pas encore écrits. La vérification 4 reste à faire.
 
 ---
