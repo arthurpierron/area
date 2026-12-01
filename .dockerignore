@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/dist
+**/*.log
+.env
+.env.*
+!.env.example
+docs
+ressources
+tests
+CLAUDE.md
