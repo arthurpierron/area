@@ -71,7 +71,7 @@ Dans les trois cas, l'outillage ne suffit pas : le plan prévoit un contrôle da
 | **Risque de dériver vers du full-stack** | Réel : l'écosystème y pousse | Réel | Faible : client pur par défaut |
 | **Langage partagé avec le serveur** | TypeScript | TypeScript | TypeScript |
 | **Sécurité** | Voir ci-dessous | Voir ci-dessous | Voir ci-dessous |
-| **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
 
 ### Sécurité
 
@@ -141,7 +141,7 @@ Le client mobile a un périmètre réduit : connexion, liste des workflows, acti
 | **Accessibilité : lecteur d'écran** | Comportement natif de TalkBack | Dépend des sémantiques déclarées par le framework | Dépend des propriétés renseignées sur chaque composant |
 | **Sécurité : surface de dépendances** | La plus réduite | Intermédiaire | La plus large : surface npm, verrouillée par le fichier de verrouillage |
 | **Sécurité : signature de l'APK** | Gradle et keystore | Idem | Idem : aujourd'hui la clé de debug publique |
-| **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune avant l'exploration M-D1 ; autres membres : *à compléter* |
 
 ### Preuve pratique pour le mobile
 

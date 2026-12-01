@@ -58,7 +58,7 @@ Deux besoins pèsent plus que les autres :
 | **Dans Docker Compose** | Une image officielle, un conteneur | Une image officielle, un conteneur | Une image officielle, mais un replica set à initialiser pour les transactions |
 | **Contrôle de santé (SYS-HEALTH)** | Commande de disponibilité fournie | Commande de disponibilité fournie | Commande de disponibilité fournie |
 | **Accessibilité** | Sans objet | Sans objet | Sans objet |
-| **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
+| **Expérience de l'équipe** | Léo : CartePro (avec Prisma), Octopus (déploiement) ; autres membres : *à compléter* | Léo : MySQL (Epytodo) ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
 
 **Accessibilité.** Aucune des trois options n'influe sur l'accessibilité des clients. Le seul lien est de stocker la langue préférée de l'utilisateur, ce que les trois permettent. Ce critère ne départage donc pas les options ; il est traité dans le document de sélection du front-end.
 
