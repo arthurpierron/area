@@ -281,7 +281,7 @@ Les attendus détaillés de chaque jalon sont en [section 7](#7-jalons-et-deadli
 | Hébergement du dépôt | GitHub. Outil d'intégration continue **à confirmer** |
 | Back-end | Node.js avec TypeScript. Framework **à confirmer** après l'exploration du 01/12/2026 ([document de sélection](../docs/tech-selection/back-end.md)) |
 | Client web | React, en application cliente pure ([document de sélection](../docs/tech-selection/front-end.md)) |
-| Client mobile | React Native, retenu après l'exploration du 01/12/2026. **À confirmer** le 02/12/2026 au regard de la consigne « framework différent du web » ; sinon Kotlin natif, l'option de repli ([document de sélection](../docs/tech-selection/front-end.md#7-client-mobile)) |
+| Client mobile | **À confirmer le 02/12/2026** au regard de la consigne « framework différent du web ». Deux versions prêtes : React Native (branche `feat/m-d1-compose-mobile`, retenu le 01/12/2026) et Kotlin natif avec Jetpack Compose (branche `feat/m-d1-kotlin-mobile`, repli, fusionnée seulement si l'examinateur refuse React + React Native) ; voir le [document de sélection](../docs/tech-selection/front-end.md#7-client-mobile) |
 | Persistance | PostgreSQL ([document de sélection](../docs/tech-selection/persistance.md)) |
 
 ### 4.3 Choix libres encore ouverts
