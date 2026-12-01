@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">AREA</string>
+    <string name="home_title">Automate your services</string>
+    <string name="home_intro">AREA connects your services: when an Action happens, REActions run without you having to open the app.</string>
+    <string name="language_label">Language</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_hint">Changes the app language</string>
+</resources>

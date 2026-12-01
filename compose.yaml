@@ -51,8 +51,6 @@ services:
   mobile:
     build:
       context: ./mobile
-      args:
-        MOBILE_ABIS: "${MOBILE_ABIS:-arm64-v8a}"
     volumes:
       - apk:/apk
     restart: "no"

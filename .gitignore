@@ -29,7 +29,8 @@ CLAUDE.md
 *.apk
 *.aab
 client.apk
-mobile/android/.gradle/
-mobile/android/build/
-mobile/android/app/build/
-mobile/android/local.properties
+mobile/.gradle/
+mobile/build/
+mobile/app/build/
+mobile/.kotlin/
+mobile/local.properties
