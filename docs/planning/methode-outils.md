@@ -144,7 +144,7 @@ Puis copier `.env.example` en `.env` et y placer ses propres valeurs. Le fichier
 |---|---|
 | Premier commit | Fait |
 | `.gitignore` | Fait : PDF du sujet, fichiers `.env`, fichiers d'éditeurs |
-| `.env.example` | Version initiale ; complétée avec la stack le 01/12/2026 (M-D1) |
+| `.env.example` | Fait : complété avec la stack le 01/12/2026 (M-D1) ; `make up` le copie en `.env` s'il manque |
 | Scan de secrets avant commit | Fait et testé : un faux jeton GitHub, une fausse clé privée et un fichier `.env` sont refusés |
 | Méthode et outils | Ce document |
 | **Créer le GitHub Project et y importer les tâches** | **À faire par Léo**, à partir de [taches.tsv](taches.tsv) |
