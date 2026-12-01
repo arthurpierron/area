@@ -1,5 +1,6 @@
 import { buildApp } from './app.js';
 import { ConfigError, loadConfig } from './core/config.js';
+import { createPool } from './db/pool.js';
 
 let config;
 try {
@@ -14,9 +15,25 @@ try {
 
 const app = await buildApp({ logLevel: config.logLevel });
 
+// La base est jointe avant d'ouvrir le port : un serveur qui écoute a une base utilisable.
+const db = config.databaseUrl ? createPool(config.databaseUrl) : undefined;
+if (db) {
+  try {
+    await db.query('SELECT 1');
+    app.log.info('database reachable');
+  } catch (err) {
+    // Le message seul : l'objet d'erreur du pilote peut contenir la chaîne de connexion
+    app.log.fatal(`database unreachable: ${err instanceof Error ? err.message : String(err)}`);
+    process.exit(1);
+  }
+} else {
+  app.log.warn('DATABASE_URL is not set: starting without a database');
+}
+
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, async () => {
     await app.close();
+    await db?.end();
     process.exit(0);
   });
 }
