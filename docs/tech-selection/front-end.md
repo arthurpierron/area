@@ -41,7 +41,7 @@ Les trois sont utilisées ici en application cliente, sans leur surcouche full-s
 
 ## 3. Accessibilité
 
-C'est le critère sur lequel la défense du jalon Plan insiste. Le constat de départ : **les trois frameworks produisent du HTML standard, et aucun n'empêche d'atteindre le niveau AA**. L'accessibilité dépend du balisage que l'équipe écrit. Ce qui les distingue, c'est l'aide qu'ils apportent.
+Le constat de départ : **les trois frameworks produisent du HTML standard, et aucun n'empêche d'atteindre le niveau AA**. L'accessibilité dépend du balisage que l'équipe écrit. Ce qui les distingue, c'est l'aide qu'ils apportent.
 
 | Point | React | Vue | Angular |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Dans les trois cas, l'outillage ne suffit pas : le plan prévoit un contrôle da
 | **Angular** | L'option la plus complète, et la plus sûre par défaut. Écartée pour son coût d'apprentissage sur un projet de 21 jours par personne, et pour son internationalisation pensée par version compilée | Moins de bibliothèques à choisir, des formulaires dynamiques natifs, un cadre plus long à maîtriser |
 | **Vue** | Proche de React sur l'essentiel. Écartée sur l'offre plus réduite en composants accessibles et en éditeurs de graphe | Une application équivalente, avec plus de composants du builder à écrire et à tester soi-même |
 
-Cet arbitrage dépend de l'expérience de l'équipe, qui reste à renseigner : si elle maîtrise déjà Angular, son coût d'apprentissage disparaît et il redevient le meilleur candidat.
+Cet arbitrage dépend de l'expérience de l'équipe.
 
 ---
 
@@ -112,12 +112,16 @@ Cet arbitrage dépend de l'expérience de l'équipe, qui reste à renseigner : s
 
 ### Preuve pratique pour le web
 
+Exploration de code du 01/12/2026 (M-C1), dans [`web/`](../../web/) : Vite, React, TypeScript, React Router, react-i18next ; lint par oxlint avec ses règles `jsx-a11y` en erreur ; tests Vitest, Testing Library et axe-core ; image Docker servie par nginx.
+
 | Affirmation | Comment la vérifier | Résultat |
 |---|---|---|
-| L'application se construit dans Docker Compose et affiche un écran | Lancer `docker compose up`, ouvrir le navigateur | *À compléter le 01/12/2026* |
-| L'écran change de langue à la volée | Basculer la langue, constater la traduction sans rechargement | *À compléter le 01/12/2026* |
-| Le linter signale une erreur d'accessibilité | Retirer le libellé d'un bouton, lancer le linter | *À compléter le 01/12/2026* |
-| Un bouton s'atteint et s'active au clavier, avec un focus visible | Naviguer à la touche de tabulation | *À compléter le 01/12/2026* |
+| L'application se construit dans Docker et affiche un écran | `docker build -t area-web web/` puis `docker run -p 8081:80 area-web`, ouvrir http://localhost:8081 | **Vérifié le 01/12/2026** : l'image se construit et l'écran d'accueil s'affiche. Le build de l'image lance aussi le linter et les tests, et échoue si l'un d'eux échoue. Le branchement dans `docker compose` se fait avec M-D1 |
+| L'écran change de langue à la volée | Cliquer sur « Français » ou « English » | **Vérifié** : la traduction est immédiate, sans rechargement de la page. `<html lang>` suit la langue et le choix est mémorisé. Test automatique dans `web/src/App.test.tsx` |
+| Le linter signale une erreur d'accessibilité | `npm run lint:a11y-demo` dans `web/` | **Vérifié** : la commande échoue sur les 4 erreurs volontaires de `web/a11y-demo/` (bouton sans libellé, image sans alternative, `div` cliquable inaccessible au clavier). `npm run lint`, sur le vrai code, passe |
+| Un bouton s'atteint et s'active au clavier, avec un focus visible | Naviguer à la touche de tabulation, valider avec Entrée | **Vérifié** dans le navigateur : le lien d'évitement apparaît en premier, puis chaque élément reçoit un contour orange de 3 px. Le message de confirmation est annoncé par une zone `role="status"`. Après un changement de page, le focus passe au titre |
+| Aucune violation WCAG A/AA détectée automatiquement | `npm test` dans `web/` | **Vérifié** : axe-core ne remonte aucune violation sur les deux écrans. Limite : jsdom ne calcule pas les couleurs, donc les contrastes ont été calculés à part : texte 17,4:1, texte secondaire 8,9:1, liens et boutons 6,7:1, focus 5,0:1, tous au-dessus des seuils AA |
+| *Pas encore fait* | Client d'API et serveur simulé générés depuis le contrat | Attendent le contrat OpenAPI v0 (M-T1) |
 
 ---
 
