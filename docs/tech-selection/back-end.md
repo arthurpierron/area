@@ -9,7 +9,7 @@
 | **Choix** | **Node.js avec TypeScript** |
 | **Statut** | Choix **validé par l'équipe le 30/11/2026** (P-08). Texte préparé pour Thomas, **à relire et à corriger par lui** |
 | **Preuve pratique** | Exploration de code du 01/12/2026 (M-B1) : voir la [section 6](#6-preuve-pratique) |
-| **À compléter** | L'expérience de l'équipe sur chaque option ; le framework retenu ([section 4](#4-choix)) |
+| **À compléter** | L'expérience de l'équipe sur chaque option |
 
 ---
 
@@ -79,7 +79,16 @@ La surface de dépendances est le point faible de Node.js. Elle est traitée par
 3. **Les types issus du contrat OpenAPI servent des deux côtés.** Une divergence entre le serveur et le client web se voit à la compilation.
 4. **Les hooks sont des appels réseau en attente**, ce que les entrées-sorties non bloquantes gèrent bien.
 
-**Framework : à trancher pendant l'exploration du 01/12/2026.** Deux candidats : un framework structuré, qui impose une architecture et génère la description OpenAPI depuis le code, et un framework léger, qui valide chaque route contre un schéma et se prête mieux à un contrat écrit d'abord. Le planning prévoit d'écrire le contrat avant le code (M-T1) : c'est le critère à tester.
+**Framework : Fastify, avec `fastify-openapi-glue`**, retenu pendant l'exploration du 01/12/2026 (M-B1).
+
+Le planning écrit le contrat avant le code (M-T1). Deux candidats ont été considérés :
+
+| Candidat | Rapport au contrat | Conséquence |
+|---|---|---|
+| Framework structuré (NestJS + `@nestjs/swagger`) | La description est **générée depuis le code** : le contrat suit l'implémentation | Les clients attendent le code serveur pour connaître le contrat, ce qui va contre M-T1 |
+| **Fastify + `fastify-openapi-glue`** | Les routes et leur validation sont **générées depuis `openapi.yaml`** : le code suit le contrat | Une route absente du contrat n'existe pas ; une requête hors contrat est refusée avant le code métier |
+
+Constat de l'exploration : Fastify ne valide pas un corps de requête **absent**, même quand le contrat le déclare obligatoire. Le test l'a révélé ; un garde-fou global corrige ce cas (`src/server/app.ts`).
 
 ### Alternatives écartées, pour ce projet
 
@@ -105,10 +114,10 @@ L'exploration de code du 01/12/2026 (M-B1) démontre ces affirmations ; le table
 
 | Affirmation | Comment la vérifier | Résultat |
 |---|---|---|
-| Le serveur démarre dans Docker Compose et sert la description OpenAPI avec une interface navigable | Lancer `docker compose up`, ouvrir l'interface dans un navigateur | *À compléter le 01/12/2026* |
-| Une réponse qui s'écarte du contrat est détectée | Modifier un champ d'une réponse, lancer la vérification, constater l'échec | *À compléter le 01/12/2026* |
-| Une entrée invalide est refusée avec le format d'erreur commun | Envoyer une requête mal formée, lire la réponse | *À compléter le 01/12/2026* |
-| Aucun secret n'apparaît dans les logs | Lancer une requête authentifiée, chercher le secret dans les logs | *À compléter le 01/12/2026* |
+| Le serveur démarre dans Docker Compose et sert la description OpenAPI avec une interface navigable | `docker compose up --build`, puis ouvrir `http://localhost:8080/docs` | Vérifié le 01/12/2026 : `/health` renvoie `{"status":"ok"}`, `/docs` affiche l'interface, `/docs/json` sert la description |
+| Une réponse qui s'écarte du contrat est détectée | `npm test` à la racine du dépôt : test « détecte une réponse qui s'écarte du contrat » | Vérifié le 01/12/2026 : une réponse `{"status":"up","uptime":12}` est rejetée par la vérification contre `openapi.yaml` |
+| Une entrée invalide est refusée avec le format d'erreur commun | `POST /auth/register` avec un e-mail invalide, un mot de passe court et un champ inconnu | Vérifié le 01/12/2026 : réponse 400, code `VALIDATION_ERROR`, un détail par champ fautif. Un corps absent est aussi refusé, après correction |
+| Aucun secret n'apparaît dans les logs | Test « n'écrit ni mot de passe, ni code OAuth, ni en-tête Authorization dans les logs » | Vérifié le 01/12/2026 : le paramètre `code` d'une URL de retour OAuth, le mot de passe et l'en-tête `Authorization` sont absents des logs |
 
 ---
 
@@ -116,4 +125,3 @@ L'exploration de code du 01/12/2026 (M-B1) démontre ces affirmations ; le table
 
 - La comparaison repose sur les caractéristiques des trois options, pas sur une mesure de performance : la charge attendue d'AREA ne la justifie pas.
 - L'expérience de l'équipe reste à renseigner. Si trois membres maîtrisent déjà Python ou Go, cet argument pèse plus que le premier du choix.
-- Le framework n'est pas encore choisi.
