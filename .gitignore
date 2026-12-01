@@ -6,7 +6,18 @@
 .env.*
 !.env.example
 
+# Dépendances et fichiers générés (Node.js)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+.npm/
+
 # Fichiers des systèmes et des éditeurs
 .DS_Store
 Thumbs.db
 .idea/
+
+# Instructions locales de Claude Code
+CLAUDE.md
