@@ -70,7 +70,7 @@ La limite d'une tâche en cours par personne tient au découpage : aucune tâche
 | Besoin | Outil | État |
 |---|---|---|
 | Dépôt et revues de code | GitHub, pull requests | En place |
-| Suivi des tâches | GitHub Project, vue tableau et vue calendrier | À créer |
+| Suivi des tâches | [GitHub Project « AREA »](https://github.com/orgs/EpitechPGE3-2026/projects/769), vue tableau et vue calendrier, une issue par tâche | En place depuis le 01/12/2026 |
 | Planning de référence | [PLANNING.md](../../ressources/PLANNING.md), avec son journal des révisions | En place |
 | Intégration continue | **À confirmer**, avant le 02/12/2026 (M-D2) | À choisir |
 | Scan de secrets | Garde-fou local avant chaque commit ; scan complet du contenu et de l'historique en CI | Local : en place. CI : le 02/12/2026 |
@@ -96,7 +96,19 @@ Chaque tâche de PLANNING.md devient un élément du Project, avec les mêmes in
 | Se branche sur | Les tâches auxquelles elle se raccorde au point d'intégration |
 | Terminée quand | Le critère observable |
 
-Le fichier [taches.tsv](taches.tsv) contient les 85 tâches du planning avec ces colonnes, prêtes à être importées.
+Le fichier [taches.tsv](taches.tsv) contient les 85 tâches du planning avec ces colonnes. Elles ont été importées le 01/12/2026 : une issue par tâche, ajoutée au Project, avec son responsable assigné et son jalon GitHub (Plan, MVP ou Final).
+
+### Issues et Project
+
+Une carte du Project et une issue sont le même objet : le Project affiche les issues du dépôt et leur ajoute des champs (Status, Phase, Rôle, dates…). Modifier l'une modifie l'autre.
+
+| Besoin | Comment faire |
+|---|---|
+| Suivre une tâche du planning | Son issue existe déjà ; la déplacer de colonne dans le Project |
+| Signaler un problème ou une question d'organisation | Ouvrir une issue, l'ajouter au Project (panneau **Projects**), puis la rattacher à la tâche concernée : **Create sub-issue → Add existing issue** dans l'issue de la tâche, ou une mention `#<numéro>` |
+| Relier une pull request à sa tâche | Écrire `Closes #<numéro>` dans la description de la PR : la PR apparaît sur la carte, et l'issue se ferme à la fusion |
+| Indiquer une dépendance | Dans l'issue : **Relationships → Mark as blocked by** ; la carte affiche l'icône « bloquée ». Les dépendances de `taches.tsv` sont déjà saisies |
+| Ajouter une tâche au planning | Ouvrir une issue avec les mêmes champs, puis l'ajouter à [PLANNING.md](../../ressources/PLANNING.md) et à `taches.tsv` |
 
 ---
 
@@ -144,9 +156,9 @@ Puis copier `.env.example` en `.env` et y placer ses propres valeurs. Le fichier
 |---|---|
 | Premier commit | Fait |
 | `.gitignore` | Fait : PDF du sujet, fichiers `.env`, fichiers d'éditeurs |
-| `.env.example` | Version initiale ; complétée avec la stack le 01/12/2026 (M-D1) |
+| `.env.example` | Fait : complété avec la stack le 01/12/2026 (M-D1) ; `make up` le copie en `.env` s'il manque |
 | Scan de secrets avant commit | Fait et testé : un faux jeton GitHub, une fausse clé privée et un fichier `.env` sont refusés |
 | Méthode et outils | Ce document |
-| **Créer le GitHub Project et y importer les tâches** | **À faire par Léo**, à partir de [taches.tsv](taches.tsv) |
+| Créer le GitHub Project et y importer les tâches | Fait le 01/12/2026 : [Project « AREA »](https://github.com/orgs/EpitechPGE3-2026/projects/769), 85 issues |
 | **Protéger `main`** | **À faire par un administrateur du dépôt** : pull request obligatoire, une approbation, CI verte. À activer quand la CI existe, le 02/12/2026 |
 | **Activer le garde-fou sur chaque poste** | **À faire par Thomas, Arthur et Léo**, avec la commande de la section 6 |

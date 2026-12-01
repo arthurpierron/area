@@ -53,7 +53,7 @@ Le dernier point pèse lourd : les quatre rôles écrivent du code serveur. Le r
 | **Image Docker** | Taille moyenne | Taille moyenne | Très petite, binaire unique |
 | **Sécurité** | Voir ci-dessous | Voir ci-dessous | Voir ci-dessous |
 | **Accessibilité** | Sans objet | Sans objet | Sans objet |
-| **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
+| **Expérience de l'équipe** | Léo : Node.js et Express (Epytodo, Horde.io), TypeScript (RogueDex) ; autres membres : *à compléter* | Léo : Python sur plusieurs projets (SENSAI, MyTorch), pas FastAPI ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
 
 **Accessibilité.** Le serveur n'affiche rien. Son seul lien avec l'accessibilité est de renvoyer des codes d'erreur stables plutôt que des phrases, pour que les clients les traduisent et les annoncent correctement. Les trois options le permettent : ce critère ne les départage pas.
 

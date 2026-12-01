@@ -1,0 +1,11 @@
+.gradle
+build
+app/build
+.kotlin
+local.properties
+.env
+.env.*
+**/*.apk
+Dockerfile
+.dockerignore
+README.md

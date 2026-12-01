@@ -58,7 +58,7 @@ Deux besoins pèsent plus que les autres :
 | **Dans Docker Compose** | Une image officielle, un conteneur | Une image officielle, un conteneur | Une image officielle, mais un replica set à initialiser pour les transactions |
 | **Contrôle de santé (SYS-HEALTH)** | Commande de disponibilité fournie | Commande de disponibilité fournie | Commande de disponibilité fournie |
 | **Accessibilité** | Sans objet | Sans objet | Sans objet |
-| **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
+| **Expérience de l'équipe** | Léo : CartePro (avec Prisma), Octopus (déploiement) ; autres membres : *à compléter* | Léo : MySQL (Epytodo) ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
 
 **Accessibilité.** Aucune des trois options n'influe sur l'accessibilité des clients. Le seul lien est de stocker la langue préférée de l'utilisateur, ce que les trois permettent. Ce critère ne départage donc pas les options ; il est traité dans le document de sélection du front-end.
 
@@ -124,4 +124,4 @@ Chaque affirmation de ce document doit pouvoir être montrée en live. L'explora
 
 - La comparaison repose sur les fonctionnalités des trois moteurs, pas sur une mesure de performance : le volume de données d'AREA ne la justifie pas.
 - L'expérience de l'équipe sur chaque option reste à renseigner en section 3. Elle peut renforcer le choix, pas le fonder.
-- La version exacte de PostgreSQL sera fixée dans Docker Compose le 01/12/2026 (M-A1, M-D1).
+- La version de PostgreSQL est fixée dans Docker Compose : `postgres:18-alpine` (M-D1, 01/12/2026). Le serveur ne s'y connecte qu'avec M-A1 : la variable `DATABASE_URL` lui est déjà transmise.

@@ -7,7 +7,7 @@
 | **Responsables** | Arthur (rôle C, client web) ; Léo pour la partie mobile (rôle D) |
 | **Date** | 30/11/2026 |
 | **Choix web** | **React, en application cliente pure** |
-| **Choix mobile** | **React Native en premier essai, Kotlin natif en repli** ; confirmé après l'exploration du 01/12/2026 ([section 7](#7-client-mobile)) |
+| **Choix mobile** | **Kotlin natif avec Jetpack Compose**, décidé le 01/12/2026 : le web étant en React, la consigne « framework différent du web » impose un autre framework pour le mobile ([section 7](#7-client-mobile)) |
 | **Statut** | Choix **validés par l'équipe le 30/11/2026** (P-08). Texte préparé pour Arthur et Léo, **à relire et à corriger par eux** |
 | **Preuve pratique** | Explorations de code du 01/12/2026 (M-C1, M-D1) |
 | **À compléter** | L'expérience de l'équipe sur chaque option |
@@ -71,7 +71,7 @@ Dans les trois cas, l'outillage ne suffit pas : le plan prévoit un contrôle da
 | **Risque de dériver vers du full-stack** | Réel : l'écosystème y pousse | Réel | Faible : client pur par défaut |
 | **Langage partagé avec le serveur** | TypeScript | TypeScript | TypeScript |
 | **Sécurité** | Voir ci-dessous | Voir ci-dessous | Voir ci-dessous |
-| **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
 
 ### Sécurité
 
@@ -116,7 +116,7 @@ Exploration de code du 01/12/2026 (M-C1), dans [`web/`](../../web/) : Vite, Reac
 
 | Affirmation | Comment la vérifier | Résultat |
 |---|---|---|
-| L'application se construit dans Docker et affiche un écran | `docker build -t area-web web/` puis `docker run -p 8081:80 area-web`, ouvrir http://localhost:8081 | **Vérifié le 01/12/2026** : l'image se construit et l'écran d'accueil s'affiche. Le build de l'image lance aussi le linter et les tests, et échoue si l'un d'eux échoue. Le branchement dans `docker compose` se fait avec M-D1 |
+| L'application se construit dans Docker et affiche un écran | `docker build -t area-web web/` puis `docker run -p 8081:80 area-web`, ouvrir http://localhost:8081 | **Vérifié le 01/12/2026** : l'image se construit et l'écran d'accueil s'affiche. Le build de l'image lance aussi le linter et les tests, et échoue si l'un d'eux échoue. Depuis M-D1, le web tourne aussi dans la stack Compose : `docker compose up` le sert sur le port 8081, avec l'APK |
 | L'écran change de langue à la volée | Cliquer sur « Français » ou « English » | **Vérifié** : la traduction est immédiate, sans rechargement de la page. `<html lang>` suit la langue et le choix est mémorisé. Test automatique dans `web/src/App.test.tsx` |
 | Le linter signale une erreur d'accessibilité | `npm run lint:a11y-demo` dans `web/` | **Vérifié** : la commande échoue sur les 4 erreurs volontaires de `web/a11y-demo/` (bouton sans libellé, image sans alternative, `div` cliquable inaccessible au clavier). `npm run lint`, sur le vrai code, passe |
 | Un bouton s'atteint et s'active au clavier, avec un focus visible | Naviguer à la touche de tabulation, valider avec Entrée | **Vérifié** dans le navigateur : le lien d'évitement apparaît en premier, puis chaque élément reçoit un contour orange de 3 px. Le message de confirmation est annoncé par une zone `role="status"`. Après un changement de page, le focus passe au titre |
@@ -127,27 +127,53 @@ Exploration de code du 01/12/2026 (M-C1), dans [`web/`](../../web/) : Vite, Reac
 
 ## 7. Client mobile
 
-> Partie à compléter par Léo avec son exploration du 01/12/2026 (M-D1). Le tableau ci-dessous est un point de départ.
-
 Le client mobile a un périmètre réduit : connexion, liste des workflows, activation et désactivation, historique, revues en attente. Deux exigences pèsent : produire l'APK depuis Docker Compose, et atteindre le niveau AA sur Android.
 
 | Critère | Kotlin natif | Flutter | React Native |
 |---|---|---|---|
-| **Accessibilité Android** | Accès direct aux mécanismes d'accessibilité du système | Arbre d'accessibilité reconstruit par le framework, à vérifier écran par écran | Composants natifs, propriétés d'accessibilité à renseigner |
 | **Build de l'APK dans un conteneur** | Chaîne la plus courte | Chaîne supplémentaire à installer dans l'image | Deux chaînes à assembler |
 | **Langage partagé avec le reste** | Non | Non | Oui, si le web et le serveur sont en TypeScript |
 | **iOS, en bonus** | Non | Oui | Oui |
 | **Internationalisation** | Mécanisme du système | Mécanisme du framework | Bibliothèque partageable avec le web |
-| **Expérience de l'équipe** | *À compléter* | *À compléter* | *À compléter* |
+| **Accessibilité : interfaces du système** | Accès direct aux mécanismes d'accessibilité du système | Arbre d'accessibilité reconstruit par le framework, à vérifier écran par écran | Composants natifs, propriétés d'accessibilité à renseigner |
+| **Accessibilité : contrôle dans le linter** | Android Lint | Analyseur Flutter et `flutter_lints` | `eslint-plugin-react-native-a11y` |
+| **Accessibilité : tests** | Tests d'interface Compose, Espresso | `flutter_test`, avec les sémantiques | Testing Library, par rôle et par libellé |
+| **Accessibilité : lecteur d'écran** | Comportement natif de TalkBack | Dépend des sémantiques déclarées par le framework | Dépend des propriétés renseignées sur chaque composant |
+| **Sécurité : surface de dépendances** | La plus réduite | Intermédiaire | La plus large : surface npm, verrouillée par le fichier de verrouillage |
+| **Sécurité : signature de l'APK** | Gradle et keystore | Idem | Idem : aujourd'hui la clé de debug publique |
+| **Expérience de l'équipe** | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* | Léo : aucune ; autres membres : *à compléter* |
 
-**Décision du 30/11/2026 (P-08).** React Native est exploré en premier, parce qu'il garde le même langage que le serveur et le web : Léo écrit aussi du code serveur. Kotlin natif est l'option de repli, pour sa chaîne de build plus courte.
+### Preuve pratique pour le mobile
 
-**Critère de décision.** La question d'architecture de Léo porte sur ce point : celle des trois options qui produit un APK installable depuis un clone neuf, de façon fiable et en un temps acceptable, l'emporte. À temps de build comparable, le langage partagé départage.
+Exploration de code du 01/12/2026 (M-D1), dans [`mobile/`](../../mobile/) : application Kotlin + Jetpack Compose, un écran (titre, texte, boutons Français / English, langue initiale = langue de l'appareil), APK produit par le service `mobile` de Docker Compose et servi par le web sur `/client.apk`.
+
+Versions : JDK Temurin 17.0.17, Gradle 9.6.0 (somme SHA-256 du wrapper épinglée), Android Gradle Plugin 9.5.3, Kotlin 2.4.21, Compose BOM 2026.11.01, compileSdk 37.1, targetSdk 36, minSdk 24, outils en ligne de commande Android 15859902 (somme SHA-1 vérifiée au build), build-tools 37.0.0. Pas de NDK. Mesures faites le 01/12/2026 sous Windows 11, Docker Desktop avec 16 Go de mémoire et 12 processeurs.
+
+| Affirmation | Comment la vérifier | Résultat |
+|---|---|---|
+| L'APK se construit dans Docker, sans outil Android installé | `docker build -t area-mobile mobile/` | **Vérifié** : le build lance Android Lint, les tests unitaires et `assembleRelease`, et échoue si l'un d'eux échoue. Trois échecs de réglage ont été corrigés en route : Gradle 9.6.0 minimum pour AGP 9.5, compileSdk 37.1 exigé par Compose, deux règles Lint de Compose |
+| Le premier build est acceptable | `docker builder prune -af` (caches de couches et de Gradle vides), puis `docker build` | **Vérifié** : 2 min 27 s (dont 1 min 43 s de Gradle). L'image de base JDK était déjà en local : son téléchargement n'est pas compté |
+| Une reconstruction est plus rapide | `docker build` après un changement d'une ligne dans `strings.xml`, puis sans changement | **Vérifié** : 31 s après la modification, 2 s sans changement |
+| L'APK est léger et autonome | Taille du fichier ; `aapt2 dump badging` | **Vérifié** : 9 204 042 octets (9,2 Mo). Paquet `com.area.mobile`, versionCode 1, nom `AREA`, minSdk 24, targetSdk 36, activité `com.area.mobile.MainActivity`. Quatre bibliothèques natives (`.so`) viennent de Compose, pour quatre architectures : aucune ne vient du projet |
+| L'APK est signé | `apksigner verify --print-certs` dans l'image de build | **Vérifié** : signature V2 valide, certificat `CN=Android Debug`. Limite inchangée : clé de debug publique (`app/debug.keystore`), démonstration uniquement |
+| Les images restent de taille raisonnable | `docker image ls` | **Vérifié** : image de build 1,82 Go ; image finale `mobile` 24,7 Mo, avec le seul fichier `/out/client.apk` |
+| Android Lint signale une erreur d'accessibilité | `./gradlew lint -Pa11yDemo` dans l'image de build | **Vérifié** : échec (« BUILD FAILED ») sur `app/src/a11yDemo/res/layout/a11y_demo.xml:10`, `Missing contentDescription attribute on image [ContentDescription]`. `./gradlew lint` sans l'option, sur le vrai code, passe |
+| Le code passe les contrôles | Rapports de `testDebugUnitTest` | **Vérifié** : 3 tests passent (`LanguageTest` : 2, `StringsParityTest` : 1). Les tests de `testReleaseUnitTest` n'existent pas : AGP 9 ne crée pas cette tâche par défaut, `testDebugUnitTest` couvre les mêmes sources. **Pas de test d'interface Compose** : il demande un émulateur ou Robolectric, non ajouté |
+| Aucun secret n'entre dans les images ni dans les journaux | `docker run` sur l'image finale, `docker history`, `docker compose config` | **Vérifié** : l'image finale ne contient que `/out/client.apk` (ni `.env` ni keystore) ; aucun motif `change-me`, `password`, `secret` ou `token` dans l'historique des couches |
+| La stack démarre | `docker compose up --build -d`, `docker compose ps -a`, `curl -fsSI .../client.apk` | **Vérifié** : `db` sain, `server` sain, `web` démarré, `mobile` terminé avec le code 0 ; `/` renvoie 200 ; `/client.apk` renvoie 200, `application/vnd.android.package-archive`, 9 204 042 octets. Port web 8082 pour la mesure (8081 occupé par une autre pile). `npm test` (24) et `npm run typecheck` à la racine, `npm run lint` et `npm test` (6) dans `web/` passent |
+| L'APK s'installe et TalkBack le lit | Installer l'APK sur un téléphone, activer TalkBack, parcourir l'écran | **À vérifier par Léo** : ni appareil ni `adb` sur le poste. Le basculement de langue dans l'application n'a pas non plus été exécuté sur un appareil |
+
+**Décision du 01/12/2026 : Kotlin natif avec Jetpack Compose.** Le client mobile se développe en Kotlin avec Jetpack Compose ; c'est le cadre de toutes les tâches mobiles (M-D3 et suivantes).
+
+- **Consigne.** Précision pédagogique reçue sur Teams : le client web et le client mobile n'utilisent pas le même framework. Le web étant en React, React Native est écarté : il repose sur la même bibliothèque React.
+- **Pourquoi Kotlin plutôt que Flutter.** Chaîne de build la plus courte (JDK et SDK Android, sans NDK ni second langage), accessibilité native avec TalkBack et contrôlée par Android Lint, surface de dépendances la plus réduite. Le critère du 30/11/2026 (P-08) est tenu : APK installable depuis un clone neuf, en 2 min 27 s à froid et 31 s après un changement.
+- **Ce que l'on accepte.** Un langage de plus dans l'équipe, et aucun code partagé avec le web : traductions (`strings.xml`), tests et client d'API sont propres au mobile.
 
 ---
 
 ## 8. Limites de cette étude
 
-- La comparaison repose sur les caractéristiques des options, pas sur un essai des trois : seule l'option retenue est explorée en code.
+- La comparaison mobile repose sur les caractéristiques des options : seul Kotlin est construit dans le dépôt, Flutter et React Native sont comparés sur le papier.
 - L'expérience de l'équipe reste à renseigner, et peut inverser le choix.
-- Le choix mobile est provisoire : il dépend de l'exploration du 01/12/2026.
+- L'installation de l'APK sur un téléphone et la lecture avec TalkBack restent à vérifier par Léo.
+- L'image de build de l'APK n'existe qu'en amd64 : sur un poste arm64, elle tourne émulée, plus lentement.

@@ -1,0 +1,16 @@
+# Gradle and Android build output
+.gradle/
+build/
+.kotlin/
+local.properties
+*.apk
+*.aab
+*.hprof
+
+# IDE
+.idea/
+*.iml
+
+# Keystores stay out of git, except the public Android debug key used for the demo APK
+*.keystore
+!app/debug.keystore

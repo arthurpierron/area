@@ -145,6 +145,13 @@ Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du servic
 
 **Calendrier.** Exploration le 01/12/2026 (M-D1), découpage décidé le même jour (M-T1), recette depuis un clone neuf le 16/12/2026 (M-D8).
 
+### Résultat de l'exploration du 01/12/2026
+
+- **APK** : application Kotlin + Jetpack Compose, construite pendant le build de l'image du service `mobile`, en plusieurs étapes, avec un cache BuildKit pour Gradle. À l'exécution, ce service ponctuel copie l'APK dans le volume `apk` et s'arrête avec le code 0 ; `web` monte ce volume en lecture seule et le sert sur `/client.apk`.
+- **Durées mesurées** : premier build, caches vides, 2 min 27 s ; après une ligne modifiée 31 s ; sources inchangées 2 s. APK 9,2 Mo ; image finale 24,7 Mo ; image de build 1,82 Go.
+- **Secrets** : aucun secret dans les images finales ; l'image finale `mobile` ne contient que l'APK, signé pendant l'étape de build avec la clé de debug Android publique. Détail dans la [preuve pratique](../tech-selection/front-end.md#preuve-pratique-pour-le-mobile).
+- **Découpage des hooks** : non investigué, les hooks ne sont pas encore écrits. La vérification 4 reste à faire.
+
 ---
 
 ## Ce que chacun défendra au jalon final
