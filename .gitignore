@@ -21,3 +21,15 @@ Thumbs.db
 
 # Instructions locales de Claude Code
 CLAUDE.md
+
+# Plans de travail locaux (lbdev)
+.lbdev/
+
+# Application mobile : APK et fichiers générés par Gradle
+*.apk
+*.aab
+client.apk
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties

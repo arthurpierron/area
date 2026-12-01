@@ -1,8 +1,37 @@
+# Stack AREA : base de données et serveur.
+# Copier .env.example en .env (ou lancer `make up`, qui le fait seul) avant de démarrer.
+# Les variables obligatoires font échouer la commande avec un message clair si elles manquent.
 services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB manquante, copiez .env.example en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER manquante, copiez .env.example en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquante, copiez .env.example en .env}
+    volumes:
+      # PostgreSQL 18 range les données dans un sous-dossier versionné de ce répertoire
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # -h 127.0.0.1 force la connexion TCP : au premier démarrage, le serveur temporaire
+      # d'initialisation n'écoute que sur le socket unix, donc seul le serveur final est sain
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
   server:
     build: .
     environment:
       PORT: 8080
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Ignorée par le serveur tant que la tâche M-A1 n'est pas faite
+      DATABASE_URL: postgres://${POSTGRES_USER:?POSTGRES_USER manquante, copiez .env.example en .env}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquante, copiez .env.example en .env}@db:5432/${POSTGRES_DB:?POSTGRES_DB manquante, copiez .env.example en .env}
     ports:
-      - "8080:8080"
+      - "${SERVER_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -3,6 +3,10 @@
 help: ## Affiche cette aide
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-10s %s\n", $$1, $$2}'
 
+.env:
+	cp .env.example .env
+	@echo ".env créé depuis .env.example : remplacez les valeurs avant un déploiement"
+
 install: ## Installe les dépendances
 	npm ci
 
@@ -21,7 +25,7 @@ build: ## Compile le serveur dans dist/
 start: build ## Lance le serveur compilé
 	npm start
 
-up: ## Construit et démarre la stack Docker Compose
+up: .env ## Construit et démarre la stack Docker Compose
 	docker compose up -d --build
 
 down: ## Arrête la stack Docker Compose
