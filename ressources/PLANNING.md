@@ -814,7 +814,7 @@ Retirer les trois laisserait D = 14, toujours au-dessus des 8 exigés, mais reme
 | H9 | L'intégration continue utilise l'outil de l'hébergeur du dépôt (GitHub) et le suivi des tâches se fait dans un GitHub Project | Adapter P-06 et M-D2 ; la charge ne change pas |
 | H10 | Les livrables de chaque jalon sont rendus par le dépôt, sur `main` | Ajouter une tâche de dépôt sur la plateforme indiquée |
 | H11 | L'endpoint de découverte s'appelle `about.json` | Renommer ; aucun effet sur le planning |
-| H12 | Ce fichier vit dans `ressources/`, à côté de PROJECT.md. Ce dossier est exclu du dépôt par `.gitignore` : les deux documents ne sont pas partagés par git | Pour les versionner, retirer `/ressources/` de `.gitignore` ; les liens restent valides |
+| H12 | Levée le 30/11/2026 : ce fichier et PROJECT.md vivent dans `ressources/` et sont versionnés ; seuls les PDF du sujet (`ressources/subject/`) sont exclus par `.gitignore` | — |
 | H13 | Levée le 30/11/2026 : les rôles sont attribués | — |
 | H14 | La défense du 02/12/2026 dure environ une heure, débrief compris, et le reste de l'après-midi est disponible | Reporter M-A2, M-B2, M-C2 et M-D2 au week-end des 05 et 06/12/2026 |
 | H15 | « Comparaison de 3 langages » désigne trois options comparées dans chacun des documents de sélection (back-end, front-end, persistance), plus le mobile | Ajuster P-03, P-04 et P-05 |
@@ -825,10 +825,10 @@ Retirer les trois laisserait D = 14, toujours au-dessus des 8 exigés, mais reme
 |---|---|---|---|
 | 1 | Date et format de la soutenance | Pédagogie | Dès que possible |
 | 2 | Date et heure limite du jalon MVP ; durée de la défense du 02/12/2026 | Pédagogie | 02/12/2026 |
-| 3 | Justification d'apprentissage de la sélection : brouillon rédigé, à relire et corriger par chaque membre | Équipe | 02/12/2026 à 12 h (P-10) |
-| 4 | Framework back-end ; confirmation de la technologie mobile | Thomas ; Léo | 01/12/2026 (M-B1, M-D1) |
+| 3 | ~~Justification d'apprentissage de la sélection : brouillon rédigé, à relire et corriger par chaque membre~~ Levé le 01/12/2026 : relue par chaque membre | Équipe | 02/12/2026 à 12 h (P-10) |
+| 4 | ~~Framework back-end ; confirmation de la technologie mobile~~ Levé le 01/12/2026 : Fastify (M-B1), Kotlin natif avec Jetpack Compose (M-D1) | Thomas ; Léo | 01/12/2026 (M-B1, M-D1) |
 | 5 | Sens de « service disponible sur les deux clients » pour le mobile | Responsable local | 21/12/2026 |
-| 6 | Outil d'intégration continue ; fournisseur du VPS | Léo | 02/12/2026 (M-D2) ; 15/12/2026 (M-D7) |
+| 6 | ~~Outil d'intégration continue~~ GitHub Actions, retenu le 01/12/2026. Reste le fournisseur du VPS | Léo | 15/12/2026 (M-D7) |
 | 7 | Conditions d'accès Google, Notion et Discord ([points à vérifier](../docs/planning/liste-areas.md#6-points-à-vérifier-le-01122026)) | Thomas | 01/12/2026 (P-09) |
 
 ### 9.5 Journal des révisions

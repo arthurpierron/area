@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Date** | 30/11/2026 |
-| **Statut** | Question de Gabin : retenue. Questions de Thomas, Arthur et Léo : **proposées, à confirmer par chacun** avant le 02/12/2026 à 12 h |
+| **Statut** | Les quatre questions sont retenues, chacune confirmée par son auteur |
 
 | Membre | Rôle | Question | Tranchée le |
 |---|---|---|---|
@@ -47,11 +47,18 @@ Une question est retenue si plusieurs réponses plausibles existent, si un essai
 
 **Calendrier.** Signature de l'interface le 01/12/2026 (M-T1), première implémentation le 02/12/2026 (M-A2), décision le 07/12/2026 (M-T3) dans l'ADR sur le moteur. Vérification finale le 05/01/2027 (F-A5) : un membre extérieur au rôle A ajoute un nœud en suivant `HOWTOCONTRIBUTE.md`.
 
+### Résultat de l'exploration du 01/12/2026
+
+L'exploration M-A1 porte sur la persistance : elle éclaire la représentation, pas encore l'exécution. Détail dans la [documentation d'architecture](../architecture/persistance.md).
+
+- **Représentation essayée** : une ligne par nœud, placée par une branche (`main`, `then`, `else`) et une position, avec ses paramètres dans une colonne `jsonb`. C'est la première option du tableau. Elle reste provisoire jusqu'à la décision du 07/12/2026.
+- **Constaté par les tests** : un workflow à sept réactions et une condition à deux branches s'enregistre, sans qu'aucun nombre maximal de nœuds ne figure dans le schéma ; deux nœuds de types différents tiennent dans la même table, sans modifier le schéma.
+- **Exécution** : le schéma prévoit une ligne par nœud exécuté dans un run (`run_steps`), ce que demande l'option « état du run persisté après chaque nœud ». Aucun moteur ne l'écrit encore.
+- **Non investigué** : l'interface de nœud et le moteur minimal à trois nœuds, donc les trois mesures ci-dessus. L'interface n'est pas encore dans le dépôt ; elle arrive avec M-A2.
+
 ---
 
 ## 2. Thomas — détecter un événement une seule fois
-
-> Proposition, à confirmer par Thomas.
 
 **Question.** Comment identifier, planifier et persister les événements des hooks pour ne jamais traiter deux fois la même occurrence, et n'en manquer aucune ?
 
@@ -85,8 +92,6 @@ Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du servic
 
 ## 3. Arthur — un builder accessible
 
-> Proposition, à confirmer par Arthur.
-
 **Question.** Quelle forme donner au builder (canvas, liste d'étapes, assistant) pour éditer une chaîne de nœuds, une condition et des key paths, tout en restant utilisable au clavier et au lecteur d'écran ?
 
 **Pourquoi elle compte.**
@@ -115,8 +120,6 @@ Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du servic
 ---
 
 ## 4. Léo — construire et découper le produit
-
-> Proposition, à confirmer par Léo.
 
 **Question.** Comment produire un APK installable depuis Docker Compose de façon reproductible, et comment découper le produit en conteneurs ?
 

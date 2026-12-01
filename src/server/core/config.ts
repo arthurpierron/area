@@ -6,6 +6,8 @@ export interface Config {
   port: number;
   host: string;
   logLevel: LogLevel;
+  // Connexion du rôle applicatif à PostgreSQL ; absente, le serveur démarre sans base
+  databaseUrl?: string;
 }
 
 export class ConfigError extends Error {
@@ -32,6 +34,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     problems.push(`LOG_LEVEL must be one of ${LOG_LEVELS.join(', ')} (got "${env.LOG_LEVEL}")`);
   }
 
+  // La valeur n'est jamais reprise dans le message : elle contient un mot de passe
+  const databaseUrl = env.DATABASE_URL;
+  if (databaseUrl !== undefined && !/^postgres(ql)?:\/\//.test(databaseUrl)) {
+    problems.push('DATABASE_URL must start with postgres:// or postgresql://');
+  }
+
   if (problems.length > 0) throw new ConfigError(problems);
-  return { port, host, logLevel };
+  return { port, host, logLevel, ...(databaseUrl ? { databaseUrl } : {}) };
 }

@@ -8,7 +8,7 @@
 | **Date** | 30/11/2026 |
 | **Méthode** | **Kanban, en itérations d'une semaine** |
 | **Outil de suivi** | **GitHub Project** |
-| **Statut** | **Brouillon préparé pour Léo, à relire et à corriger par lui.** Trois actions restent à faire sur GitHub ([section 7](#7-état-au-30112026)) |
+| **Statut** | Relu et validé par Léo. Deux actions restent à faire ([section 7](#7-état-au-01122026)) |
 
 ---
 
@@ -72,12 +72,12 @@ La limite d'une tâche en cours par personne tient au découpage : aucune tâche
 | Dépôt et revues de code | GitHub, pull requests | En place |
 | Suivi des tâches | [GitHub Project « AREA »](https://github.com/orgs/EpitechPGE3-2026/projects/769), vue tableau et vue calendrier, une issue par tâche | En place depuis le 01/12/2026 |
 | Planning de référence | [PLANNING.md](../../ressources/PLANNING.md), avec son journal des révisions | En place |
-| Intégration continue | **À confirmer**, avant le 02/12/2026 (M-D2) | À choisir |
+| Intégration continue | GitHub Actions | Choisi ; mise en place le 02/12/2026 (M-D2) |
 | Scan de secrets | Garde-fou local avant chaque commit ; scan complet du contenu et de l'historique en CI | Local : en place. CI : le 02/12/2026 |
 | Scan des dépendances | Dans la CI, bloquant au-delà d'un seuil déclaré | Le 02/12/2026 (M-D2) |
 | Déploiement | VPS avec Docker Compose ; fournisseur **à confirmer** | Le 15/12/2026 (M-D7) |
 | Documentation | Markdown dans le dépôt, sous `docs/` | En place |
-| Communication de l'équipe | **À confirmer** | À choisir |
+| Communication de l'équipe | Discord | En place |
 
 ### Champs d'une tâche dans le GitHub Project
 
@@ -122,7 +122,7 @@ Une carte du Project et une issue sont le même objet : le Project affiche les i
 
 Par exemple : `[G.WI][P-03] docs: add persistence technology selection`. Les types sont ceux de Conventional Commits : `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`. L'identifiant de tâche relie chaque commit au planning et au Project.
 
-> Ce format diffère de celui proposé en section 8.2 de PROJECT.md (`type(périmètre): description`). C'est le format ci-dessus qui fait foi ; PROJECT.md est à aligner.
+> La section 8.2 de PROJECT.md reprend ce format depuis le 01/12/2026.
 
 **Branches.** Une branche courte par tâche : `feat/<identifiant>-<sujet>`, `fix/<sujet>`, `docs/<sujet>`. Aucune branche ne survit à un week-end.
 
@@ -150,7 +150,7 @@ Puis copier `.env.example` en `.env` et y placer ses propres valeurs. Le fichier
 
 ---
 
-## 7. État au 30/11/2026
+## 7. État au 01/12/2026
 
 | Élément de la tâche P-06 | État |
 |---|---|

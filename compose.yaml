@@ -1,8 +1,9 @@
-# Stack AREA : quatre services.
-#   db     : base PostgreSQL
-#   server : API
-#   web    : client web (nginx), sert aussi l'APK sur /client.apk
-#   mobile : service ponctuel qui construit l'APK Android puis s'arrête (code 0)
+# Stack AREA : cinq services.
+#   db      : base PostgreSQL
+#   migrate : service ponctuel qui applique les migrations du schéma puis s'arrête (code 0)
+#   server  : API
+#   web     : client web (nginx), sert aussi l'APK sur /client.apk
+#   mobile  : service ponctuel qui construit l'APK Android puis s'arrête (code 0)
 # Copier .env.example en .env (ou lancer `make up`, qui le fait seul) avant de démarrer.
 # Les variables obligatoires font échouer la commande avec un message clair si elles manquent.
 services:
@@ -24,18 +25,33 @@ services:
       retries: 10
       start_period: 10s
 
+  migrate:
+    build: .
+    command: ["node", "dist/server/db/migrate.js"]
+    environment:
+      # Rôle propriétaire du schéma : le seul qui peut créer, modifier ou supprimer une table
+      MIGRATIONS_DATABASE_URL: postgres://${POSTGRES_USER:?POSTGRES_USER manquante, copiez .env.example en .env}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquante, copiez .env.example en .env}@db:5432/${POSTGRES_DB:?POSTGRES_DB manquante, copiez .env.example en .env}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?DB_APP_PASSWORD manquante, copiez .env.example en .env}
+    # L'image contrôle /health, que ce service n'expose pas
+    healthcheck:
+      disable: true
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
   server:
     build: .
     environment:
       PORT: 8080
       LOG_LEVEL: ${LOG_LEVEL:-info}
-      # Ignorée par le serveur tant que la tâche M-A1 n'est pas faite
-      DATABASE_URL: postgres://${POSTGRES_USER:?POSTGRES_USER manquante, copiez .env.example en .env}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquante, copiez .env.example en .env}@db:5432/${POSTGRES_DB:?POSTGRES_DB manquante, copiez .env.example en .env}
+      # Rôle applicatif area_app : il lit et écrit les données, sans droit sur le schéma
+      DATABASE_URL: postgres://area_app:${DB_APP_PASSWORD:?DB_APP_PASSWORD manquante, copiez .env.example en .env}@db:5432/${POSTGRES_DB:?POSTGRES_DB manquante, copiez .env.example en .env}
     ports:
       - "${SERVER_PORT:-8080}:8080"
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
   web:
     build: ./web
