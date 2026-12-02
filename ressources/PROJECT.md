@@ -852,10 +852,10 @@ Le sujet exprime les échéances **relativement au début du projet (J0)** et ne
 
 | Rôle | Membre | Périmètre socle | Features additionnelles pilotées | Points |
 |---|---|---|---|---|
-| **A — Moteur de workflows** | Gabin | Modèle de données des workflows, validation à la sauvegarde, key paths, exécution, états des runs, persistance. | AI-NODE (3), ENG-EXT (2) | 5 |
-| **B — Authentification, services et hooks** | Thomas | Comptes, authentification locale et OIDC, OAuth2, stockage des identifiants délégués, connecteurs de services, hooks et déduplication, endpoint de découverte. | AI-GUARD (2), SEC-CRYPTO (2), référent ENG-ADR (1) | 5 |
+| **A — Moteur de workflows** | Gabin | Modèle de données des workflows, validation à la sauvegarde, key paths, exécution, états des runs, persistance. | AI-NODE (3), AI-MULTIMODAL (2) | 5 |
+| **B — Authentification, services et hooks** | Thomas | Comptes, authentification locale et OIDC, OAuth2, stockage des identifiants délégués, connecteurs de services, hooks et déduplication, endpoint de découverte. | AI-GUARD (2), SEC-CRYPTO (2), SEC-DEPS (1) | 5 |
 | **C — Client web** | Arthur | Application web, builder, parcours d'inscription et d'abonnement, internationalisation et accessibilité web. | AI-REVIEW (2), AI-EVAL (2), AI-PROMPT (1) | 5 |
-| **D — Client mobile et plateforme** | Léo | Application Android, internationalisation et accessibilité mobile, Docker Compose, CI/CD, déploiement, production de l'APK. | AI-MULTIMODAL (2), SEC-DEPS (1), SYS-HEALTH (1), SYS-SECRETS (1) | 5 |
+| **D — Client mobile et plateforme** | Léo | Application Android, internationalisation et accessibilité mobile, Docker Compose, CI/CD, déploiement, production de l'APK. | SYS-HEALTH (1), SYS-SECRETS (1), ENG-EXT (2), référent ENG-ADR (1) | 5 |
 
 **[P]** Deux ajustements de périmètre sont proposés par la planification, pour équilibrer la charge : l'endpoint de découverte passe au rôle A et le cinquième connecteur au rôle D. Voir [PLANNING.md, section 2.6](PLANNING.md#26-écarts-avec-projectmd).
 

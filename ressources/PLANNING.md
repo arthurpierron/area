@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Équipe** | Gabin (rôle A), Thomas (rôle B), Arthur (rôle C), Léo (rôle D) |
-| **Version** | v1.4 du 30/11/2026 |
+| **Version** | v1.6 du 02/12/2026 |
 | **Prochaine révision obligatoire** | 21/12/2026 (jalon MVP), puis 13/01/2027 (artefacts finaux) |
 | **Jours travaillés** | Lundi, mardi, mercredi. Week-ends en réserve, uniquement si nécessaire |
 
@@ -148,27 +148,27 @@ Les rôles reprennent la [section 8.1 de PROJECT.md](PROJECT.md#81-répartition-
 
 | Rôle | Membre | Périmètre | Features additionnelles portées | Points | Charge planifiée |
 |---|---|---|---|---|---|
-| **A — Moteur de workflows** | Gabin | Persistance, modèle de workflow, validation, key paths, exécution, découverte | AI-NODE (3), ENG-EXT (2) | 5 | 21 j |
-| **B — Authentification, services et hooks** | Thomas | Comptes, OIDC, OAuth2, connecteurs, hooks, contrat OpenAPI | AI-GUARD (2), SEC-CRYPTO (2), ENG-ADR (1, référent) | 5 | 21 j |
+| **A — Moteur de workflows** | Gabin | Persistance, modèle de workflow, validation, key paths, exécution, découverte | AI-NODE (3), AI-MULTIMODAL (2) | 5 | 21,25 j |
+| **B — Authentification, services et hooks** | Thomas | Comptes, OIDC, OAuth2, connecteurs, hooks, contrat OpenAPI | AI-GUARD (2), SEC-CRYPTO (2), SEC-DEPS (1) | 5 | 21,25 j |
 | **C — Client web** | Arthur | Application web, builder, accessibilité et i18n web | AI-REVIEW (2), AI-EVAL (2), AI-PROMPT (1) | 5 | 21 j |
-| **D — Client mobile et plateforme** | Léo | Application Android, Docker Compose, CI/CD, déploiement | AI-MULTIMODAL (2), SEC-DEPS (1), SYS-HEALTH (1), SYS-SECRETS (1) | 5 | 21 j |
+| **D — Client mobile et plateforme** | Léo | Application Android, Docker Compose, CI/CD, déploiement | SYS-HEALTH (1), SYS-SECRETS (1), ENG-EXT (2), ENG-ADR (1, référent) | 5 | 20,5 j |
 | **Total** | | | 12 features | **20** | **84 j** |
 
-Porter une feature, c'est répondre de **tous** ses critères d'acceptation et de l'endroit où ils s'observent, même quand une partie du code est écrite par un autre rôle.
+Chaque rôle porte une famille de features : A l'IA côté moteur, B la sécurité, C l'IA mesurée et l'humain dans la boucle, D la plateforme et l'ingénierie. Porter une feature, c'est répondre de **tous** ses critères d'acceptation et de l'endroit où ils s'observent, même quand une partie du code est écrite par un autre rôle.
 
 ### 2.2 Rôle A — Moteur de workflows (Gabin)
 
 - **Socle porté** : BASE-08 (découverte), BASE-09 à BASE-13 (AREA, workflows, validation à la sauvegarde, données entre nœuds, exécution), modèle de persistance, états des runs.
-- **Responsabilités** : outillage de migrations et schéma de base ; interface commune de nœud et registre ; `about.json` généré depuis le registre ; exécuteur et nœud condition ; documentation « modèle de workflow et sémantique des échecs ».
-- **Features additionnelles** : AI-NODE (3), ENG-EXT (2).
+- **Responsabilités** : outillage de migrations et schéma de base ; interface commune de nœud et registre ; `about.json` généré depuis le registre ; exécuteur et nœud condition ; nœuds IA (modèle, multimodal) ; documentation « modèle de workflow et sémantique des échecs ».
+- **Features additionnelles** : AI-NODE (3), AI-MULTIMODAL (2).
 - **Travail pour d'autres porteurs** : partie moteur d'AI-REVIEW (suspension, reprise, expiration), portée par C ; abstraction de modèle et implémentation déterministe partagées avec AI-EVAL, AI-PROMPT, AI-GUARD et AI-MULTIMODAL.
-- **Ce que les autres attendent de A** : l'interface de nœud et `about.json` le 02/12/2026 (B, C, D) ; l'API des workflows le 07/12/2026 (C, D) ; l'implémentation déterministe le 15/12/2026 (C pour AI-EVAL, puis B et D).
+- **Ce que les autres attendent de A** : l'interface de nœud et `about.json` le 02/12/2026 (B, C, D) ; l'API des workflows le 07/12/2026 (C, D) ; l'implémentation déterministe le 15/12/2026 (C pour AI-EVAL, puis B) ; la représentation des payloads multimodaux le 23/12/2026 (D pour F-D2).
 
 ### 2.3 Rôle B — Authentification, services et hooks (Thomas)
 
 - **Socle porté** : BASE-01 à BASE-06 (comptes, authentification locale, OIDC, liaison des identités, abonnements, accès délégué), BASE-07 pour les connecteurs GitHub, Telegram, Gmail et Notion, BASE-14 (hooks), BASE-21 (contrat OpenAPI et test de conformité).
-- **Responsabilités** : squelette du serveur ; cadre OAuth2 et stockage des identifiants délégués ; planificateur de hooks et déduplication ; création des applications OAuth chez les fournisseurs ; gabarit et index des ADR.
-- **Features additionnelles** : AI-GUARD (2), SEC-CRYPTO (2), ENG-ADR (1, référent : chaque membre rédige les ADR de son périmètre).
+- **Responsabilités** : squelette du serveur ; cadre OAuth2 et stockage des identifiants délégués ; planificateur de hooks et déduplication ; création des applications OAuth chez les fournisseurs ; notes de preuve des features SEC.
+- **Features additionnelles** : AI-GUARD (2), SEC-CRYPTO (2), SEC-DEPS (1 ; le scan tourne dans la CI posée par D en M-D2).
 - **Ce que les autres attendent de B** : le serveur qui sert le contrat le 01/12/2026 (tous) ; l'authentification locale le 02/12/2026 (C, D) ; le planificateur de hooks le 08/12/2026 (A, D) ; le premier connecteur le 09/12/2026 (tous, pour l'intégration I-2).
 
 ### 2.4 Rôle C — Client web (Arthur)
@@ -181,16 +181,16 @@ Porter une feature, c'est répondre de **tous** ses critères d'acceptation et d
 ### 2.5 Rôle D — Client mobile et plateforme (Léo)
 
 - **Socle porté** : BASE-17 et BASE-18 (client Android, adresse du serveur), BASE-19 et BASE-20 côté mobile, BASE-22 (Docker Compose, APK), BASE-23 (CI/CD), BASE-07 pour le connecteur Discord.
-- **Responsabilités** : initialisation du dépôt ; Docker Compose et production de l'APK ; pipeline (lint, tests, build, scans) ; déploiement reproductible puis automatisé ; application Android ; audit d'accessibilité mobile.
-- **Features additionnelles** : AI-MULTIMODAL (2), SEC-DEPS (1), SYS-HEALTH (1), SYS-SECRETS (1).
+- **Responsabilités** : initialisation du dépôt ; Docker Compose et production de l'APK ; pipeline (lint, tests, build, scans) ; déploiement reproductible puis automatisé ; application Android ; audit d'accessibilité mobile ; procédure `HOWTOCONTRIBUTE.md` ; gabarit et index des ADR ; workflow de démonstration et tests fonctionnels finaux.
+- **Features additionnelles** : SYS-HEALTH (1), SYS-SECRETS (1), ENG-EXT (2), ENG-ADR (1, référent : chaque membre rédige les ADR de son périmètre). Pour ENG-EXT, A construit l'interface de nœud et le registre (M-A2, socle) ; D répond des critères, de la procédure et de sa démonstration.
 - **Ce que les autres attendent de D** : le dépôt initialisé le 30/11/2026 (tous) ; `docker compose up` fonctionnel le 01/12/2026 (tous) ; la CI le 02/12/2026 (tous) ; l'instance déployée le 15/12/2026 (intégration I-3).
 
 ### 2.6 Écarts avec PROJECT.md
 
 | # | Écart | Raison | Coût |
 |---|---|---|---|
-| E1 | **BASE-08 (découverte) passe du rôle B au rôle A.** | `about.json` est généré depuis le registre de nœuds, que A construit pour ENG-EXT (critère 5). Un seul rôle évite un second catalogue. | Aucun : même journée que l'interface de nœud (M-A2). |
-| E2 | **Le connecteur Discord est réalisé par D, pas par B.** | B porte déjà quatre connecteurs, OAuth2, les hooks et deux features de catégorie 2. Ce transfert ramène B à 21 jours. Il prouve aussi qu'un membre extérieur au périmètre ajoute un connecteur en suivant `HOWTOCONTRIBUTE.md`. | 0,75 j pour D. |
+| E1 | **BASE-08 (découverte) passe du rôle B au rôle A.** | `about.json` est généré depuis le registre de nœuds, que A construit (M-A2) et dont dépend le critère 5 d'ENG-EXT. Un seul rôle évite un second catalogue. | Aucun : même journée que l'interface de nœud (M-A2). |
+| E2 | **Le connecteur Discord est réalisé par D, pas par B.** | B porte déjà quatre connecteurs, OAuth2, les hooks et deux features de catégorie 2. Ce transfert ramène B à 21 jours. | 0,75 j pour D. |
 | E3 | **Le test de conformité OpenAPI est attribué à B** et avancé au 16/12/2026. | PROJECT.md ne l'attribue à personne et le risque R6 demande de le poser avant le jalon 2. | 0,25 j pour B. |
 | E4 | **L'implémentation déterministe d'AI-NODE et l'OIDC arrivent le 15/12/2026**, et non en « semaine 3 » comme dans la section 7.5 de PROJECT.md. | Avec trois jours travaillés par semaine, la semaine du 07/12/2026 est entièrement prise par la première AREA de bout en bout. | La parade du risque R2 est retardée de six jours. |
 | E5 | **SYS-HEALTH est livré le 09/12/2026**, et non en semaine 2. | Il dépend du planificateur de hooks (08/12/2026), qu'il doit surveiller. | Aucun. |
@@ -199,7 +199,7 @@ Porter une feature, c'est répondre de **tous** ses critères d'acceptation et d
 | E8 | **Les quatre blocs A à D de la phase 3 sont compressés en trois semaines de construction et une semaine de clôture.** | Le rendu final est fixé au 17/01/2027, soit quatre semaines après le MVP. | Plus aucun temps mort entre les blocs. |
 | E9 | **Le jalon Plan est défendu le 02/12/2026 à 14 h**, et non à J0 + 7 jours. Ses livrables suivent la précision pédagogique : exploration de code plutôt que POC, accessibilité dans les comparaisons, planification de la liste des AREA. | Précision reçue le 30/11/2026. | Une demi-journée de construction en moins par membre le 02/12/2026 : M-A2, M-B2, M-C2 et M-D2 passent de 0,75 à 0,5 jour, et l'intégration I-1 glisse au 07/12/2026 (risque P9). |
 
-La répartition des points (5 par rôle) et celle des features additionnelles sont **identiques** à PROJECT.md.
+La répartition des points (5 par rôle) et celle des features additionnelles sont **identiques** à PROJECT.md (section 8.1).
 
 ---
 
@@ -276,10 +276,10 @@ Chaque cellule renvoie aux identifiants de la [section 4](#4-liste-détaillée-d
 | Rôle | Lundi 21/12/2026 — **jalon MVP** | Mardi 22/12/2026 | Mercredi 23/12/2026 |
 |---|---|---|---|
 | **Tous** | M-T7 corrections et nouveau test (matin) · M-T8 plan révisé, décision sur la sélection, rendu | — | — |
-| **A · Gabin** | (M-T7, M-T8) | F-A1 AI-NODE : fournisseur réel et contrôles de coût | F-A1 (suite) |
+| **A · Gabin** | (M-T7, M-T8) | F-A7 AI-MULTIMODAL : payloads et nœud | F-A7 (suite) |
 | **B · Thomas** | (M-T7, M-T8) | F-B1 SEC-CRYPTO | F-B1 (suite) |
 | **C · Arthur** | (M-T7, M-T8) | F-C1 AI-EVAL : jeu labellisé et commande | F-C1 : **première mesure datée** |
-| **D · Léo** | (M-T7, M-T8) | F-D1 AI-MULTIMODAL : payloads et nœud | F-D1 (suite) |
+| **D · Léo** | (M-T7, M-T8) | F-D8 ENG-EXT : procédure et nœud trivial | F-D9 workflow à 4 réactions, tests du moteur |
 
 ### S6 — du 28/12/2026 au 03/01/2027
 
@@ -288,7 +288,7 @@ Chaque cellule renvoie aux identifiants de la [section 4](#4-liste-détaillée-d
 | Rôle | Lundi 28/12/2026 | Mardi 29/12/2026 | Mercredi 30/12/2026 |
 |---|---|---|---|
 | **Tous** | Point hebdomadaire (30 minutes) | — | F-T1 intégration I-5 (fin de journée) |
-| **A · Gabin** | F-A2 AI-REVIEW : partie moteur | F-A2 (suite) | F-A3 AI-NODE : cache et dry run |
+| **A · Gabin** | F-A2 AI-REVIEW : partie moteur | F-A2 (suite) | F-A1 AI-NODE : fournisseur réel et contrôles de coût |
 | **B · Thomas** | F-B2 connecteur Gmail | F-B3 AI-GUARD : frontière et données personnelles | F-B3 (suite) |
 | **C · Arthur** | F-C2 AI-PROMPT : version en configuration, rollback | F-C3 AI-REVIEW : interface web | F-C3 (suite) |
 | **D · Léo** | F-D2 AI-MULTIMODAL : limites, formats, rétention | F-D3 déploiement automatisé | F-D4 mobile : OIDC et abonnements |
@@ -302,10 +302,10 @@ Chaque cellule renvoie aux identifiants de la [section 4](#4-liste-détaillée-d
 | Rôle | Lundi 04/01/2027 | Mardi 05/01/2027 | Mercredi 06/01/2027 — **gel des features** |
 |---|---|---|---|
 | **Tous** | F-T2 revue critère par critère | — | F-T3 intégration I-6 (fin de journée) |
-| **A · Gabin** | F-A4 AI-NODE : deux cas d'usage | F-A5 ENG-EXT : procédure et nœud trivial | F-A6 workflow à 4 réactions, tests finaux |
-| **B · Thomas** | F-B4 AI-GUARD : corpus et journal | F-B5 connecteur Notion | F-B6 preuve SEC-CRYPTO, tests des hooks |
+| **A · Gabin** | F-A1 (suite) | F-A1 (fin) · F-A3 AI-NODE : cache et dry run | F-A3 (fin) · F-A4 AI-NODE : deux cas d'usage |
+| **B · Thomas** | F-B4 AI-GUARD : corpus et journal | F-B5 connecteur Notion | F-B6 preuves SEC-CRYPTO et SEC-DEPS, tests des hooks |
 | **C · Arthur** | F-C4 web : dry run, limites, nouveaux nœuds | F-C5 **deuxièmes mesures datées** AI-EVAL et AI-PROMPT | F-C6 audit d'accessibilité web, i18n |
-| **D · Léo** | F-D5 connecteur Discord, catalogue mobile | F-D6 mobile : revues, audit d'accessibilité, i18n | F-D7 preuves SEC-DEPS et SYS-SECRETS |
+| **D · Léo** | F-D5 connecteur Discord, catalogue mobile | F-D6 mobile : revues, audit d'accessibilité, i18n | F-D7 preuve SYS-SECRETS |
 
 **Marge.** Du 07/01/2027 au 10/01/2027 : aucun travail planifié. Le week-end des 09 et 10/01/2027 n'est mobilisé que si un critère n'est pas observable à l'intégration I-6.
 
@@ -418,34 +418,34 @@ Blocs par semaine et par feature. **À affiner lors de la révision du 21/12/202
 
 | Id | Bloc | Rôle | Feature | Début | Fin | Charge | Bloquée par | Se branche sur | Terminé quand |
 |---|---|---|---|---|---|---|---|---|---|
-| F-A1 | AI-NODE : implémentation réelle du fournisseur, bascule par configuration, contrôles de coût (quota, délai, taille) | A | AI-NODE | 22/12/2026 | 23/12/2026 | 2 | M-A7 | — | Critères 2 et 4 observables : chaque contrôle est déclenché et son effet décrit |
+| F-A7 | AI-MULTIMODAL : représentation des payloads non textuels, nœud de conversion en texte, implémentation déterministe | A | AI-MULTIMODAL | 22/12/2026 | 23/12/2026 | 2 | M-A2, M-A4 | M-A7 | Critères 1 à 3 observables : un nœud ultérieur consomme le texte publié ; la représentation des payloads est documentée pour F-D2 |
 | F-B1 | SEC-CRYPTO : chiffrement authentifié des tokens, clé hors code, dépôt et base, détection d'altération, rotation documentée, aucun token dans les logs | B | SEC-CRYPTO | 22/12/2026 | 23/12/2026 | 2 | M-B3, M-B8 | — | Critères 2 à 6 observables : texte chiffré lisible en base, octet modifié refusé |
 | F-C1 | AI-EVAL : jeu labellisé d'au moins quinze exemples avec l'origine des labels, commande de métrique sur implémentation déterministe, **première mesure datée le 23/12/2026** | C | AI-EVAL | 22/12/2026 | 23/12/2026 | 2 | M-A7, M-T5 | — | Critères 1 à 3 observables ; la mesure du 23/12/2026 est commitée avec le modèle évalué |
-| F-D1 | AI-MULTIMODAL : représentation des payloads non textuels, nœud de conversion en texte, implémentation déterministe | D | AI-MULTIMODAL | 22/12/2026 | 23/12/2026 | 2 | M-A2, M-A4 | M-A7 | Critères 1 à 3 observables : un nœud ultérieur consomme le texte publié |
+| F-D8 | ENG-EXT : procédure dans `HOWTOCONTRIBUTE.md`, nœud trivial ajouté en la suivant par un membre qui ne l'a pas écrite ; vérification que le commit du dernier nœud ne touche que ce nœud | D | ENG-EXT, BASE-25 | 22/12/2026 | 22/12/2026 | 1 | M-A2 | — | Critère 4 observable : un membre hors rôle D ajoute le nœud en moins de quinze minutes ; le critère 3 est revérifié sur le dernier connecteur à l'intégration I-6 |
+| F-D9 | Workflow de démonstration à au moins quatre réactions ; tests fonctionnels finaux du moteur | D | BASE-10, BASE-24 | 23/12/2026 | 23/12/2026 | 0,75 | M-A6, M-B6 | F-B2, F-B5 | Le workflow à quatre réactions s'exécute avec des services réels et son intérêt est documenté ; les tests sont rejoués à l'intégration I-6 |
 | F-A2 | AI-REVIEW, partie moteur : suspension du run, survie au redémarrage, reprise avec valeur modifiée, états « rejeté » et expiration configurable, API des revues | A | AI-REVIEW | 28/12/2026 | 29/12/2026 | 2 | M-A6 | — | Critères 1, 2, 5, 6 et 8 observables par l'API ; le contrat des revues est figé le 28/12/2026 |
 | F-B2 | Connecteur Gmail (OAuth2) : Action « nouvel e-mail reçu », REAction « envoyer un e-mail » | B | BASE-07 | 28/12/2026 | 28/12/2026 | 1 | M-B5 | — | Mêmes critères que M-B5 |
 | F-C2 | AI-PROMPT : version utilisée par un nœud en configuration, rollback effectif au run suivant, tous les prompts hors du code | C | AI-PROMPT | 28/12/2026 | 28/12/2026 | 1 | M-C8 | M-A7 | Critères 1 et 2 observables : un rollback change le run suivant sans toucher au code |
-| F-D2 | AI-MULTIMODAL : limites de taille et de durée nommées, format non supporté, rétention et localisation des payloads | D | AI-MULTIMODAL | 28/12/2026 | 28/12/2026 | 1 | F-D1 | — | Critères 4 à 6 observables |
+| F-D2 | AI-MULTIMODAL : limites de taille et de durée nommées, format non supporté, rétention et localisation des payloads, pour le compte de A | D | AI-MULTIMODAL | 28/12/2026 | 28/12/2026 | 1 | F-A7 | — | Critères 4 à 6 observables |
 | F-B3 | AI-GUARD : séparation des instructions et du contenu tiers, retrait puis restauration des données personnelles selon une liste en configuration, implémentation « écho » | B | AI-GUARD | 29/12/2026 | 30/12/2026 | 1,75 | M-A2 | M-A7 | Critères 2 à 5 et 7 observables : trois identifiants absents de la requête sortante puis restaurés octet pour octet |
 | F-C3 | AI-REVIEW, web : liste des revues en attente avec la valeur produite, approbation, modification, rejet | C | AI-REVIEW | 29/12/2026 | 30/12/2026 | 1,75 | M-C6 | F-A2 | Critères 3 et 4 observables depuis le web ; le développement démarre sur le contrat des revues figé le 28/12/2026 |
 | F-D3 | Déploiement automatisé sans étape manuelle | D | BASE-23 | 29/12/2026 | 29/12/2026 | 1 | M-D7 | — | Une fusion sur `main` met à jour l'instance sans intervention |
-| F-A3 | AI-NODE : cache des travaux identiques, dry run | A | AI-NODE | 30/12/2026 | 30/12/2026 | 0,75 | F-A1 | — | Critères 5 et 6 observables par l'API |
+| F-A1 | AI-NODE : implémentation réelle du fournisseur, bascule par configuration, contrôles de coût (quota, délai, taille) | A | AI-NODE | 30/12/2026 | 05/01/2027 | 2 | M-A7 | — | Critères 2 et 4 observables : chaque contrôle est déclenché et son effet décrit |
 | F-D4 | Mobile : connexion OIDC, abonnement aux services avec autorisation OAuth2 | D | BASE-03, BASE-05, BASE-17 | 30/12/2026 | 30/12/2026 | 0,75 | M-D6, M-B3, M-B7 | — | Le parcours de comptes et d'abonnement est complet sur le mobile |
-| F-T1 | Intégration I-5 : nœuds IA, de revue, de garde et multimodal dans un même environnement | Tous | AI-NODE, AI-REVIEW, AI-GUARD, AI-MULTIMODAL | 30/12/2026 | 30/12/2026 | 0,25 | F-A2, F-A3, F-B3, F-C3, F-D2, F-D3 | — | Un workflow utilisant chaque nouveau nœud s'exécute sur l'instance déployée automatiquement |
+| F-T1 | Intégration I-5 : nœuds IA, de revue, de garde et multimodal dans un même environnement | Tous | AI-NODE, AI-REVIEW, AI-GUARD, AI-MULTIMODAL | 30/12/2026 | 30/12/2026 | 0,25 | F-A2, F-A7, F-B3, F-C3, F-D2, F-D3 | — | Un workflow utilisant chaque nouveau nœud s'exécute sur l'instance déployée automatiquement |
 | F-T2 | Revue critère par critère ; suivi de la répartition ; question tirée au sort sur un ADR | Tous | Toutes, ENG-ADR | 04/01/2027 | 04/01/2027 | 0,25 | — | — | Le tableau « critère, état, preuve » est à jour ; chaque critère non observable a un responsable et une date |
 | F-A4 | AI-NODE : deux cas d'usage avec formes d'entrée et de sortie déclarées et user stories | A | AI-NODE | 04/01/2027 | 04/01/2027 | 0,75 | F-A3 | — | Critère 7 observable ; les huit critères sont localisés dans `docs/features/` |
 | F-B4 | AI-GUARD : corpus d'au moins vingt payloads avec l'effet tenté, commande de rapport par payload, journal daté des tentatives bloquées avec l'AREA d'origine | B | AI-GUARD | 04/01/2027 | 04/01/2027 | 0,75 | F-B3 | — | Critères 1 et 6 observables |
 | F-C4 | Web : affichage du dry run et des limites atteintes, prise en charge des nouveaux nœuds dans le builder, responsive et cohérence visuelle | C | AI-NODE, BASE-15, BASE-16 | 04/01/2027 | 04/01/2027 | 0,75 | M-C6 | F-A2, F-A3 | L'utilisateur voit le motif quand un contrôle de coût est atteint ; le builder édite les quatre nouveaux types de nœuds |
 | F-D5 | Connecteur Discord (bot) : Action « nouveau message dans un salon », REAction « envoyer un message » ; vérification du catalogue complet sur le mobile | D | BASE-07, BASE-08 | 04/01/2027 | 04/01/2027 | 0,75 | M-A2, M-B4 | — | Mêmes critères que M-B5 ; les services livrés apparaissent sur le mobile |
-| F-A5 | ENG-EXT : procédure dans `HOWTOCONTRIBUTE.md`, nœud trivial ajouté par un autre membre en la suivant, commit du dernier nœud isolé | A | ENG-EXT, BASE-25 | 05/01/2027 | 05/01/2027 | 1 | M-A2 | — | Critères 3 et 4 observables : un membre hors rôle A ajoute le nœud en moins de quinze minutes |
+| F-A3 | AI-NODE : cache des travaux identiques, dry run | A | AI-NODE | 05/01/2027 | 06/01/2027 | 0,75 | F-A1 | — | Critères 5 et 6 observables par l'API |
 | F-B5 | Connecteur Notion (OAuth2) : Action « nouvelle page dans une base », REAction « créer une page » ; en réserve, Action GitHub « nouvelle pull request » | B | BASE-07 | 05/01/2027 | 05/01/2027 | 1 | M-B3 | — | Mêmes critères que M-B5 ; trois services exigent OAuth2 |
 | F-C5 | **Deuxième mesure datée** d'AI-EVAL et **deuxième comparaison datée** d'AI-PROMPT après un changement réel ; documentation d'AI-EVAL | C | AI-EVAL, AI-PROMPT | 05/01/2027 | 05/01/2027 | 1 | F-C1, F-C2 | F-A1 | Deux mesures et deux comparaisons datées sont commitées ; la documentation relie besoin, implémentation, métrique et limites |
 | F-D6 | Mobile : revues en attente en lecture seule ; audit d'accessibilité du mobile et corrections ; i18n complète | D | AI-REVIEW, BASE-19, BASE-20 | 05/01/2027 | 05/01/2027 | 1 | M-D4 | F-A2 | Critère 7 d'AI-REVIEW observable ; la partie mobile du rapport d'audit est rédigée |
-| F-A6 | Workflow de démonstration à au moins quatre réactions ; tests fonctionnels finaux du moteur | A | BASE-10, BASE-24 | 06/01/2027 | 06/01/2027 | 0,75 | M-A6, M-B6 | F-B2, F-B5 | Le workflow à quatre réactions s'exécute avec des services réels et son intérêt est documenté |
-| F-B6 | Note de preuve SEC-CRYPTO rejouée ; tests finaux des hooks avec occurrences rejouées ; recherche de tokens dans les logs d'un run complet | B | SEC-CRYPTO, BASE-14, BASE-24 | 06/01/2027 | 06/01/2027 | 0,75 | F-B1, M-B4 | — | La note suit le modèle de la section 3.12 de PROJECT.md et est rejouée par un autre membre |
+| F-B6 | Note de preuve SEC-CRYPTO rejouée ; SEC-DEPS : note de preuve, rapport courant, vulnérabilités acceptées, veille, blocage provoqué ; tests finaux des hooks avec occurrences rejouées ; recherche de tokens dans les logs d'un run complet | B | SEC-CRYPTO, SEC-DEPS, BASE-14, BASE-24 | 06/01/2027 | 06/01/2027 | 1 | F-B1, M-B4, M-D2 | — | Les deux notes suivent le modèle de la section 3.12 de PROJECT.md et sont rejouées par un autre membre ; les cinq critères de SEC-DEPS sont localisés dans `docs/features/` |
 | F-C6 | Audit d'accessibilité complet du web et corrections ; i18n du parcours complet ; vérification sur les navigateurs courants | C | BASE-19, BASE-20, BASE-15 | 06/01/2027 | 06/01/2027 | 0,75 | F-C4 | — | La partie web du rapport d'audit nomme l'outil, les écrans, les corrections et ce qui reste |
-| F-D7 | SEC-DEPS : note de preuve, rapport courant, vulnérabilités acceptées, veille, blocage provoqué. SYS-SECRETS : scan final de l'historique, recherche dans les logs | D | SEC-DEPS, SYS-SECRETS | 06/01/2027 | 06/01/2027 | 0,75 | M-D2, M-D8 | — | Les cinq critères de chacune des deux features sont localisés dans `docs/features/` |
-| F-T3 | Intégration I-6 et gel des features : chaque critère d'acceptation observé, quotas vérifiés sur les deux clients | Tous | Toutes | 06/01/2027 | 06/01/2027 | 0,25 | F-A6, F-B4, F-B6, F-C5, F-C6, F-D5, F-D6, F-D7 | — | Le tableau « critère, état, preuve » ne contient plus aucun critère non observable, ou la liste des écarts est écrite pour le 11/01/2027 |
+| F-D7 | SYS-SECRETS : scan final de l'historique, recherche dans les logs | D | SYS-SECRETS | 06/01/2027 | 06/01/2027 | 0,5 | M-D2, M-D8 | — | Les cinq critères de SYS-SECRETS sont localisés dans `docs/features/` |
+| F-T3 | Intégration I-6 et gel des features : chaque critère d'acceptation observé, quotas vérifiés sur les deux clients | Tous | Toutes | 06/01/2027 | 06/01/2027 | 0,25 | F-A4, F-B4, F-B6, F-C5, F-C6, F-D5, F-D6, F-D7, F-D9 | — | Le tableau « critère, état, preuve » ne contient plus aucun critère non observable, ou la liste des écarts est écrite pour le 11/01/2027 |
 
 ### 4.4 Recette et rendu — du 11/01/2027 au 17/01/2027
 
@@ -455,7 +455,7 @@ Blocs par semaine et par feature. **À affiner lors de la révision du 21/12/202
 | R-02 | Documentation finale : `README.md`, `HOWTOCONTRIBUTE.md`, documentation technique, `docs/features/`, rapport d'audit d'accessibilité consolidé, ADR à jour | Tous | BASE-25, BASE-19, ENG-ADR | 12/01/2027 | 12/01/2027 | 0,5 | R-01 | — | Un membre construit et lance le projet en ne suivant que le `README.md` |
 | R-03 | Scénario de démonstration et enregistrement de secours des démonstrations dépendant de services tiers | Tous | Jalon 3 | 12/01/2027 | 12/01/2027 | 0,5 | R-01 | — | L'enregistrement couvre le workflow à quatre réactions et chaque feature additionnelle |
 | R-04 | Post-mortem ; artefacts de planification finaux : ce planning mis à jour avec le réalisé | Tous | Jalon 3 | 13/01/2027 | 13/01/2027 | 0,5 | R-02 | — | `docs/planning/post-mortem.md` est commité ; le journal des révisions est complet |
-| R-05 | Intégration I-8 : présentation, répétition générale avec ajout d'un nœud en live et question tirée au sort sur un ADR, défense individuelle ; étiquette de version | Tous | Jalon 3, ENG-EXT, ENG-ADR | 13/01/2027 | 13/01/2027 | 0,5 | R-02, R-03, F-A5 | — | La répétition tient dans le temps imparti ; chaque membre expose sa décision d'architecture ; la version est étiquetée sur `main` |
+| R-05 | Intégration I-8 : présentation, répétition générale avec ajout d'un nœud en live et question tirée au sort sur un ADR, défense individuelle ; étiquette de version | Tous | Jalon 3, ENG-EXT, ENG-ADR | 13/01/2027 | 13/01/2027 | 0,5 | R-02, R-03, F-D8 | — | La répétition tient dans le temps imparti ; chaque membre expose sa décision d'architecture ; la version est étiquetée sur `main` |
 | R-06 | Marge : corrections bloquantes uniquement, vérification finale, rendu avant le 17/01/2027 à 23:42 | Tous | Jalon 3 | 16/01/2027 | 17/01/2027 | 0 | R-04, R-05 | — | Le rendu est fait et vérifié depuis un clone neuf |
 
 **Soutenance.** Date à confirmer. Dès qu'elle est connue, ajouter une répétition le dernier jour travaillé qui la précède et l'inscrire au journal des révisions.
@@ -475,7 +475,7 @@ Blocs par semaine et par feature. **À affiner lors de la révision du 21/12/202
 | M-B2 — authentification locale | 02/12/2026 | M-B3, M-B7 ; à brancher pour M-C2 et M-D3 | Les clients restent sur le serveur simulé |
 | M-A3 — API des workflows | 07/12/2026 | M-A4 ; à brancher pour M-C4 et M-D4 | Le builder et le mobile restent sur le serveur simulé |
 | M-B4 — hooks | 08/12/2026 | M-B5 ; à brancher pour M-A5 et M-D5 | Pas de déclenchement autonome à l'intégration I-2 |
-| M-A7 — implémentation déterministe | 15/12/2026 | F-A1, F-C1 ; à brancher pour M-C8, F-B3, F-C2 et F-D1 | La première mesure d'AI-EVAL glisse ; les autres features IA avancent sur leur propre bouchon |
+| M-A7 — implémentation déterministe | 15/12/2026 | F-A1, F-C1 ; à brancher pour M-C8, F-B3, F-C2 et F-A7 | La première mesure d'AI-EVAL glisse ; les autres features IA avancent sur leur propre bouchon |
 | F-A2 — moteur de revue | 28/12/2026 → 29/12/2026 | À brancher pour F-C3, F-C4 et F-D6 | AI-REVIEW (2 points) menacé sur le web et le mobile |
 
 ### 5.2 Chemin critique vers le MVP
@@ -503,7 +503,8 @@ P-08 → M-T1 → M-A1 → M-A2 → M-A3 → M-A4 → M-A5 → M-A6 → M-T6 →
 | F-A2 → F-C3 → F-T1 | AI-REVIEW traverse trois rôles. |
 | M-B5, F-B2, F-B5, F-D5 → F-T3 | Les quotas de services et le workflow à quatre réactions ne sont atteints que le 06/01/2027, jour du gel. |
 | F-D3 → R-01 | La recette se fait sur l'instance déployée automatiquement. |
-| F-A5 → R-05 | L'ajout d'un nœud en live se répète avant la soutenance. |
+| F-D8 → R-05 | L'ajout d'un nœud en live se répète avant la soutenance. |
+| F-A1 → F-C5 | Le fournisseur réel d'AI-NODE est livré le 05/01/2027, le jour de la deuxième mesure d'AI-EVAL : C mesure d'abord sur l'implémentation déterministe et rebranche à l'intégration I-6. |
 
 **Constat.** Les quotas (5 services, 3 en OAuth2, 10 Actions et REActions) ne sont atteints que le 05/01/2027, veille du gel, avec le minimum exact pour les services. Tout connecteur en retard menace un quota du socle, pas seulement une feature.
 
@@ -530,25 +531,27 @@ Objectif : qu'aucun membre n'attende un autre pour commencer sa journée. Le pla
 | M-D5 SYS-HEALTH | D | M-B1 squelette du serveur | B | 01/12/2026 | 09/12/2026 | 3 jours | — |
 | M-B8 conformité OpenAPI | B | M-D2 CI | D | 02/12/2026 | 16/12/2026 | 5 jours | Le test tourne en local, branché à la CI ensuite |
 | F-C1 AI-EVAL | C | M-A7 implémentation déterministe | A | 15/12/2026 | 22/12/2026 | 2 jours | C mesure sur l'implémentation déterministe d'AI-PROMPT (M-C8), puis bascule |
-| F-D1 AI-MULTIMODAL | D | M-A2 et M-A4, interface de nœud et key paths | A | 08/12/2026 | 22/12/2026 | 5 jours | — |
+| F-D2 AI-MULTIMODAL : limites et rétention | D | F-A7, représentation des payloads | A | 23/12/2026 | 28/12/2026 | 1 jour | D développe contre la représentation documentée et se branche à l'intégration I-5 |
+| F-D8 ENG-EXT | D | M-A2 interface de nœud | A | 02/12/2026 | 22/12/2026 | 11 jours | — |
+| F-B6 preuve SEC-DEPS | B | M-D2 scan des dépendances en CI | D | 02/12/2026 | 06/01/2027 | 17 jours | — |
 | F-B3 AI-GUARD | B | M-A2 interface de nœud | A | 02/12/2026 | 29/12/2026 | 10 jours | — |
 | F-D4 mobile OIDC et abonnements | D | M-B3 et M-B7, OAuth2 et OIDC | B | 15/12/2026 | 30/12/2026 | 6 jours | D livre l'abonnement seul ; l'OIDC mobile suit |
 | F-D5 connecteur Discord | D | M-A2 et M-B4, interface de nœud et hooks | A, B | 08/12/2026 | 04/01/2027 | 10 jours | — |
-| F-A6 workflow à 4 réactions | A | M-B6 connecteur Telegram | B | 14/12/2026 | 06/01/2027 | 10 jours | — |
+| F-D9 workflow à 4 réactions | D | M-B6 connecteur Telegram | B | 14/12/2026 | 23/12/2026 | 4 jours | — |
 
 **Lecture par rôle.**
 
 | Rôle | Tâches bloquées par un autre rôle | Qui il attend | Qui l'attend |
 |---|---|---|---|
-| A | 2 sur 15 | B (M-B1, M-B6) | B (M-A1, M-A2), C (M-A7), D (M-A2, M-A4) |
-| B | 4 sur 16 | A (M-A1, M-A2), D (M-D2) | A (M-B1, M-B6), D (M-B1, M-B3, M-B4, M-B7) |
+| A | 1 sur 14 | B (M-B1) | B (M-A1, M-A2), C (M-A7), D (M-A2, F-A7) |
+| B | 5 sur 16 | A (M-A1, M-A2), D (M-D2) | A (M-B1), D (M-B1, M-B3, M-B4, M-B6, M-B7) |
 | C | 1 sur 15 | A (M-A7) | Personne |
-| D | 4 sur 16 | A (M-A2, M-A4), B (M-B1, M-B3, M-B4, M-B7) | B (M-D2) |
+| D | 6 sur 17 | A (M-A2, F-A7), B (M-B1, M-B3, M-B4, M-B6, M-B7) | B (M-D2) |
 
 **Ce qui reste fragile.**
 
 - **Deux dépendances de la veille pour le lendemain**, les 01/12/2026 et 02/12/2026, entre A et B. Elles sont inévitables : il faut un serveur et une base pour tout le reste. Chacune a une solution de repli dans le tableau.
-- **M-A2 est attendue par quatre tâches** de B et D. C'est la tâche à relire et à fusionner en priorité le 02/12/2026.
+- **M-A2 est attendue par quatre tâches** de B et D (M-B5, F-B3, F-D5, F-D8). C'est la tâche à relire et à fusionner en priorité le 02/12/2026.
 - **Les dépendances internes à un rôle restent en chaîne**, surtout pour A (risque [P8](#81-risques-propres-au-planning)). Elles ne bloquent personne d'autre avant un point d'intégration, mais un seul membre les porte : chaque tâche de A est relue par un membre capable de la reprendre.
 
 ---
@@ -609,7 +612,7 @@ Les critères sont numérotés dans l'ordre où ils apparaissent en [section 6 d
 | Workflows | 2 | Un workflow à plusieurs REActions et une condition se crée et s'exécute | M-A6, M-C6, M-T6 |
 | Workflows | 3 | Chaîne linéaire, une condition au plus, deux successeurs, branches terminales | M-A3, M-A6 |
 | Workflows | 4 | Sans condition et à une seule réaction : valides | M-A3 |
-| Workflows | 5 | Au moins quatre réactions démontrées, sans maximum dans le modèle | M-A3, F-A6 |
+| Workflows | 5 | Au moins quatre réactions démontrées, sans maximum dans le modèle | M-A3, F-D9 |
 | Workflows | 6 | Workflow invalide refusé à la sauvegarde | M-A3 |
 | Workflows | 7 | Décisions laissées au groupe documentées et appliquées | M-T3, M-A6, M-A8 |
 | Workflows | 8 | MVP : un trigger, deux réactions, une condition, de bout en bout | M-T6, M-T7 |
@@ -633,7 +636,7 @@ Les critères sont numérotés dans l'ordre où ils apparaissent en [section 6 d
 | API et qualité | 4 | Documentation des commandes, endpoints et artefacts | M-D7, R-02 |
 | API et qualité | 5 | Linter, tests et build à chaque contribution, échec visible | M-D2 |
 | API et qualité | 6 | Déploiement sans étape manuelle | F-D3 |
-| API et qualité | 7 | `README.md`, `HOWTOCONTRIBUTE.md` et documentation technique à jour | M-A8, M-D7, F-A5, R-02 |
+| API et qualité | 7 | `README.md`, `HOWTOCONTRIBUTE.md` et documentation technique à jour | M-A8, M-D7, F-D8, R-02 |
 
 ### 7.3 Features additionnelles (PROJECT.md, sections 6.2 à 6.5)
 
@@ -659,9 +662,9 @@ Les critères sont numérotés dans l'ordre où ils apparaissent en [section 6 d
 | AI-GUARD | 5 | Identifiants restaurés octet pour octet | F-B3 |
 | AI-GUARD | 6 | Tentatives bloquées journalisées avec date et AREA | F-B4 |
 | AI-GUARD | 7 | Démontré sur une implémentation « écho » | F-B3 |
-| AI-MULTIMODAL | 1 | Son ou image transformé en texte, consommé par un nœud ultérieur | M-T5, F-D1 |
-| AI-MULTIMODAL | 2 | Représentation des payloads non textuels documentée | F-D1 |
-| AI-MULTIMODAL | 3 | Implémentation déterministe | F-D1 |
+| AI-MULTIMODAL | 1 | Son ou image transformé en texte, consommé par un nœud ultérieur | M-T5, F-A7 |
+| AI-MULTIMODAL | 2 | Représentation des payloads non textuels documentée | F-A7 |
+| AI-MULTIMODAL | 3 | Implémentation déterministe | F-A7 |
 | AI-MULTIMODAL | 4 | Limites de taille et de durée nommées | F-D2 |
 | AI-MULTIMODAL | 5 | Format non supporté refusé sans faire tomber la chaîne | F-D2 |
 | AI-MULTIMODAL | 6 | Rétention et localisation déclarées | F-D2 |
@@ -685,14 +688,14 @@ Les critères sont numérotés dans l'ordre où ils apparaissent en [section 6 d
 | ENG-ADR | 5 | Tout membre décrit le produit avec une option rejetée | M-T5, F-T2, R-05 |
 | ENG-EXT | 1 | Interface commune et documentée | M-A2 |
 | ENG-EXT | 2 | Enregistrement au démarrage, sans chargement dynamique | M-A2 |
-| ENG-EXT | 3 | Le commit du dernier nœud ne touche que ce nœud | M-B5, F-A5 |
-| ENG-EXT | 4 | Procédure dans `HOWTOCONTRIBUTE.md`, nœud ajouté en soutenance | F-A5, R-05 |
+| ENG-EXT | 3 | Le commit du dernier nœud ne touche que ce nœud | M-B5, F-D8 |
+| ENG-EXT | 4 | Procédure dans `HOWTOCONTRIBUTE.md`, nœud ajouté en soutenance | F-D8, R-05 |
 | ENG-EXT | 5 | Nouvelle Action visible dans `about.json` sans second catalogue | M-A2, M-B5 |
 | SEC-DEPS | 1 | Scan automatique du serveur et des deux clients | M-D2 |
-| SEC-DEPS | 2 | Seuil déclaré bloquant | M-D2, F-D7 |
-| SEC-DEPS | 3 | Rapport consultable, vulnérabilité la plus grave expliquée | F-D7 |
-| SEC-DEPS | 4 | Vulnérabilités acceptées justifiées | F-D7 |
-| SEC-DEPS | 5 | Veille sur les nouvelles divulgations | F-D7 |
+| SEC-DEPS | 2 | Seuil déclaré bloquant | M-D2, F-B6 |
+| SEC-DEPS | 3 | Rapport consultable, vulnérabilité la plus grave expliquée | F-B6 |
+| SEC-DEPS | 4 | Vulnérabilités acceptées justifiées | F-B6 |
+| SEC-DEPS | 5 | Veille sur les nouvelles divulgations | F-B6 |
 | SEC-CRYPTO | 1 | Dump avant chiffrement montré | M-B8 |
 | SEC-CRYPTO | 2 | Tokens chiffrés avec un chiffrement authentifié | F-B1 |
 | SEC-CRYPTO | 3 | Clé hors du code, du dépôt et de la base | F-B1 |
@@ -710,7 +713,7 @@ Les critères sont numérotés dans l'ordre où ils apparaissent en [section 6 d
 | SYS-SECRETS | 4 | Secrets passés par l'environnement | M-D1 |
 | SYS-SECRETS | 5 | Aucun secret dans les logs | M-D8, F-D7 |
 
-Les notes de preuve exigées pour les features SEC ([PROJECT.md, section 3.12](PROJECT.md#312-preuves-de-sécurité)) sont produites par F-B6 (SEC-CRYPTO) et F-D7 (SEC-DEPS), puis rejouées en R-01.
+Les notes de preuve exigées pour les features SEC ([PROJECT.md, section 3.12](PROJECT.md#312-preuves-de-sécurité)) sont produites par F-B6 (SEC-CRYPTO et SEC-DEPS), puis rejouées en R-01.
 
 ### 7.4 Couvertures à surveiller
 
@@ -752,8 +755,8 @@ Les notes de preuve exigées pour les features SEC ([PROJECT.md, section 3.12](P
 | R8 | Accessibilité et i18n traitées trop tard | Intégrées dès les premiers écrans, audit à mi-parcours | M-C1, M-D3, M-C7, M-D8 | 01/12/2026, 07/12/2026, 15/12/2026, 16/12/2026 |
 | R9 | Hooks : déclenchements en double ou manqués | Décision précoce, tests avec occurrences rejouées | M-T3, M-B4, F-B6 | 07/12/2026, 08/12/2026, 06/01/2027 |
 | R10 | Secrets dans l'historique | Scan en pre-commit et en CI dès le premier jour | P-06, M-D2 | 30/11/2026, 02/12/2026 |
-| R11 | Coût et confidentialité du modèle | Choix documenté, implémentation déterministe, quotas | M-T5, M-A7, F-A1 | 14/12/2026, 15/12/2026, 23/12/2026 |
-| R12 | Document non défendable | Relecture et rejeu par un non-auteur | P-10, M-D7, F-A5, F-B6, R-01 | 02/12/2026, 15/12/2026, 05/01/2027, 06/01/2027, 11/01/2027 |
+| R11 | Coût et confidentialité du modèle | Choix documenté, implémentation déterministe, quotas | M-T5, M-A7, F-A1 | 14/12/2026, 15/12/2026, 05/01/2027 |
+| R12 | Document non défendable | Relecture et rejeu par un non-auteur | P-10, M-D7, F-D8, F-B6, R-01 | 02/12/2026, 15/12/2026, 22/12/2026, 06/01/2027, 11/01/2027 |
 | R13 | Charge concentrée | Suivi de la répartition à chaque point hebdomadaire | M-T3, M-T5, F-T2 et points du lundi | 07/12/2026, 14/12/2026, 04/01/2027 |
 | R14 | Disponibilité des membres | Désormais connue : lundi, mardi, mercredi. Confirmation des présences des fêtes | M-T5 | 14/12/2026 |
 
@@ -765,7 +768,7 @@ Le jalon MVP est la **dernière occasion** de modifier la sélection. Une featur
 
 | Ordre | Feature | Points | Jours libérés | Raison |
 |---|---|---|---|---|
-| 1 | AI-MULTIMODAL | 2 | 3 (rôle D) | Aucune autre feature n'en dépend ; le rôle D porte aussi la plateforme et le mobile |
+| 1 | AI-MULTIMODAL | 2 | 3 (rôle A, dont 1 par D) | Aucune autre feature n'en dépend ; le rôle A porte aussi la chaîne la plus exposée du planning |
 | 2 | AI-GUARD | 2 | 2,5 (rôle B) | Aucune autre feature n'en dépend ; le rôle B porte les quotas de services |
 | 3 | AI-REVIEW | 2 | 4,5 (rôles A, C, D) | Traverse trois rôles : la plus coûteuse en coordination |
 
@@ -843,5 +846,6 @@ Retirer les trois laisserait D = 14, toujours au-dessus des 8 exigés, mais reme
 | 30/11/2026 | v1.3 | P-02 faite : services nommés (GitHub, Telegram, Gmail, Notion, Discord), six AREA planifiées, Google comme fournisseur OIDC, français et anglais, VPS, Kanban sur GitHub Project. GitHub passe à trois composants ; une Action reste en réserve | Décision de l'équipe | Aucun sur les dates. M-B5 porte un composant de plus dans la même charge |
 | 30/11/2026 | v1.4 | P-08 faite : stack décidée. Node.js avec TypeScript, React en client pur, PostgreSQL ; mobile en React Native en premier essai, Kotlin natif en repli. Les documents P-04, P-05 et P-06 sont rédigés | Décision de l'équipe, à partir des trois documents de sélection | Aucun sur les dates. Charges à réestimer le 01/12/2026 (risque P3) |
 | 01/12/2026 | v1.5 | Client mobile en Kotlin natif avec Jetpack Compose. Toutes les tâches mobiles (M-D3 et suivantes) se font en Kotlin | Précision pédagogique : le web et le mobile n'utilisent pas le même framework ; le web est en React | Exploration M-D1 refaite en Kotlin le 01/12/2026 ; apprentissage de Kotlin pour D |
+| 02/12/2026 | v1.6 | Features additionnelles regroupées par famille : AI-MULTIMODAL passe à A (F-D1 devient F-A7), SEC-DEPS à B (preuve dans F-B6), ENG-EXT et ENG-ADR à D (F-A5 et F-A6 deviennent F-D8 et F-D9). F-A1 et F-A3 décalées au 30/12/2026 et au 05/01/2027 | Décision de l'équipe : un domaine par membre | A et B : +0,25 j chacun ; D : −0,5 j. Fournisseur réel d'AI-NODE livré le 05/01/2027 au lieu du 23/12/2026 |
 | 21/12/2026 | v2 | *À remplir au jalon MVP (M-T8)* | | |
 | 13/01/2027 | v3 | *À remplir à la clôture (R-04) : planning réalisé* | | |

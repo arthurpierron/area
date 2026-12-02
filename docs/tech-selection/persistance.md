@@ -101,7 +101,7 @@ Aucune des deux n'est un mauvais outil. MongoDB serait un meilleur choix si le p
 - **La base ne valide pas le contenu des colonnes `jsonb`.** La validation des paramètres de nœuds reste faite par le moteur à la sauvegarde du workflow, ce que le sujet exige de toute façon.
 - **Une seule instance, sans réplication ni sauvegarde testée.** SYS-BACKUP et SYS-K8S ne font pas partie de la sélection.
 - **L'outil de migrations dépend du back-end**, tranché le 30/11/2026 (P-08). Retenu le 01/12/2026 : des fichiers SQL et un exécuteur écrit en TypeScript ([justification](../architecture/persistance.md#7-loutillage-de-migrations)).
-- **Les fichiers sonores et les images d'AI-MULTIMODAL** ne sont pas couverts par ce choix. Leur stockage, en base ou sur disque, sera décidé avec leur représentation dans le modèle de données (F-D1).
+- **Les fichiers sonores et les images d'AI-MULTIMODAL** ne sont pas couverts par ce choix. Leur stockage, en base ou sur disque, sera décidé avec leur représentation dans le modèle de données (F-A7).
 
 ---
 

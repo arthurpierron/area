@@ -33,17 +33,17 @@ Douze features, 20 points de difficulté, pour un minimum exigé de 8 (2 × 4 me
 | AI-NODE | Nœud IA autonome | 3 | Gabin | A | Règle de l'équipe : toutes les features IA. Socle d'AI-EVAL |
 | AI-EVAL | Évaluation de modèle | 2 | Arthur | C | Règle de l'équipe : toutes les features IA |
 | AI-GUARD | Défense contre l'injection de prompt | 2 | Thomas | B | Règle de l'équipe : toutes les features IA |
-| AI-MULTIMODAL | Entrées multimodales | 2 | Léo | D | Règle de l'équipe : toutes les features IA |
+| AI-MULTIMODAL | Entrées multimodales | 2 | Gabin | A | Règle de l'équipe : toutes les features IA |
 | AI-REVIEW | Validation humaine | 2 | Arthur | C | Règle de l'équipe : toutes les features IA |
 | AI-PROMPT | Versionnage des prompts | 1 | Arthur | C | Règle de l'équipe : toutes les features IA |
-| ENG-ADR | Architecture decision records | 1 | Thomas (référent) | B | Le socle exige déjà de documenter les décisions et une défense individuelle : le surcoût est faible |
-| ENG-EXT | Connecteurs extensibles | 2 | Gabin | A | Six types de nœuds IA et cinq services à ajouter : une interface commune est rentabilisée tout de suite |
-| SEC-DEPS | Scan des dépendances | 1 | Léo | D | L'intégration continue est obligatoire : y ajouter un scan bloquant coûte peu |
+| ENG-ADR | Architecture decision records | 1 | Léo (référent) | D | Le socle exige déjà de documenter les décisions et une défense individuelle : le surcoût est faible |
+| ENG-EXT | Connecteurs extensibles | 2 | Léo | D | Six types de nœuds IA et cinq services à ajouter : une interface commune est rentabilisée tout de suite |
+| SEC-DEPS | Scan des dépendances | 1 | Thomas | B | L'intégration continue est obligatoire : y ajouter un scan bloquant coûte peu |
 | SEC-CRYPTO | Chiffrement au repos | 2 | Thomas | B | Les tokens OAuth sont l'actif le plus sensible stocké, et la protection se démontre simplement |
 | SYS-HEALTH | Health checks | 1 | Léo | D | Un seul endpoint, utile au déploiement et au diagnostic pendant les démonstrations |
 | SYS-SECRETS | Gestion des secrets | 1 | Léo | D | Presque gratuit dès le premier commit, coûteux à rattraper ensuite |
 
-Le responsable répond de **tous** les critères d'acceptation de sa feature et de l'endroit où ils s'observent, même quand une partie du code est écrite par un autre rôle. ENG-ADR a un référent, mais chaque membre rédige les ADR de son périmètre et doit savoir les défendre.
+Chaque membre porte une famille de features : Gabin l'IA côté moteur, Thomas la sécurité, Arthur l'IA mesurée et l'humain dans la boucle, Léo la plateforme et l'ingénierie. Le responsable répond de **tous** les critères d'acceptation de sa feature et de l'endroit où ils s'observent, même quand une partie du code est écrite par un autre rôle. ENG-ADR a un référent, mais chaque membre rédige les ADR de son périmètre et doit savoir les défendre.
 
 ### Répartition
 
@@ -57,10 +57,10 @@ Le responsable répond de **tous** les critères d'acceptation de sa feature et 
 
 | Membre | Features | Points |
 |---|---|---|
-| Gabin | AI-NODE (3), ENG-EXT (2) | 5 |
-| Thomas | AI-GUARD (2), SEC-CRYPTO (2), ENG-ADR (1) | 5 |
+| Gabin | AI-NODE (3), AI-MULTIMODAL (2) | 5 |
+| Thomas | AI-GUARD (2), SEC-CRYPTO (2), SEC-DEPS (1) | 5 |
 | Arthur | AI-REVIEW (2), AI-EVAL (2), AI-PROMPT (1) | 5 |
-| Léo | AI-MULTIMODAL (2), SEC-DEPS (1), SYS-HEALTH (1), SYS-SECRETS (1) | 5 |
+| Léo | SYS-HEALTH (1), SYS-SECRETS (1), ENG-EXT (2), ENG-ADR (1) | 5 |
 
 ### Dépendances entre features
 
@@ -101,7 +101,7 @@ Le groupe veut apprendre à traiter un modèle de langage comme un composant log
 
 Trois raisons de les prendre toutes :
 
-- **Chaque membre porte au moins une feature IA.** La compétence n'est pas concentrée sur une personne, ce que le sujet désigne comme un danger.
+- **Les features IA sont réparties entre trois membres** (Gabin, Thomas, Arthur). La compétence n'est pas concentrée sur une personne, ce que le sujet désigne comme un danger, et le quatrième membre porte la plateforme sur laquelle elles tournent.
 - **Le travail est de l'ingénierie, pas du réglage de prompt.** Chaque feature se démontre sur une implémentation déterministe, sans modèle. Ce qu'on apprend, ce sont les abstractions, les tests, les limites et les preuves.
 - **Ce n'est pas le choix de confort.** Les features les plus proches du socle (retries, espace d'administration, durcissement de l'authentification) prolongeaient un travail déjà exigé. Les features IA ajoutent quatre types de nœuds que le moteur doit accueillir sans être réécrit.
 
@@ -109,10 +109,10 @@ Trois raisons de les prendre toutes :
 
 | Membre | Features | Ce qu'elles obligent à apprendre |
 |---|---|---|
-| Gabin | AI-NODE, ENG-EXT | Concevoir une abstraction qui isole un fournisseur externe et rend une exécution reproductible. Borner un coût : quota, délai, taille, cache. Tenir une interface de nœud assez stable pour qu'un nœud s'ajoute sans toucher au moteur, et le prouver en en ajoutant un devant le jury |
-| Thomas | AI-GUARD, SEC-CRYPTO, ENG-ADR | Raisonner en attaquant : écrire vingt payloads d'injection et prouver qu'ils échouent. Mettre en œuvre un chiffrement authentifié, avec une clé hors de la base et une rotation documentée. Produire une preuve de sécurité rejouable. Rédiger une décision d'architecture avec ses alternatives rejetées |
+| Gabin | AI-NODE, AI-MULTIMODAL | Concevoir une abstraction qui isole un fournisseur externe et rend une exécution reproductible. Borner un coût : quota, délai, taille, cache. Faire entrer des payloads non textuels, son et image, dans le modèle de données du moteur et les convertir en texte consommable par les nœuds suivants |
+| Thomas | AI-GUARD, SEC-CRYPTO, SEC-DEPS | Raisonner en attaquant : écrire vingt payloads d'injection et prouver qu'ils échouent. Mettre en œuvre un chiffrement authentifié, avec une clé hors de la base et une rotation documentée. Sécuriser la chaîne d'approvisionnement : seuil bloquant, vulnérabilités acceptées et justifiées, veille. Produire des preuves de sécurité rejouables |
 | Arthur | AI-REVIEW, AI-EVAL, AI-PROMPT | Sortir de l'interface pour aller vers la mesure : constituer un jeu labellisé, choisir une métrique adaptée, comparer deux versions d'un prompt et en tirer une conclusion. Concevoir une interface pour un processus long : un run suspendu, une valeur modifiée avant approbation, une expiration |
-| Léo | AI-MULTIMODAL, SEC-DEPS, SYS-HEALTH, SYS-SECRETS | Traiter des payloads non textuels : taille, format, rétention. Sécuriser la chaîne d'approvisionnement : scan bloquant, vulnérabilités acceptées et justifiées. Exploiter un produit : santé par dépendance, secrets absents du code, des images et des logs |
+| Léo | SYS-HEALTH, SYS-SECRETS, ENG-EXT, ENG-ADR | Exploiter un produit : santé par dépendance, secrets absents du code, des images et des logs. Rendre le produit extensible par d'autres : une procédure qu'un membre qui ne l'a pas écrite suit en moins de quinze minutes. Tenir les décisions d'architecture de l'équipe : gabarit, index, ADR avec alternatives rejetées |
 
 ### 4.3 Ce que la sélection ne couvre pas
 

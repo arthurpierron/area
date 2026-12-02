@@ -22,7 +22,7 @@
 | Chiffrer les tokens au repos | Un chiffrement authentifié fiable, sans l'écrire soi-même | SEC-CRYPTO |
 | Être écrit et relu par quatre personnes | Un langage que toute l'équipe peut lire | Organisation |
 
-Le dernier point pèse lourd : les quatre rôles écrivent du code serveur. Le rôle C y écrit les commandes d'AI-EVAL et d'AI-PROMPT, le rôle D y écrit SYS-HEALTH, AI-MULTIMODAL et un connecteur.
+Le dernier point pèse lourd : les quatre rôles écrivent du code serveur. Le rôle C y écrit les commandes d'AI-EVAL et d'AI-PROMPT, le rôle D y écrit SYS-HEALTH, un connecteur et une partie d'AI-MULTIMODAL (limites et rétention des payloads).
 
 ---
 

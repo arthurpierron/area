@@ -45,7 +45,7 @@ Une question est retenue si plusieurs réponses plausibles existent, si un essai
 2. la reprise d'un run en pause après un redémarrage du serveur ;
 3. la validation : un workflow à six réactions est accepté, un workflow à deux conditions est refusé à la sauvegarde.
 
-**Calendrier.** Signature de l'interface le 01/12/2026 (M-T1), première implémentation le 02/12/2026 (M-A2), décision le 07/12/2026 (M-T3) dans l'ADR sur le moteur. Vérification finale le 05/01/2027 (F-A5) : un membre extérieur au rôle A ajoute un nœud en suivant `HOWTOCONTRIBUTE.md`.
+**Calendrier.** Signature de l'interface le 01/12/2026 (M-T1), première implémentation le 02/12/2026 (M-A2), décision le 07/12/2026 (M-T3) dans l'ADR sur le moteur. Vérification finale le 22/12/2026 (F-D8) : un membre extérieur au rôle A ajoute un nœud en suivant `HOWTOCONTRIBUTE.md`.
 
 ### Résultat de l'exploration du 01/12/2026
 
