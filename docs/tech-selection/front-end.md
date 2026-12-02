@@ -10,7 +10,6 @@
 | **Choix mobile** | **Kotlin natif avec Jetpack Compose**, décidé le 01/12/2026 : le web étant en React, la consigne « framework différent du web » impose un autre framework pour le mobile ([section 7](#7-client-mobile)) |
 | **Statut** | Choix **validés par l'équipe le 30/11/2026** (P-08). Texte relu et validé par Arthur et Léo |
 | **Preuve pratique** | Explorations de code du 01/12/2026 (M-C1, M-D1) |
-| **À compléter** | L'expérience de Thomas et d'Arthur sur chaque option |
 
 ---
 
@@ -71,7 +70,7 @@ Dans les trois cas, l'outillage ne suffit pas : le plan prévoit un contrôle da
 | **Risque de dériver vers du full-stack** | Réel : l'écosystème y pousse | Réel | Faible : client pur par défaut |
 | **Langage partagé avec le serveur** | TypeScript | TypeScript | TypeScript |
 | **Sécurité** | Voir ci-dessous | Voir ci-dessous | Voir ci-dessous |
-| **Expérience de l'équipe** | Léo : aucune ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; Gabin : en projet ; Thomas : en projet , Arthur : en projet | Léo : aucune ; Gabin : en projet ; Thomas: aucune, Arthur : aucune | Léo : aucune ; Gabin : aucune ; Thomas : aucune, Arthur : aucune |
 
 ### Sécurité
 
@@ -88,7 +87,7 @@ Dans les trois cas, l'outillage ne suffit pas : le plan prévoit un contrôle da
 **React, en application cliente pure, sans framework full-stack.**
 
 1. **Le builder est l'écran le plus difficile à rendre accessible**, et c'est pour lui que l'offre de composants accessibles déjà éprouvés est la plus utile : choisir une clé parmi celles déclarées, réordonner des étapes au clavier, ouvrir une boîte de dialogue.
-2. **La forme du builder n'est pas encore décidée.** React dispose de bibliothèques pour une liste d'étapes comme pour un canvas : la question d'architecture d'Arthur se tranche par un essai, sans changer de framework.
+2. **La forme du builder n'est pas encore décidée.** React dispose de bibliothèques pour une liste d'étapes comme pour un canvas : la question d'architecture se tranche par un essai, sans changer de framework.
 3. **Le changement de langue se fait à la volée**, ce que demande un produit utilisable en deux langues sur tout le parcours.
 4. **Même langage et mêmes outils que le serveur**, écrit en Node.js avec TypeScript ([sélection du back-end](back-end.md)).
 
@@ -141,7 +140,7 @@ Le client mobile a un périmètre réduit : connexion, liste des workflows, acti
 | **Accessibilité : lecteur d'écran** | Comportement natif de TalkBack | Dépend des sémantiques déclarées par le framework | Dépend des propriétés renseignées sur chaque composant |
 | **Sécurité : surface de dépendances** | La plus réduite | Intermédiaire | La plus large : surface npm, verrouillée par le fichier de verrouillage |
 | **Sécurité : signature de l'APK** | Gradle et keystore | Idem | Idem : aujourd'hui la clé de debug publique |
-| **Expérience de l'équipe** | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : en projet ; Thomas, Arthur : *à compléter* |
+| **Expérience de l'équipe** | Léo : aucune ; Gabin : aucune ; Thomas : aucune , Arthur : aucune | Léo : aucune ; Gabin : aucune ; Thomas: aucune , Arthur : *aucune | Léo : aucune ; Gabin : en projet ; Thomas : en projet , Arthur : en projet |
 
 ### Preuve pratique pour le mobile
 
@@ -170,10 +169,3 @@ Versions : JDK Temurin 17.0.17, Gradle 9.6.0 (somme SHA-256 du wrapper épinglé
 - **Ce que l'on accepte.** Un langage de plus dans l'équipe, et aucun code partagé avec le web : traductions (`strings.xml`), tests et client d'API sont propres au mobile.
 
 ---
-
-## 8. Limites de cette étude
-
-- La comparaison mobile repose sur les caractéristiques des options : seul Kotlin est construit dans le dépôt, Flutter et React Native sont comparés sur le papier.
-- L'expérience de Thomas et d'Arthur reste à renseigner, et peut inverser le choix.
-- L'installation de l'APK sur un téléphone et la lecture avec TalkBack restent à vérifier par Léo.
-- L'image de build de l'APK n'existe qu'en amd64 : sur un poste arm64, elle tourne émulée, plus lentement.

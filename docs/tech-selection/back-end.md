@@ -9,8 +9,6 @@
 | **Choix** | **Node.js avec TypeScript** |
 | **Statut** | Choix **validé par l'équipe le 30/11/2026** (P-08). Texte relu et validé par Thomas |
 | **Preuve pratique** | Exploration de code du 01/12/2026 (M-B1) : voir la [section 6](#6-preuve-pratique) |
-| **À compléter** | L'expérience de Thomas et d'Arthur sur chaque option |
-
 ---
 
 ## 1. Ce que le serveur doit faire
@@ -53,7 +51,7 @@ Le dernier point pèse lourd : les quatre rôles écrivent du code serveur. Le r
 | **Image Docker** | Taille moyenne | Taille moyenne | Très petite, binaire unique |
 | **Sécurité** | Voir ci-dessous | Voir ci-dessous | Voir ci-dessous |
 | **Accessibilité** | Sans objet | Sans objet | Sans objet |
-| **Expérience de l'équipe** | Léo : Node.js et Express (Epytodo, Horde.io), TypeScript (RogueDex) ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : Python sur plusieurs projets (SENSAI, MyTorch), pas FastAPI ; Gabin : Python en projet ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* |
+| **Expérience de l'équipe** | Léo : Node.js et Express (Epytodo, Horde.io), TypeScript (RogueDex) ; Gabin : en projet ; Thomas: en projet , Arthur : en projet | Léo : Python sur plusieurs projets (SENSAI, MyTorch), pas FastAPI ; Gabin : Python en projet ; Thomas: en projet , Arthur : en projet | Léo : aucune ; Gabin : aucune ; Thomas: aucune , Arthur : aucune |
 
 **Accessibilité.** Le serveur n'affiche rien. Son seul lien avec l'accessibilité est de renvoyer des codes d'erreur stables plutôt que des phrases, pour que les clients les traduisent et les annoncent correctement. Les trois options le permettent : ce critère ne les départage pas.
 
@@ -120,8 +118,3 @@ L'exploration de code du 01/12/2026 (M-B1) démontre ces affirmations ; chaque r
 | Aucun secret n'apparaît dans les logs | Test « n'écrit ni mot de passe, ni code OAuth, ni en-tête Authorization dans les logs » | Vérifié le 01/12/2026 : le paramètre `code` d'une URL de retour OAuth, le mot de passe et l'en-tête `Authorization` sont absents des logs |
 
 ---
-
-## 7. Limites de cette étude
-
-- La comparaison repose sur les caractéristiques des trois options, pas sur une mesure de performance : la charge attendue d'AREA ne la justifie pas.
-- L'expérience de Thomas et d'Arthur reste à renseigner. Léo et Gabin ont déjà utilisé Node.js et Python en projet, et aucun des deux Go : pour eux, l'expérience ne départage pas les deux premières options.

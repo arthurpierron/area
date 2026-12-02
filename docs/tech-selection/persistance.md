@@ -9,7 +9,6 @@
 | **Choix** | **PostgreSQL** |
 | **Statut** | **Validé par l'équipe le 30/11/2026** (P-08) |
 | **Preuve pratique** | Exploration de code du 01/12/2026 (M-A1) : voir la [section 6](#6-preuve-pratique) |
-| **À compléter** | L'expérience de Thomas et d'Arthur sur chaque option ([section 3](#3-comparaison)) |
 
 ---
 
@@ -58,7 +57,7 @@ Deux besoins pèsent plus que les autres :
 | **Dans Docker Compose** | Une image officielle, un conteneur | Une image officielle, un conteneur | Une image officielle, mais un replica set à initialiser pour les transactions |
 | **Contrôle de santé (SYS-HEALTH)** | Commande de disponibilité fournie | Commande de disponibilité fournie | Commande de disponibilité fournie |
 | **Accessibilité** | Sans objet | Sans objet | Sans objet |
-| **Expérience de l'équipe** | Léo : CartePro (avec Prisma), Octopus (déploiement) ; Gabin : en projet ; Thomas, Arthur : *à compléter* | Léo : MySQL (Epytodo) ; Gabin : aucune ; Thomas, Arthur : *à compléter* | Léo : aucune ; Gabin : aucune ; Thomas, Arthur : *à compléter* |
+| **Expérience de l'équipe** | Léo : CartePro (avec Prisma), Octopus (déploiement) ; Gabin : en projet ; Thomas: en projet, Arthur : en projet | Léo : MySQL (Epytodo) ; Gabin : aucune ; Thomas: aucune, Arthur : aucune | Léo : aucune ; Gabin : aucune ; Thomas: aucune , Arthur : aucune |
 
 **Accessibilité.** Aucune des trois options n'influe sur l'accessibilité des clients. Le seul lien est de stocker la langue préférée de l'utilisateur, ce que les trois permettent. Ce critère ne départage donc pas les options ; il est traité dans le document de sélection du front-end.
 
@@ -119,10 +118,3 @@ Chaque affirmation de ce document doit pouvoir être montrée en live. L'explora
 | Le rôle applicatif ne peut pas modifier le schéma | Tenter de supprimer une table avec ce rôle, constater le refus | **Constaté le 01/12/2026.** Connecté en `area_app`, `DROP TABLE users` répond « must be owner of table users » ; `ALTER TABLE`, `CREATE TABLE` et `TRUNCATE` sont refusés aussi, alors que l'insertion et la lecture passent. Test : « ne peut ni supprimer, ni modifier, ni créer une table » |
 
 ---
-
-## 7. Limites de cette étude
-
-- La comparaison repose sur les fonctionnalités des trois moteurs, pas sur une mesure de performance : le volume de données d'AREA ne la justifie pas.
-- L'expérience de Thomas et d'Arthur reste à renseigner en section 3. Elle peut renforcer le choix, pas le fonder.
-- La version de PostgreSQL est fixée dans Docker Compose : `postgres:18-alpine` (M-D1, 01/12/2026). Les preuves de la section 6 ont été constatées sur cette version seulement.
-- Le serveur se connecte à la base au démarrage depuis M-A1, mais aucun endpoint ne la lit encore : les preuves portent sur le schéma et l'outillage, pas sur un parcours utilisateur.
