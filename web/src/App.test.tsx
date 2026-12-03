@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import axe from 'axe-core'
 import { MemoryRouter } from 'react-router'
@@ -41,18 +41,18 @@ describe('internationalisation', () => {
 })
 
 describe('keyboard use', () => {
-  it('reaches the skip link first and activates the main button with Enter', async () => {
+  it('reaches the skip link first and follows the call to action with Enter', async () => {
     const user = userEvent.setup()
     renderApp()
 
     await user.tab()
     expect(screen.getByRole('link', { name: 'Aller au contenu principal' })).toHaveFocus()
 
-    const button = screen.getByRole('button', { name: 'Créer ma première AREA' })
-    while (document.activeElement !== button) await user.tab()
+    const cta = within(screen.getByRole('main')).getByRole('link', { name: 'Créer un compte' })
+    while (document.activeElement !== cta) await user.tab()
     await user.keyboard('{Enter}')
 
-    expect(screen.getByRole('status')).toHaveTextContent('Vous avez demandé 1 AREA')
+    expect(screen.getByRole('heading', { level: 1, name: 'Créer un compte' })).toHaveFocus()
   })
 
   it('moves focus to the page heading after navigating', async () => {
@@ -66,7 +66,7 @@ describe('keyboard use', () => {
 })
 
 describe('automated accessibility audit (axe-core)', () => {
-  it.each(['/', '/about'])('reports no WCAG A/AA violation on %s', async (path) => {
+  it.each(['/', '/about', '/register'])('reports no WCAG A/AA violation on %s', async (path) => {
     const { container } = renderApp(path)
     const results = await axe.run(container, {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
