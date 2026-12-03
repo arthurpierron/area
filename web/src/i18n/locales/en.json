@@ -6,7 +6,8 @@
   },
   "nav": {
     "home": "Home",
-    "about": "About"
+    "about": "About",
+    "register": "Sign up"
   },
   "language": {
     "label": "Language"
@@ -14,12 +15,50 @@
   "home": {
     "title": "Automate your services",
     "intro": "AREA connects your services: when an Action happens, REActions run without you having to open the app.",
-    "createButton": "Create my first AREA",
-    "created_one": "You requested {{count}} AREA. The builder is coming soon.",
-    "created_other": "You requested {{count}} AREAs. The builder is coming soon."
+    "cta": "Create an account"
   },
   "about": {
     "title": "About this client",
     "body": "Web client code exploration: React as a pure client application, two languages, accessibility rules checked by the linter and by an automated audit."
+  },
+  "register": {
+    "title": "Create an account",
+    "intro": "An account lets you connect your services and create your AREAs.",
+    "email": {
+      "label": "Email address"
+    },
+    "password": {
+      "label": "Password",
+      "hint": "At least {{min}} characters."
+    },
+    "showPassword": "Show password",
+    "submit": "Create my account",
+    "submitting": "Creating your account…",
+    "successTitle": "Account created",
+    "successBody": "The account {{email}} has been created. It must be confirmed before you first sign in.",
+    "backHome": "Back to home",
+    "errors": {
+      "summaryTitle": "There is a problem with the form",
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address, like name@example.com.",
+      "emailTooLong": "The email address must be {{max}} characters or fewer.",
+      "passwordRequired": "Enter a password.",
+      "passwordTooShort": "The password must be at least {{min}} characters.",
+      "passwordTooLong": "The password must be {{max}} characters or fewer.",
+      "emailRejected": "The server rejected this email address. Check it.",
+      "passwordRejected": "The server rejected this password. Check its length."
+    }
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Some information was rejected. Check the form.",
+    "BAD_REQUEST": "The request could not be processed. Try again.",
+    "UNAUTHORIZED": "You need to sign in to continue.",
+    "FORBIDDEN": "You do not have access to this action.",
+    "NOT_FOUND": "The server does not know this action.",
+    "CONFLICT": "An account already exists with this email address.",
+    "NOT_IMPLEMENTED": "This feature is not available on the server yet.",
+    "INTERNAL_ERROR": "Something went wrong on the server. Try again later.",
+    "NETWORK_ERROR": "The server is not responding. Check your connection and try again.",
+    "UNKNOWN_ERROR": "Something unexpected happened. Try again."
   }
 }

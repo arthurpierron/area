@@ -6,7 +6,8 @@
   },
   "nav": {
     "home": "Accueil",
-    "about": "À propos"
+    "about": "À propos",
+    "register": "Créer un compte"
   },
   "language": {
     "label": "Langue"
@@ -14,12 +15,50 @@
   "home": {
     "title": "Automatisez vos services",
     "intro": "AREA relie vos services : quand une Action se produit, des REActions s'exécutent sans que vous ayez à ouvrir l'application.",
-    "createButton": "Créer ma première AREA",
-    "created_one": "Vous avez demandé {{count}} AREA. Le builder arrive bientôt.",
-    "created_other": "Vous avez demandé {{count}} AREA. Le builder arrive bientôt."
+    "cta": "Créer un compte"
   },
   "about": {
     "title": "À propos de ce client",
     "body": "Exploration de code du client web : React en application cliente pure, deux langues, règles d'accessibilité vérifiées par le linter et par un audit automatisé."
+  },
+  "register": {
+    "title": "Créer un compte",
+    "intro": "Un compte vous permet de relier vos services et de créer vos AREA.",
+    "email": {
+      "label": "Adresse e-mail"
+    },
+    "password": {
+      "label": "Mot de passe",
+      "hint": "Au moins {{min}} caractères."
+    },
+    "showPassword": "Afficher le mot de passe",
+    "submit": "Créer mon compte",
+    "submitting": "Création en cours…",
+    "successTitle": "Compte créé",
+    "successBody": "Le compte {{email}} est créé. Il doit être confirmé avant la première connexion.",
+    "backHome": "Retour à l'accueil",
+    "errors": {
+      "summaryTitle": "Le formulaire contient des erreurs",
+      "emailRequired": "Saisissez votre adresse e-mail.",
+      "emailInvalid": "Saisissez une adresse e-mail valide, par exemple nom@exemple.fr.",
+      "emailTooLong": "L'adresse e-mail doit contenir au plus {{max}} caractères.",
+      "passwordRequired": "Saisissez un mot de passe.",
+      "passwordTooShort": "Le mot de passe doit contenir au moins {{min}} caractères.",
+      "passwordTooLong": "Le mot de passe doit contenir au plus {{max}} caractères.",
+      "emailRejected": "Le serveur a refusé cette adresse e-mail. Vérifiez-la.",
+      "passwordRejected": "Le serveur a refusé ce mot de passe. Vérifiez sa longueur."
+    }
+  },
+  "errors": {
+    "VALIDATION_ERROR": "Certaines informations ont été refusées. Vérifiez le formulaire.",
+    "BAD_REQUEST": "La demande n'a pas pu être traitée. Réessayez.",
+    "UNAUTHORIZED": "Vous devez être connecté pour continuer.",
+    "FORBIDDEN": "Vous n'avez pas accès à cette action.",
+    "NOT_FOUND": "Le serveur ne connaît pas cette action.",
+    "CONFLICT": "Un compte existe déjà avec cette adresse e-mail.",
+    "NOT_IMPLEMENTED": "Cette fonction n'est pas encore disponible sur le serveur.",
+    "INTERNAL_ERROR": "Une erreur est survenue sur le serveur. Réessayez plus tard.",
+    "NETWORK_ERROR": "Le serveur ne répond pas. Vérifiez votre connexion et réessayez.",
+    "UNKNOWN_ERROR": "Une erreur inattendue est survenue. Réessayez."
   }
 }

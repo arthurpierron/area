@@ -4,6 +4,7 @@ import { NavLink, Route, Routes } from 'react-router'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { AboutPage } from './pages/AboutPage'
 import { HomePage } from './pages/HomePage'
+import { RegisterPage } from './pages/RegisterPage'
 
 export function App() {
   const { t, i18n } = useTranslation()
@@ -29,6 +30,9 @@ export function App() {
             <li>
               <NavLink to="/about">{t('nav.about')}</NavLink>
             </li>
+            <li>
+              <NavLink to="/register">{t('nav.register')}</NavLink>
+            </li>
           </ul>
         </nav>
         <LanguageSwitcher />
@@ -37,6 +41,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/register" element={<RegisterPage />} />
         </Routes>
       </main>
     </>
