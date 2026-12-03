@@ -120,7 +120,7 @@ Exploration de code du 01/12/2026 (M-C1), dans [`web/`](../../web/) : Vite, Reac
 | Le linter signale une erreur d'accessibilité | `npm run lint:a11y-demo` dans `web/` | **Vérifié** : la commande échoue sur les 4 erreurs volontaires de `web/a11y-demo/` (bouton sans libellé, image sans alternative, `div` cliquable inaccessible au clavier). `npm run lint`, sur le vrai code, passe |
 | Un bouton s'atteint et s'active au clavier, avec un focus visible | Naviguer à la touche de tabulation, valider avec Entrée | **Vérifié** dans le navigateur : le lien d'évitement apparaît en premier, puis chaque élément reçoit un contour orange de 3 px. Le message de confirmation est annoncé par une zone `role="status"`. Après un changement de page, le focus passe au titre |
 | Aucune violation WCAG A/AA détectée automatiquement | `npm test` dans `web/` | **Vérifié** : axe-core ne remonte aucune violation sur les deux écrans. Limite : jsdom ne calcule pas les couleurs, donc les contrastes ont été calculés à part : texte 17,4:1, texte secondaire 8,9:1, liens et boutons 6,7:1, focus 5,0:1, tous au-dessus des seuils AA |
-| *Pas encore fait* | Client d'API et serveur simulé générés depuis le contrat | Attendent le contrat OpenAPI v0 (M-T1) |
+| Le client d'API suit le contrat, et un serveur simulé en est tiré | `npm run api:generate`, `npm run mock` puis `npm run dev:mock` dans `web/` | **Vérifié le 03/12/2026** (M-C2) : les types du client sont générés depuis `openapi.yaml`, Prism simule le serveur depuis le même fichier. L'inscription fonctionne de bout en bout au clavier contre le serveur simulé, puis contre le vrai serveur via le proxy nginx de Compose, qui renvoie pour l'instant 501 (création de compte attendue en M-B2) : le message traduit s'affiche |
 
 ---
 
