@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:mock": "API_TARGET=http://localhost:4010 vite",
+    "mock": "npx -y @stoplight/prism-cli@5.16.0 mock -p 4010 ../src/server/api/openapi.yaml",
+    "api:generate": "npx -y openapi-typescript@7.13.0 ../src/server/api/openapi.yaml -o src/api/schema.d.ts",
     "build": "tsc -b && vite build",
     "lint": "oxlint --deny-warnings src",
     "lint:a11y-demo": "oxlint a11y-demo",
@@ -14,6 +17,7 @@
   },
   "dependencies": {
     "i18next": "^27.2.10",
+    "openapi-fetch": "^0.17.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-i18next": "^18.0.3",
