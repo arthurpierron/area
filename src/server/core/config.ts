@@ -1,3 +1,6 @@
+import { OAUTH_SERVICE_IDS, type OAuthServiceId } from '../connectors/oauth-providers.js';
+import type { OAuthClient } from '../connectors/oauth.js';
+
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'] as const;
 
 export type LogLevel = (typeof LOG_LEVELS)[number];
@@ -10,6 +13,10 @@ export interface Config {
   databaseUrl?: string;
   // Adresse du client web, sans barre finale
   webPublicUrl: string;
+  // Adresse publique du serveur, sans barre finale : base des adresses de retour OAuth2
+  serverPublicUrl: string;
+  // Applications OAuth2 enregistrées ; un service sans identifiants n'est pas proposé
+  oauthClients: Partial<Record<OAuthServiceId, OAuthClient>>;
 }
 
 // Valide une adresse http(s) et retire la barre finale ; renvoie undefined si elle est invalide.
@@ -56,6 +63,29 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const webPublicUrl = httpUrl(env.WEB_PUBLIC_URL || 'http://localhost:8081');
   if (!webPublicUrl) problems.push(`WEB_PUBLIC_URL must be an http(s) URL (got "${env.WEB_PUBLIC_URL}")`);
 
+  const serverPublicUrl = httpUrl(env.SERVER_PUBLIC_URL || 'http://localhost:8080');
+  if (!serverPublicUrl) problems.push(`SERVER_PUBLIC_URL must be an http(s) URL (got "${env.SERVER_PUBLIC_URL}")`);
+
+  // Les secrets ne sont jamais repris dans les messages
+  const oauthClients: Partial<Record<OAuthServiceId, OAuthClient>> = {};
+  for (const service of OAUTH_SERVICE_IDS) {
+    const prefix = service.toUpperCase();
+    const clientId = env[`${prefix}_CLIENT_ID`];
+    const clientSecret = env[`${prefix}_CLIENT_SECRET`];
+    if (clientId && clientSecret) oauthClients[service] = { clientId, clientSecret };
+    else if (clientId || clientSecret) {
+      problems.push(`${prefix}_CLIENT_ID and ${prefix}_CLIENT_SECRET must be set together`);
+    }
+  }
+
   if (problems.length > 0) throw new ConfigError(problems);
-  return { port, host, logLevel, ...(databaseUrl ? { databaseUrl } : {}), webPublicUrl: webPublicUrl! };
+  return {
+    port,
+    host,
+    logLevel,
+    ...(databaseUrl ? { databaseUrl } : {}),
+    webPublicUrl: webPublicUrl!,
+    serverPublicUrl: serverPublicUrl!,
+    oauthClients,
+  };
 }

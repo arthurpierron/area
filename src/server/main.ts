@@ -17,7 +17,14 @@ try {
 const db = config.databaseUrl ? createPool(config.databaseUrl) : undefined;
 const app = await buildApp({
   logLevel: config.logLevel,
-  deps: { db, mailer: consoleMailer(), webPublicUrl: config.webPublicUrl },
+  deps: {
+    db,
+    mailer: consoleMailer(),
+    webPublicUrl: config.webPublicUrl,
+    serverPublicUrl: config.serverPublicUrl,
+    oauthClients: config.oauthClients,
+    fetch: globalThis.fetch,
+  },
 });
 
 // La base est jointe avant d'ouvrir le port : un serveur qui écoute a une base utilisable.

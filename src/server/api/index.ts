@@ -9,6 +9,7 @@ import { AppError } from '../core/errors.js';
 import { registerErrorHandlers } from './errors.js';
 import { createAuthHandlers } from './auth.js';
 import { createSecurityHandlers } from './security.js';
+import { createSubscriptionHandlers } from './subscriptions.js';
 import { systemHandlers } from './system.js';
 import { registerValidators } from './validation.js';
 
@@ -19,6 +20,7 @@ function createServiceHandlers(deps: Deps) {
   return {
     ...systemHandlers,
     ...createAuthHandlers(deps),
+    ...createSubscriptionHandlers(deps),
   };
 }
 
