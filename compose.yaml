@@ -45,6 +45,8 @@ services:
     environment:
       PORT: 8080
       LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Adresse du client web, utilisée dans les liens de confirmation envoyés par e-mail
+      WEB_PUBLIC_URL: ${WEB_PUBLIC_URL:-http://localhost:8081}
       # Rôle applicatif area_app : il lit et écrit les données, sans droit sur le schéma
       DATABASE_URL: postgres://area_app:${DB_APP_PASSWORD:?DB_APP_PASSWORD manquante, copiez .env.example en .env}@db:5432/${POSTGRES_DB:?POSTGRES_DB manquante, copiez .env.example en .env}
     ports:
