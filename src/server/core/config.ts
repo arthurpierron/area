@@ -8,6 +8,19 @@ export interface Config {
   logLevel: LogLevel;
   // Connexion du rôle applicatif à PostgreSQL ; absente, le serveur démarre sans base
   databaseUrl?: string;
+  // Adresse du client web, sans barre finale
+  webPublicUrl: string;
+}
+
+// Valide une adresse http(s) et retire la barre finale ; renvoie undefined si elle est invalide.
+function httpUrl(value: string): string | undefined {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return undefined;
+    return url.toString().replace(/\/+$/, '');
+  } catch {
+    return undefined;
+  }
 }
 
 export class ConfigError extends Error {
@@ -40,6 +53,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     problems.push('DATABASE_URL must start with postgres:// or postgresql://');
   }
 
+  const webPublicUrl = httpUrl(env.WEB_PUBLIC_URL || 'http://localhost:8081');
+  if (!webPublicUrl) problems.push(`WEB_PUBLIC_URL must be an http(s) URL (got "${env.WEB_PUBLIC_URL}")`);
+
   if (problems.length > 0) throw new ConfigError(problems);
-  return { port, host, logLevel, ...(databaseUrl ? { databaseUrl } : {}) };
+  return { port, host, logLevel, ...(databaseUrl ? { databaseUrl } : {}), webPublicUrl: webPublicUrl! };
 }

@@ -1,11 +1,14 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { registerApi } from './api/index.js';
 import type { LogLevel } from './core/config.js';
+import type { Deps } from './core/deps.js';
 import { loggerOptions, type LogStream } from './core/logger.js';
+import { consoleMailer } from './core/mailer.js';
 
 export interface AppOptions {
   logLevel?: LogLevel;
   logStream?: LogStream;
+  deps?: Partial<Deps>;
 }
 
 // Construit le serveur sans l'ouvrir sur le réseau.
@@ -14,6 +17,11 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
     logger: loggerOptions(options.logLevel ?? 'info', options.logStream),
   });
 
-  await registerApi(app);
+  const deps: Deps = {
+    mailer: consoleMailer(),
+    webPublicUrl: 'http://localhost:8081',
+    ...options.deps,
+  };
+  await registerApi(app, deps);
   return app;
 }
