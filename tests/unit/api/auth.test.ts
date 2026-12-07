@@ -45,14 +45,35 @@ describe('POST /auth/register', () => {
     expect(res.json().error.code).toBe('VALIDATION_ERROR');
   });
 
-  it('transmet l\'erreur du domaine au format du contrat', async () => {
+  it('répond 503 au format du contrat quand la base n\'est pas configurée', async () => {
     const res = await t.app.inject({
       method: 'POST',
       url: '/auth/register',
       payload: { email: 'alice@example.com', password: 'motdepasse-long-123' },
     });
-    expect(res.statusCode).toBe(501);
-    expect(res.json().error.code).toBe('NOT_IMPLEMENTED');
-    expect(validateResponse('/auth/register', 'POST', 501, res.json()).valid).toBe(true);
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe('SERVICE_UNAVAILABLE');
+    expect(validateResponse('/auth/register', 'POST', 503, res.json()).valid).toBe(true);
+  });
+});
+
+describe('opérations protégées', () => {
+  it('refusent une requête sans jeton avec UNAUTHORIZED', async () => {
+    const res = await t.app.inject({ method: 'GET', url: '/me' });
+    expect(res.statusCode).toBe(401);
+    expect(res.json().error.code).toBe('UNAUTHORIZED');
+    expect(validateResponse('/me', 'GET', 401, res.json()).valid).toBe(true);
+  });
+
+  it('refusent un en-tête Authorization mal formé', async () => {
+    const res = await t.app.inject({ method: 'POST', url: '/auth/logout', headers: { authorization: 'Basic abc' } });
+    expect(res.statusCode).toBe(401);
+    expect(res.json().error.code).toBe('UNAUTHORIZED');
+  });
+
+  it('gardent le code 503 quand la base manque, au lieu de le masquer en 401', async () => {
+    const res = await t.app.inject({ method: 'GET', url: '/me', headers: { authorization: 'Bearer abc' } });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().error.code).toBe('SERVICE_UNAVAILABLE');
   });
 });
