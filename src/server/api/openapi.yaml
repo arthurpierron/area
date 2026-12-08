@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: AREA API
-  version: 0.3.0
+  version: 0.4.0
   description: |
     Contrat HTTP entre le serveur AREA et ses clients web et mobile.
 
@@ -14,6 +14,9 @@ tags:
   - name: Système
   - name: Comptes
   - name: Abonnements
+  - name: Découverte
+  - name: Workflows
+  - name: Runs
 paths:
   /health:
     get:
@@ -243,6 +246,345 @@ paths:
           $ref: '#/components/responses/Error'
         default:
           $ref: '#/components/responses/Error'
+  /about.json:
+    get:
+      operationId: getAbout
+      tags: [Découverte]
+      summary: Catalogue des services, Actions, REActions et nœuds logiques
+      description: |
+        Description lisible par machine de tout ce que le serveur sait exécuter, générée depuis le registre des nœuds.
+        Les clients construisent le catalogue des services et les formulaires du builder à partir d'elle, sans rien coder en dur.
+        Publique : elle ne dépend pas de l'utilisateur. Le champ `version` change à chaque modification incompatible du schéma ;
+        un client ignore un `kind` qu'il ne connaît pas. Schéma décrit dans l'ADR-0002.
+      responses:
+        '200':
+          description: Le catalogue courant.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/About'
+              example:
+                version: 1
+                currentTime: 1765213200
+                services:
+                  - id: github
+                    name: { en: GitHub, fr: GitHub }
+                    description: { en: Code hosting and issue tracking, fr: Hébergement de code et suivi des issues }
+                    auth: oauth2
+                    actions:
+                      - type: github.new_issue
+                        kind: action
+                        name: { en: New issue, fr: Nouvelle issue }
+                        description: { en: An issue is opened in a repository, fr: Une issue est ouverte dans un dépôt }
+                        params:
+                          - key: repository
+                            type: string
+                            required: true
+                            keyPaths: false
+                            label: { en: Repository (owner/name), fr: Dépôt (propriétaire/nom) }
+                        publishes:
+                          - { key: number, type: integer, label: { en: Issue number, fr: Numéro de l'issue } }
+                          - { key: title, type: string, label: { en: Title, fr: Titre } }
+                          - { key: body, type: string, label: { en: Description, fr: Description } }
+                          - { key: url, type: url, label: { en: Link, fr: Lien } }
+                          - { key: author, type: string, label: { en: Author, fr: Auteur } }
+                    reactions:
+                      - type: github.comment_issue
+                        kind: reaction
+                        name: { en: Comment on an issue, fr: Commenter une issue }
+                        description: { en: Adds a comment to an existing issue, fr: Ajoute un commentaire à une issue existante }
+                        params:
+                          - { key: repository, type: string, required: true, keyPaths: false, label: { en: Repository (owner/name), fr: Dépôt (propriétaire/nom) } }
+                          - { key: issue, type: string, required: true, keyPaths: true, label: { en: Issue number, fr: Numéro de l'issue } }
+                          - { key: body, type: text, required: true, keyPaths: true, label: { en: Comment, fr: Commentaire } }
+                        publishes:
+                          - { key: url, type: url, label: { en: Comment link, fr: Lien du commentaire } }
+                  - id: telegram
+                    name: { en: Telegram, fr: Telegram }
+                    description: { en: Messaging through the AREA bot, fr: Messagerie par le bot AREA }
+                    auth: bot
+                    actions: []
+                    reactions:
+                      - type: telegram.send_message
+                        kind: reaction
+                        name: { en: Send a message, fr: Envoyer un message }
+                        description: { en: The AREA bot sends a message to a chat, fr: Le bot AREA envoie un message dans une conversation }
+                        params:
+                          - { key: chat, type: string, required: true, keyPaths: false, label: { en: Chat identifier, fr: Identifiant de la conversation } }
+                          - { key: text, type: text, required: true, keyPaths: true, label: { en: Message, fr: Message } }
+                        publishes:
+                          - { key: message_id, type: string, label: { en: Message identifier, fr: Identifiant du message } }
+                logic:
+                  - type: core.condition
+                    kind: condition
+                    name: { en: Condition, fr: Condition }
+                    description: { en: Continues on one branch or the other; text comparison ignores case, fr: Poursuit sur une branche ou l'autre ; la comparaison de texte ignore la casse }
+                    params:
+                      - { key: left, type: string, required: true, keyPaths: true, label: { en: Value, fr: Valeur } }
+                      - key: operator
+                        type: enum
+                        required: true
+                        keyPaths: false
+                        label: { en: Operator, fr: Opérateur }
+                        options:
+                          - { value: contains, label: { en: contains, fr: contient } }
+                          - { value: not_contains, label: { en: does not contain, fr: ne contient pas } }
+                          - { value: equals, label: { en: equals, fr: est égal à } }
+                          - { value: not_equals, label: { en: is not equal to, fr: est différent de } }
+                      - { key: right, type: string, required: false, keyPaths: true, label: { en: Compared to, fr: Comparé à } }
+                    publishes:
+                      - { key: result, type: boolean, label: { en: Result, fr: Résultat } }
+        default:
+          $ref: '#/components/responses/Error'
+  /workflows:
+    get:
+      operationId: listWorkflows
+      tags: [Workflows]
+      summary: Workflows de l'utilisateur connecté
+      description: Du plus récemment modifié au plus ancien.
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Les workflows, avec leur dernier run.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkflowList'
+        '401':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+    post:
+      operationId: createWorkflow
+      tags: [Workflows]
+      summary: Création d'un workflow
+      description: |
+        La structure, les paramètres et les key paths sont vérifiés à la sauvegarde (règles dans `WorkflowInput`).
+        Un corps qui ne respecte pas ce contrat répond 400 `VALIDATION_ERROR` ; un workflow bien formé mais invalide répond
+        400 `INVALID_WORKFLOW`, avec dans `details` le chemin du nœud fautif, par exemple `condition.else` ou `steps[1].params.body`.
+        Créé activé (`enabled: true`), il exige un abonnement actif à chaque service utilisé, sinon 409 `SUBSCRIPTION_REQUIRED`.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkflowInput'
+      responses:
+        '201':
+          description: Workflow créé.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workflow'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /workflows/{workflowId}:
+    get:
+      operationId: getWorkflow
+      tags: [Workflows]
+      summary: Lecture d'un workflow
+      description: Un workflow inconnu ou appartenant à un autre utilisateur répond 404 `NOT_FOUND`.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+      responses:
+        '200':
+          description: Le workflow.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workflow'
+              example:
+                id: 6f1c2b0e-8d6a-4c1e-9f3b-2a7d5e4c1b90
+                name: Issues urgentes
+                enabled: true
+                trigger: { id: issue, type: github.new_issue, params: { repository: area-team/area } }
+                steps: []
+                condition:
+                  node: { id: urgent, type: core.condition, params: { left: '{{issue.title}}', operator: contains, right: urgent } }
+                  then:
+                    - { id: alert, type: telegram.send_message, params: { chat: '123456789', text: 'Issue urgente : {{issue.title}} {{issue.url}}' } }
+                    - { id: ack_urgent, type: github.comment_issue, params: { repository: area-team/area, issue: '{{issue.number}}', body: Prise en charge en priorité. } }
+                  else:
+                    - { id: ack, type: github.comment_issue, params: { repository: area-team/area, issue: '{{issue.number}}', body: 'Merci, nous regardons.' } }
+                createdAt: '2026-12-12T10:00:00Z'
+                updatedAt: '2026-12-12T10:05:00Z'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+    put:
+      operationId: replaceWorkflow
+      tags: [Workflows]
+      summary: Remplacement complet d'un workflow
+      description: |
+        Mêmes vérifications que la création. Les runs passés restent lisibles.
+        Un workflow activé exige un abonnement actif à chaque service utilisé, sinon 409 `SUBSCRIPTION_REQUIRED`.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkflowInput'
+      responses:
+        '200':
+          description: Workflow remplacé.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workflow'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+    patch:
+      operationId: updateWorkflow
+      tags: [Workflows]
+      summary: Activation, désactivation ou renommage
+      description: |
+        Seul moyen d'activer ou de désactiver un workflow sans le renvoyer en entier ; c'est ce qu'utilise le mobile.
+        Un workflow activé ne réagit qu'aux occurrences survenues après son activation (ADR-0003).
+        Activer exige un abonnement actif à chaque service utilisé, sinon 409 `SUBSCRIPTION_REQUIRED`.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkflowPatch'
+      responses:
+        '200':
+          description: Workflow modifié.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Workflow'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+    delete:
+      operationId: deleteWorkflow
+      tags: [Workflows]
+      summary: Suppression d'un workflow et de son historique
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+      responses:
+        '204':
+          description: Workflow supprimé, avec ses runs.
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /workflows/{workflowId}/runs:
+    get:
+      operationId: listWorkflowRuns
+      tags: [Runs]
+      summary: Historique des runs d'un workflow
+      description: Du plus récent au plus ancien, sans le détail des étapes. Pour la page suivante, passer dans `before` le `createdAt` du dernier run reçu.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/WorkflowId'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: before
+          in: query
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Les runs demandés.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunList'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /runs/{runId}:
+    get:
+      operationId: getRun
+      tags: [Runs]
+      summary: Détail d'un run, étape par étape
+      description: |
+        Les étapes sont dans l'ordre d'exécution. Seuls les nœuds atteints ont une étape : la branche non prise
+        et les nœuds qui suivent un échec n'en ont pas (ADR-0002). L'étape de la condition publie `result`, qui indique la branche prise.
+        Un run inconnu ou appartenant à un autre utilisateur répond 404 `NOT_FOUND`.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RunId'
+      responses:
+        '200':
+          description: Le run et ses étapes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+              example:
+                id: 0b6e1d52-3f4a-4b8e-a1c2-9d8f7e6a5b43
+                workflowId: 6f1c2b0e-8d6a-4c1e-9f3b-2a7d5e4c1b90
+                status: failed
+                createdAt: '2026-12-12T10:10:00Z'
+                startedAt: '2026-12-12T10:10:01Z'
+                finishedAt: '2026-12-12T10:10:03Z'
+                steps:
+                  - { nodeId: issue, nodeType: github.new_issue, status: succeeded, output: { number: 42, title: Serveur urgent, body: '', url: 'https://github.com/area-team/area/issues/42', author: octocat }, error: null, startedAt: '2026-12-12T10:10:01Z', finishedAt: '2026-12-12T10:10:01Z' }
+                  - { nodeId: urgent, nodeType: core.condition, status: succeeded, output: { result: true }, error: null, startedAt: '2026-12-12T10:10:01Z', finishedAt: '2026-12-12T10:10:01Z' }
+                  - { nodeId: alert, nodeType: telegram.send_message, status: failed, output: null, error: 'Telegram answered 403: bot was blocked by the user', startedAt: '2026-12-12T10:10:02Z', finishedAt: '2026-12-12T10:10:03Z' }
+        '401':
+          $ref: '#/components/responses/Error'
+        '404':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
 components:
   parameters:
     Service:
@@ -253,6 +595,20 @@ components:
       schema:
         type: string
         pattern: '^[a-z][a-z0-9_]{0,31}$'
+    WorkflowId:
+      name: workflowId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    RunId:
+      name: runId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
   securitySchemes:
     bearerAuth:
       type: http
@@ -363,6 +719,362 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Subscription'
+    LocalizedText:
+      type: object
+      additionalProperties: false
+      required: [en, fr]
+      description: Texte affiché, dans chaque langue des clients.
+      properties:
+        en:
+          type: string
+        fr:
+          type: string
+    About:
+      type: object
+      additionalProperties: false
+      required: [version, currentTime, services, logic]
+      properties:
+        version:
+          type: integer
+          minimum: 1
+          description: Version du schéma de ce document ; elle change à chaque modification incompatible.
+        currentTime:
+          type: integer
+          description: Heure du serveur, en secondes depuis l'epoch Unix.
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/AboutService'
+        logic:
+          type: array
+          description: Nœuds sans service, comme la condition.
+          items:
+            $ref: '#/components/schemas/NodeType'
+    AboutService:
+      type: object
+      additionalProperties: false
+      required: [id, name, description, auth, actions, reactions]
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z][a-z0-9_]{0,31}$'
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        description:
+          $ref: '#/components/schemas/LocalizedText'
+        auth:
+          type: string
+          enum: [oauth2, bot, none]
+          description: "oauth2 : l'utilisateur s'abonne par `POST /services/{service}/authorize`. bot : le serveur agit avec son propre compte. none : aucun compte n'est nécessaire."
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/NodeType'
+        reactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/NodeType'
+    NodeType:
+      type: object
+      additionalProperties: false
+      required: [type, kind, name, description, params, publishes]
+      properties:
+        type:
+          type: string
+          pattern: '^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$'
+          description: Identifiant du type de nœud, `service.nom`, utilisé dans le champ `type` d'un `Node`.
+        kind:
+          type: string
+          enum: [action, reaction, condition]
+        name:
+          $ref: '#/components/schemas/LocalizedText'
+        description:
+          $ref: '#/components/schemas/LocalizedText'
+        params:
+          type: array
+          description: Paramètres à saisir dans le builder, dans l'ordre d'affichage.
+          items:
+            $ref: '#/components/schemas/ParamSpec'
+        publishes:
+          type: array
+          description: Clés que le nœud publie à son exécution, utilisables par les nœuds suivants avec `{{idNoeud.cle}}`.
+          items:
+            $ref: '#/components/schemas/PublishedKey'
+    ParamSpec:
+      type: object
+      additionalProperties: false
+      required: [key, type, required, keyPaths, label]
+      properties:
+        key:
+          type: string
+          pattern: '^[a-z][a-z0-9_]{0,31}$'
+        type:
+          type: string
+          enum: [string, text, integer, boolean, enum]
+          description: "text : chaîne sur plusieurs lignes. enum : une valeur parmi `options`."
+        required:
+          type: boolean
+        keyPaths:
+          type: boolean
+          description: Le paramètre accepte des références `{{idNoeud.cle}}`, résolues à l'exécution.
+        label:
+          $ref: '#/components/schemas/LocalizedText'
+        help:
+          $ref: '#/components/schemas/LocalizedText'
+        options:
+          type: array
+          description: Valeurs possibles, pour le type `enum` uniquement.
+          items:
+            type: object
+            additionalProperties: false
+            required: [value, label]
+            properties:
+              value:
+                type: string
+              label:
+                $ref: '#/components/schemas/LocalizedText'
+        default:
+          type: [string, integer, boolean]
+    PublishedKey:
+      type: object
+      additionalProperties: false
+      required: [key, type, label]
+      properties:
+        key:
+          type: string
+          pattern: '^[a-z][a-z0-9_]{0,31}$'
+        type:
+          type: string
+          enum: [string, integer, boolean, url, datetime]
+        label:
+          $ref: '#/components/schemas/LocalizedText'
+    Node:
+      type: object
+      additionalProperties: false
+      required: [id, type, params]
+      properties:
+        id:
+          type: string
+          pattern: '^[a-z][a-z0-9_]{0,31}$'
+          description: Identifiant local, unique dans le workflow ; c'est lui que citent les key paths.
+        type:
+          type: string
+          description: Un `type` publié par `GET /about.json`.
+          maxLength: 65
+        params:
+          type: object
+          description: |
+            Valeurs des paramètres déclarés par le type. Une valeur texte peut contenir des références `{{idNoeud.cle}}`
+            (espaces permis entre les accolades) si le paramètre accepte les key paths ; une référence ne vise qu'un nœud
+            exécuté avant et une clé qu'il déclare. À l'exécution, une clé déclarée mais absente est remplacée par une chaîne vide.
+          maxProperties: 32
+          additionalProperties:
+            type: [string, integer, boolean]
+    Condition:
+      type: object
+      additionalProperties: false
+      required: [node, then, else]
+      description: Une seule des deux branches peut être vide.
+      properties:
+        node:
+          $ref: '#/components/schemas/Node'
+        then:
+          type: array
+          maxItems: 20
+          description: Réactions exécutées quand la condition est vraie.
+          items:
+            $ref: '#/components/schemas/Node'
+        else:
+          type: array
+          maxItems: 20
+          description: Réactions exécutées quand la condition est fausse.
+          items:
+            $ref: '#/components/schemas/Node'
+    WorkflowInput:
+      type: object
+      additionalProperties: false
+      required: [name, trigger, steps]
+      description: |
+        Un trigger, puis des réactions exécutées dans l'ordre, puis au plus une condition et ses deux branches (ADR-0002).
+        Règles vérifiées à la sauvegarde, qui répondent 400 `INVALID_WORKFLOW` : le trigger est une Action ;
+        les `steps` et les branches ne contiennent que des REActions ; le workflow compte au moins une REAction ;
+        une seule branche de la condition peut être vide ; les `id` des nœuds sont uniques ; les paramètres requis
+        sont présents ; chaque référence `{{idNoeud.cle}}` vise un nœud exécuté avant et une clé qu'il publie.
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        enabled:
+          type: boolean
+          default: false
+        trigger:
+          $ref: '#/components/schemas/Node'
+        steps:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/Node'
+        condition:
+          anyOf:
+            - $ref: '#/components/schemas/Condition'
+            - type: 'null'
+    Workflow:
+      type: object
+      additionalProperties: false
+      required: [id, name, enabled, trigger, steps, condition, createdAt, updatedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        enabled:
+          type: boolean
+        trigger:
+          $ref: '#/components/schemas/Node'
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/Node'
+        condition:
+          anyOf:
+            - $ref: '#/components/schemas/Condition'
+            - type: 'null'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+    WorkflowPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        enabled:
+          type: boolean
+    WorkflowSummary:
+      type: object
+      additionalProperties: false
+      required: [id, name, enabled, triggerType, updatedAt, lastRun]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        enabled:
+          type: boolean
+        triggerType:
+          type: string
+          description: Le `type` du trigger, pour afficher le service sans charger le workflow.
+        updatedAt:
+          type: string
+          format: date-time
+        lastRun:
+          anyOf:
+            - $ref: '#/components/schemas/RunSummary'
+            - type: 'null'
+    WorkflowList:
+      type: object
+      additionalProperties: false
+      required: [workflows]
+      properties:
+        workflows:
+          type: array
+          items:
+            $ref: '#/components/schemas/WorkflowSummary'
+    RunSummary:
+      type: object
+      additionalProperties: false
+      required: [id, workflowId, status, createdAt, startedAt, finishedAt]
+      properties:
+        id:
+          type: string
+          format: uuid
+        workflowId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, running, succeeded, failed]
+          description: "failed : un nœud a échoué ; les nœuds suivants ne sont pas exécutés et le run n'est pas relancé."
+        createdAt:
+          type: string
+          format: date-time
+        startedAt:
+          type: [string, 'null']
+          format: date-time
+        finishedAt:
+          type: [string, 'null']
+          format: date-time
+    RunList:
+      type: object
+      additionalProperties: false
+      required: [runs]
+      properties:
+        runs:
+          type: array
+          items:
+            $ref: '#/components/schemas/RunSummary'
+    Run:
+      type: object
+      additionalProperties: false
+      required: [id, workflowId, status, createdAt, startedAt, finishedAt, steps]
+      properties:
+        id:
+          type: string
+          format: uuid
+        workflowId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, running, succeeded, failed]
+        createdAt:
+          type: string
+          format: date-time
+        startedAt:
+          type: [string, 'null']
+          format: date-time
+        finishedAt:
+          type: [string, 'null']
+          format: date-time
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/RunStep'
+    RunStep:
+      type: object
+      additionalProperties: false
+      required: [nodeId, nodeType, status, output, error, startedAt, finishedAt]
+      properties:
+        nodeId:
+          type: string
+          description: Identifiant local du nœud au moment du run ; il reste lisible si le workflow a changé depuis.
+        nodeType:
+          type: string
+        status:
+          type: string
+          enum: [pending, running, succeeded, failed]
+        output:
+          type: [object, 'null']
+          description: Les clés publiées par le nœud, si l'étape a réussi.
+          additionalProperties: true
+        error:
+          type: [string, 'null']
+          description: Cause de l'échec, lisible, si l'étape a échoué.
+        startedAt:
+          type: [string, 'null']
+          format: date-time
+        finishedAt:
+          type: [string, 'null']
+          format: date-time
     Error:
       type: object
       additionalProperties: false
@@ -385,6 +1097,8 @@ components:
                 - FORBIDDEN
                 - NOT_FOUND
                 - CONFLICT
+                - INVALID_WORKFLOW
+                - SUBSCRIPTION_REQUIRED
                 - REAUTHORIZATION_REQUIRED
                 - SERVICE_UNAVAILABLE
                 - INTERNAL_ERROR
