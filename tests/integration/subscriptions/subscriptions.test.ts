@@ -4,6 +4,7 @@ import type { FetchFn } from '../../../src/server/connectors/oauth.js';
 import { hashPassword } from '../../../src/server/auth/passwords.js';
 import type { Deps } from '../../../src/server/core/deps.js';
 import { loadMigrations, migrate } from '../../../src/server/db/migrations.js';
+import { createDefaultRegistry } from '../../../src/server/nodes/index.js';
 import { getAccessToken } from '../../../src/server/subscriptions/credentials.js';
 import { validateResponse } from '../../contract_rules.js';
 import { createTestDatabase, TEST_DATABASE_URL, type TestDatabase } from '../../db.js';
@@ -47,6 +48,7 @@ describe.skipIf(!TEST_DATABASE_URL)('abonnements et accès délégué', () => {
       serverPublicUrl: 'http://server.test',
       oauthClients: OAUTH_CLIENTS,
       fetch,
+      nodes: createDefaultRegistry(),
     };
     t = await buildTestApp(deps);
   }
