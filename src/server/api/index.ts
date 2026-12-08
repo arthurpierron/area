@@ -4,19 +4,23 @@ import swagger from '@fastify/swagger';
 import swaggerUi from '@fastify/swagger-ui';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import type { Deps } from '../core/deps.js';
 import { AppError } from '../core/errors.js';
 import { registerErrorHandlers } from './errors.js';
-import { authHandlers } from './auth.js';
+import { createAuthHandlers } from './auth.js';
+import { createSecurityHandlers } from './security.js';
 import { systemHandlers } from './system.js';
 import { registerValidators } from './validation.js';
 
 export const SPEC_PATH = fileURLToPath(new URL('./openapi.yaml', import.meta.url));
 
 // Handlers de toutes les opérations du contrat, indexés par operationId.
-export const serviceHandlers = {
-  ...systemHandlers,
-  ...authHandlers,
-};
+function createServiceHandlers(deps: Deps) {
+  return {
+    ...systemHandlers,
+    ...createAuthHandlers(deps),
+  };
+}
 
 // Fastify ne valide pas un corps absent : toute route dont le contrat décrit un corps l'exige.
 function requireDeclaredBody(app: FastifyInstance): void {
@@ -35,7 +39,7 @@ function requireDeclaredBody(app: FastifyInstance): void {
 }
 
 // Enregistre l'API HTTP : erreurs communes, documentation servie, routes générées depuis le contrat.
-export async function registerApi(app: FastifyInstance): Promise<void> {
+export async function registerApi(app: FastifyInstance, deps: Deps): Promise<void> {
   registerErrorHandlers(app);
   registerValidators(app);
   requireDeclaredBody(app);
@@ -46,5 +50,9 @@ export async function registerApi(app: FastifyInstance): Promise<void> {
   });
   await app.register(swaggerUi, { routePrefix: '/docs' });
 
-  await app.register(openapiGlue, { specification: SPEC_PATH, serviceHandlers });
+  await app.register(openapiGlue, {
+    specification: SPEC_PATH,
+    serviceHandlers: createServiceHandlers(deps),
+    securityHandlers: createSecurityHandlers(deps),
+  });
 }

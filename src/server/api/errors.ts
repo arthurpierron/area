@@ -12,11 +12,14 @@ export interface ErrorBody {
 export const HTTP_STATUS: Record<ErrorCode, number> = {
   VALIDATION_ERROR: 400,
   BAD_REQUEST: 400,
+  INVALID_TOKEN: 400,
   UNAUTHORIZED: 401,
+  EMAIL_NOT_CONFIRMED: 403,
   FORBIDDEN: 403,
   NOT_FOUND: 404,
   CONFLICT: 409,
   NOT_IMPLEMENTED: 501,
+  SERVICE_UNAVAILABLE: 503,
   INTERNAL_ERROR: 500,
 };
 
@@ -24,9 +27,21 @@ export function errorBody(code: ErrorCode, message: string, details?: ErrorDetai
   return { error: details ? { code, message, details } : { code, message } };
 }
 
+// Erreur levée par fastify-openapi-glue quand aucun schéma de sécurité n'accepte la requête.
+// Elle regroupe les erreurs des gestionnaires de sécurité dans `errors`.
+function securityCause(err: unknown): unknown[] | undefined {
+  const candidate = err as { name?: string; errors?: unknown };
+  return candidate.name === 'Unauthorized' && Array.isArray(candidate.errors) ? candidate.errors : undefined;
+}
+
 // Convertit toute erreur levée pendant une requête au format commun du contrat.
 export function registerErrorHandlers(app: FastifyInstance): void {
-  app.setErrorHandler((err: FastifyError | AppError, request, reply) => {
+  app.setErrorHandler((caught: FastifyError | AppError, request, reply) => {
+    // Une erreur autre qu'un refus d'authentification (base indisponible…) garde son propre code.
+    const causes = securityCause(caught);
+    const cause = causes?.find((e) => !(e instanceof AppError && e.code === 'UNAUTHORIZED'));
+    const err = (causes ? (cause ?? causes[0] ?? caught) : caught) as FastifyError | AppError;
+
     if (err instanceof AppError) {
       return reply.status(HTTP_STATUS[err.code]).send(errorBody(err.code, err.message, err.details));
     }

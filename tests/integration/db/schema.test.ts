@@ -13,10 +13,12 @@ import { createTestDatabase, TEST_DATABASE_URL, type TestDatabase } from '../../
 
 const SCHEMA_V1 = [
   'delegated_credentials',
+  'email_confirmations',
   'hook_events',
   'identities',
   'run_steps',
   'runs',
+  'sessions',
   'subscriptions',
   'users',
   'workflow_nodes',

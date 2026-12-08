@@ -1,5 +1,6 @@
 import { buildApp } from './app.js';
 import { ConfigError, loadConfig } from './core/config.js';
+import { consoleMailer } from './core/mailer.js';
 import { createPool } from './db/pool.js';
 
 let config;
@@ -13,10 +14,13 @@ try {
   throw err;
 }
 
-const app = await buildApp({ logLevel: config.logLevel });
+const db = config.databaseUrl ? createPool(config.databaseUrl) : undefined;
+const app = await buildApp({
+  logLevel: config.logLevel,
+  deps: { db, mailer: consoleMailer(), webPublicUrl: config.webPublicUrl },
+});
 
 // La base est jointe avant d'ouvrir le port : un serveur qui écoute a une base utilisable.
-const db = config.databaseUrl ? createPool(config.databaseUrl) : undefined;
 if (db) {
   try {
     await db.query('SELECT 1');

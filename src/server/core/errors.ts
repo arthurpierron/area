@@ -1,11 +1,14 @@
 export type ErrorCode =
   | 'VALIDATION_ERROR'
   | 'BAD_REQUEST'
+  | 'INVALID_TOKEN'
   | 'UNAUTHORIZED'
+  | 'EMAIL_NOT_CONFIRMED'
   | 'FORBIDDEN'
   | 'NOT_FOUND'
   | 'CONFLICT'
   | 'NOT_IMPLEMENTED'
+  | 'SERVICE_UNAVAILABLE'
   | 'INTERNAL_ERROR';
 
 export interface ErrorDetail {

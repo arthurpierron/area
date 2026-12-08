@@ -1,13 +1,13 @@
 openapi: 3.1.0
 info:
   title: AREA API
-  version: 0.1.0
+  version: 0.2.0
   description: |
     Contrat HTTP entre le serveur AREA et ses clients web et mobile.
 
-    Version 0 : squelette d'exploration (M-B1). Les endpoints du MVP sont fixés à l'atelier M-T1.
-
     Toutes les erreurs suivent le schéma `Error`. Le champ `code` est stable et sert de clé de traduction côté client.
+
+    Les opérations protégées attendent l'en-tête `Authorization: Bearer <jeton>`, avec le jeton renvoyé par `POST /auth/login`.
 servers:
   - url: http://localhost:8080
 tags:
@@ -33,7 +33,10 @@ paths:
       operationId: register
       tags: [Comptes]
       summary: Création d'un compte local
-      description: Valide la requête contre le contrat. La création effective du compte arrive avec M-B2 ; d'ici là, la réponse est 501.
+      description: |
+        Crée un compte non confirmé et envoie un lien de confirmation à l'adresse donnée.
+        Le lien ouvre le client web sur `/confirm?token=…`, qui transmet le jeton à `POST /auth/confirm`.
+        Une adresse déjà utilisée, sans tenir compte de la casse, répond 409 `CONFLICT`.
       requestBody:
         required: true
         content:
@@ -46,14 +49,105 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RegisterResponse'
+                $ref: '#/components/schemas/User'
         '400':
           $ref: '#/components/responses/Error'
-        '501':
+        '409':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/confirm:
+    post:
+      operationId: confirmEmail
+      tags: [Comptes]
+      summary: Confirmation de l'adresse d'un compte
+      description: |
+        Un jeton ne sert qu'une fois et expire après 24 heures.
+        Un jeton inconnu, déjà utilisé ou expiré répond 400 `INVALID_TOKEN`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmRequest'
+      responses:
+        '200':
+          description: Adresse confirmée.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/login:
+    post:
+      operationId: login
+      tags: [Comptes]
+      summary: Connexion par adresse et mot de passe
+      description: |
+        Ouvre une session de 7 jours. Adresse inconnue et mauvais mot de passe répondent tous deux 401 `UNAUTHORIZED`.
+        Un compte dont l'adresse n'est pas confirmée répond 403 `EMAIL_NOT_CONFIRMED`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Session ouverte.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/Error'
+        '401':
+          $ref: '#/components/responses/Error'
+        '403':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [Comptes]
+      summary: Fermeture de la session courante
+      security:
+        - bearerAuth: []
+      responses:
+        '204':
+          description: Session fermée ; le jeton n'est plus accepté.
+        '401':
+          $ref: '#/components/responses/Error'
+        default:
+          $ref: '#/components/responses/Error'
+  /me:
+    get:
+      operationId: getCurrentUser
+      tags: [Comptes]
+      summary: Compte de la session courante
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Le compte connecté.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
           $ref: '#/components/responses/Error'
         default:
           $ref: '#/components/responses/Error'
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Jeton de session opaque renvoyé par `POST /auth/login`.
   responses:
     Error:
       description: Erreur au format commun.
@@ -83,7 +177,28 @@ components:
           type: string
           minLength: 12
           maxLength: 128
-    RegisterResponse:
+    ConfirmRequest:
+      type: object
+      additionalProperties: false
+      required: [token]
+      properties:
+        token:
+          type: string
+          minLength: 1
+          maxLength: 256
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          maxLength: 254
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+    User:
       type: object
       additionalProperties: false
       required: [id, email]
@@ -94,6 +209,19 @@ components:
         email:
           type: string
           format: email
+    Session:
+      type: object
+      additionalProperties: false
+      required: [token, expiresAt, user]
+      properties:
+        token:
+          type: string
+          description: "Jeton à envoyer dans l'en-tête Authorization, après le mot Bearer."
+        expiresAt:
+          type: string
+          format: date-time
+        user:
+          $ref: '#/components/schemas/User'
     Error:
       type: object
       additionalProperties: false
@@ -107,7 +235,17 @@ components:
             code:
               type: string
               description: Identifiant stable de l'erreur, en majuscules.
-              examples: [VALIDATION_ERROR, NOT_FOUND, INTERNAL_ERROR]
+              examples:
+                - VALIDATION_ERROR
+                - BAD_REQUEST
+                - INVALID_TOKEN
+                - UNAUTHORIZED
+                - EMAIL_NOT_CONFIRMED
+                - FORBIDDEN
+                - NOT_FOUND
+                - CONFLICT
+                - SERVICE_UNAVAILABLE
+                - INTERNAL_ERROR
             message:
               type: string
               description: Description lisible, en anglais, destinée au diagnostic.
