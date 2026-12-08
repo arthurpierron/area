@@ -32,9 +32,292 @@ export interface paths {
         put?: never;
         /**
          * Création d'un compte local
-         * @description Valide la requête contre le contrat. La création effective du compte arrive avec M-B2 ; d'ici là, la réponse est 501.
+         * @description Crée un compte non confirmé et envoie un lien de confirmation à l'adresse donnée.
+         *     Le lien ouvre le client web sur `/confirm?token=…`, qui transmet le jeton à `POST /auth/confirm`.
+         *     Une adresse déjà utilisée, sans tenir compte de la casse, répond 409 `CONFLICT`.
          */
         post: operations["register"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirmation de l'adresse d'un compte
+         * @description Un jeton ne sert qu'une fois et expire après 24 heures.
+         *     Un jeton inconnu, déjà utilisé ou expiré répond 400 `INVALID_TOKEN`.
+         */
+        post: operations["confirmEmail"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connexion par adresse et mot de passe
+         * @description Ouvre une session de 7 jours. Adresse inconnue et mauvais mot de passe répondent tous deux 401 `UNAUTHORIZED`.
+         *     Un compte dont l'adresse n'est pas confirmée répond 403 `EMAIL_NOT_CONFIRMED`.
+         */
+        post: operations["login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Fermeture de la session courante */
+        post: operations["logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compte de la session courante */
+        get: operations["getCurrentUser"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/services/{service}/authorize": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Lancement de l'autorisation d'un service OAuth2
+         * @description Renvoie l'adresse du service où ouvrir le navigateur de l'utilisateur pour qu'il accorde l'accès.
+         *     Le service le renvoie ensuite sur `GET /services/{service}/callback`. L'autorisation doit aboutir dans les 10 minutes.
+         *     Un service inconnu, ou dont l'application OAuth2 n'est pas configurée sur le serveur, répond 404 `NOT_FOUND`.
+         */
+        post: operations["startServiceAuthorization"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/services/{service}/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Retour du service après l'autorisation
+         * @description Adresse de retour déclarée chez le service. Appelée par le navigateur, jamais directement par un client.
+         *     Elle redirige toujours vers le client web, sur `/services?service=<id>&status=connected`
+         *     ou `/services?service=<id>&status=error&reason=<denied|invalid_state|exchange_failed>`.
+         */
+        get: operations["completeServiceAuthorization"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Abonnements de l'utilisateur connecté */
+        get: operations["listSubscriptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/subscriptions/{service}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Désabonnement d'un service
+         * @description Supprime l'abonnement et les tokens stockés. L'accès accordé reste révocable chez le service par l'utilisateur.
+         */
+        delete: operations["unsubscribe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/about.json": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Catalogue des services, Actions, REActions et nœuds logiques
+         * @description Description lisible par machine de tout ce que le serveur sait exécuter, générée depuis le registre des nœuds.
+         *     Les clients construisent le catalogue des services et les formulaires du builder à partir d'elle, sans rien coder en dur.
+         *     Publique : elle ne dépend pas de l'utilisateur. Le champ `version` change à chaque modification incompatible du schéma ;
+         *     un client ignore un `kind` qu'il ne connaît pas. Schéma décrit dans l'ADR-0002.
+         */
+        get: operations["getAbout"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workflows": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Workflows de l'utilisateur connecté
+         * @description Du plus récemment modifié au plus ancien.
+         */
+        get: operations["listWorkflows"];
+        put?: never;
+        /**
+         * Création d'un workflow
+         * @description La structure, les paramètres et les key paths sont vérifiés à la sauvegarde (règles dans `WorkflowInput`).
+         *     Un corps qui ne respecte pas ce contrat répond 400 `VALIDATION_ERROR` ; un workflow bien formé mais invalide répond
+         *     400 `INVALID_WORKFLOW`, avec dans `details` le chemin du nœud fautif, par exemple `condition.else` ou `steps[1].params.body`.
+         *     Créé activé (`enabled: true`), il exige un abonnement actif à chaque service utilisé, sinon 409 `SUBSCRIPTION_REQUIRED`.
+         */
+        post: operations["createWorkflow"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/workflows/{workflowId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Lecture d'un workflow
+         * @description Un workflow inconnu ou appartenant à un autre utilisateur répond 404 `NOT_FOUND`.
+         */
+        get: operations["getWorkflow"];
+        /**
+         * Remplacement complet d'un workflow
+         * @description Mêmes vérifications que la création. Les runs passés restent lisibles.
+         *     Un workflow activé exige un abonnement actif à chaque service utilisé, sinon 409 `SUBSCRIPTION_REQUIRED`.
+         */
+        put: operations["replaceWorkflow"];
+        post?: never;
+        /** Suppression d'un workflow et de son historique */
+        delete: operations["deleteWorkflow"];
+        options?: never;
+        head?: never;
+        /**
+         * Activation, désactivation ou renommage
+         * @description Seul moyen d'activer ou de désactiver un workflow sans le renvoyer en entier ; c'est ce qu'utilise le mobile.
+         *     Un workflow activé ne réagit qu'aux occurrences survenues après son activation (ADR-0003).
+         *     Activer exige un abonnement actif à chaque service utilisé, sinon 409 `SUBSCRIPTION_REQUIRED`.
+         */
+        patch: operations["updateWorkflow"];
+        trace?: never;
+    };
+    "/workflows/{workflowId}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Historique des runs d'un workflow
+         * @description Du plus récent au plus ancien, sans le détail des étapes. Pour la page suivante, passer dans `before` le `createdAt` du dernier run reçu.
+         */
+        get: operations["listWorkflowRuns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Détail d'un run, étape par étape
+         * @description Les étapes sont dans l'ordre d'exécution. Seuls les nœuds atteints ont une étape : la branche non prise
+         *     et les nœuds qui suivent un échec n'en ont pas (ADR-0002). L'étape de la condition publie `result`, qui indique la branche prise.
+         *     Un run inconnu ou appartenant à un autre utilisateur répond 404 `NOT_FOUND`.
+         */
+        get: operations["getRun"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -54,18 +337,242 @@ export interface components {
             email: string;
             password: string;
         };
-        RegisterResponse: {
+        ConfirmRequest: {
+            token: string;
+        };
+        LoginRequest: {
+            email: string;
+            password: string;
+        };
+        User: {
             /** Format: uuid */
             id: string;
             /** Format: email */
             email: string;
+        };
+        Session: {
+            /** @description Jeton à envoyer dans l'en-tête Authorization, après le mot Bearer. */
+            token: string;
+            /** Format: date-time */
+            expiresAt: string;
+            user: components["schemas"]["User"];
+        };
+        AuthorizationStart: {
+            /** Format: uri */
+            authorizationUrl: string;
+        };
+        Subscription: {
+            service: string;
+            /** Format: date-time */
+            subscribedAt: string;
+            /**
+             * @description reauthorization_required : l'accès a expiré et doit être accordé à nouveau.
+             * @enum {string}
+             */
+            status: "active" | "reauthorization_required";
+        };
+        SubscriptionList: {
+            subscriptions: components["schemas"]["Subscription"][];
+        };
+        /** @description Texte affiché, dans chaque langue des clients. */
+        LocalizedText: {
+            en: string;
+            fr: string;
+        };
+        About: {
+            /** @description Version du schéma de ce document ; elle change à chaque modification incompatible. */
+            version: number;
+            /** @description Heure du serveur, en secondes depuis l'epoch Unix. */
+            currentTime: number;
+            services: components["schemas"]["AboutService"][];
+            /** @description Nœuds sans service, comme la condition. */
+            logic: components["schemas"]["NodeType"][];
+        };
+        AboutService: {
+            id: string;
+            name: components["schemas"]["LocalizedText"];
+            description: components["schemas"]["LocalizedText"];
+            /**
+             * @description oauth2 : l'utilisateur s'abonne par `POST /services/{service}/authorize`. bot : le serveur agit avec son propre compte. none : aucun compte n'est nécessaire.
+             * @enum {string}
+             */
+            auth: "oauth2" | "bot" | "none";
+            actions: components["schemas"]["NodeType"][];
+            reactions: components["schemas"]["NodeType"][];
+        };
+        NodeType: {
+            /** @description Identifiant du type de nœud, `service.nom`, utilisé dans le champ `type` d'un `Node`. */
+            type: string;
+            /** @enum {string} */
+            kind: "action" | "reaction" | "condition";
+            name: components["schemas"]["LocalizedText"];
+            description: components["schemas"]["LocalizedText"];
+            /** @description Paramètres à saisir dans le builder, dans l'ordre d'affichage. */
+            params: components["schemas"]["ParamSpec"][];
+            /** @description Clés que le nœud publie à son exécution, utilisables par les nœuds suivants avec `{{idNoeud.cle}}`. */
+            publishes: components["schemas"]["PublishedKey"][];
+        };
+        ParamSpec: {
+            key: string;
+            /**
+             * @description text : chaîne sur plusieurs lignes. enum : une valeur parmi `options`.
+             * @enum {string}
+             */
+            type: "string" | "text" | "integer" | "boolean" | "enum";
+            required: boolean;
+            /** @description Le paramètre accepte des références `{{idNoeud.cle}}`, résolues à l'exécution. */
+            keyPaths: boolean;
+            label: components["schemas"]["LocalizedText"];
+            help?: components["schemas"]["LocalizedText"];
+            /** @description Valeurs possibles, pour le type `enum` uniquement. */
+            options?: {
+                value: string;
+                label: components["schemas"]["LocalizedText"];
+            }[];
+            default?: string | number | boolean;
+        };
+        PublishedKey: {
+            key: string;
+            /** @enum {string} */
+            type: "string" | "integer" | "boolean" | "url" | "datetime";
+            label: components["schemas"]["LocalizedText"];
+        };
+        Node: {
+            /** @description Identifiant local, unique dans le workflow ; c'est lui que citent les key paths. */
+            id: string;
+            /** @description Un `type` publié par `GET /about.json`. */
+            type: string;
+            /**
+             * @description Valeurs des paramètres déclarés par le type. Une valeur texte peut contenir des références `{{idNoeud.cle}}`
+             *     (espaces permis entre les accolades) si le paramètre accepte les key paths ; une référence ne vise qu'un nœud
+             *     exécuté avant et une clé qu'il déclare. À l'exécution, une clé déclarée mais absente est remplacée par une chaîne vide.
+             */
+            params: {
+                [key: string]: string | number | boolean;
+            };
+        };
+        /** @description Une seule des deux branches peut être vide. */
+        Condition: {
+            node: components["schemas"]["Node"];
+            /** @description Réactions exécutées quand la condition est vraie. */
+            then: components["schemas"]["Node"][];
+            /** @description Réactions exécutées quand la condition est fausse. */
+            else: components["schemas"]["Node"][];
+        };
+        /**
+         * @description Un trigger, puis des réactions exécutées dans l'ordre, puis au plus une condition et ses deux branches (ADR-0002).
+         *     Règles vérifiées à la sauvegarde, qui répondent 400 `INVALID_WORKFLOW` : le trigger est une Action ;
+         *     les `steps` et les branches ne contiennent que des REActions ; le workflow compte au moins une REAction ;
+         *     une seule branche de la condition peut être vide ; les `id` des nœuds sont uniques ; les paramètres requis
+         *     sont présents ; chaque référence `{{idNoeud.cle}}` vise un nœud exécuté avant et une clé qu'il publie.
+         */
+        WorkflowInput: {
+            name: string;
+            /** @default false */
+            enabled: boolean;
+            trigger: components["schemas"]["Node"];
+            steps: components["schemas"]["Node"][];
+            condition?: components["schemas"]["Condition"] | null;
+        };
+        Workflow: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            enabled: boolean;
+            trigger: components["schemas"]["Node"];
+            steps: components["schemas"]["Node"][];
+            condition: components["schemas"]["Condition"] | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        WorkflowPatch: {
+            name?: string;
+            enabled?: boolean;
+        };
+        WorkflowSummary: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            enabled: boolean;
+            /** @description Le `type` du trigger, pour afficher le service sans charger le workflow. */
+            triggerType: string;
+            /** Format: date-time */
+            updatedAt: string;
+            lastRun: components["schemas"]["RunSummary"] | null;
+        };
+        WorkflowList: {
+            workflows: components["schemas"]["WorkflowSummary"][];
+        };
+        RunSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            workflowId: string;
+            /**
+             * @description failed : un nœud a échoué ; les nœuds suivants ne sont pas exécutés et le run n'est pas relancé.
+             * @enum {string}
+             */
+            status: "pending" | "running" | "succeeded" | "failed";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            startedAt: string | null;
+            /** Format: date-time */
+            finishedAt: string | null;
+        };
+        RunList: {
+            runs: components["schemas"]["RunSummary"][];
+        };
+        Run: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            workflowId: string;
+            /** @enum {string} */
+            status: "pending" | "running" | "succeeded" | "failed";
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            startedAt: string | null;
+            /** Format: date-time */
+            finishedAt: string | null;
+            steps: components["schemas"]["RunStep"][];
+        };
+        RunStep: {
+            /** @description Identifiant local du nœud au moment du run ; il reste lisible si le workflow a changé depuis. */
+            nodeId: string;
+            nodeType: string;
+            /** @enum {string} */
+            status: "pending" | "running" | "succeeded" | "failed";
+            /** @description Les clés publiées par le nœud, si l'étape a réussi. */
+            output: {
+                [key: string]: unknown;
+            } | null;
+            /** @description Cause de l'échec, lisible, si l'étape a échoué. */
+            error: string | null;
+            /** Format: date-time */
+            startedAt: string | null;
+            /** Format: date-time */
+            finishedAt: string | null;
         };
         Error: {
             error: {
                 /**
                  * @description Identifiant stable de l'erreur, en majuscules.
                  * @example VALIDATION_ERROR
+                 * @example BAD_REQUEST
+                 * @example INVALID_TOKEN
+                 * @example UNAUTHORIZED
+                 * @example EMAIL_NOT_CONFIRMED
+                 * @example FORBIDDEN
                  * @example NOT_FOUND
+                 * @example CONFLICT
+                 * @example INVALID_WORKFLOW
+                 * @example SUBSCRIPTION_REQUIRED
+                 * @example REAUTHORIZATION_REQUIRED
+                 * @example SERVICE_UNAVAILABLE
                  * @example INTERNAL_ERROR
                  */
                 code: string;
@@ -89,7 +596,12 @@ export interface components {
             };
         };
     };
-    parameters: never;
+    parameters: {
+        /** @description Identifiant du service, par exemple `github`. */
+        Service: string;
+        WorkflowId: string;
+        RunId: string;
+    };
     requestBodies: never;
     headers: never;
     pathItems: never;
@@ -136,11 +648,836 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RegisterResponse"];
+                    "application/json": components["schemas"]["User"];
                 };
             };
             400: components["responses"]["Error"];
-            501: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    confirmEmail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description Adresse confirmée. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+            400: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginRequest"];
+            };
+        };
+        responses: {
+            /** @description Session ouverte. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Session"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            403: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Session fermée ; le jeton n'est plus accepté. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    getCurrentUser: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Le compte connecté. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["User"];
+                };
+            };
+            401: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    startServiceAuthorization: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant du service, par exemple `github`. */
+                service: components["parameters"]["Service"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Adresse d'autorisation du service. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuthorizationStart"];
+                };
+            };
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    completeServiceAuthorization: {
+        parameters: {
+            query?: {
+                code?: string;
+                state?: string;
+                error?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Identifiant du service, par exemple `github`. */
+                service: components["parameters"]["Service"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Redirection vers le client web, avec le résultat de l'autorisation. */
+            302: {
+                headers: {
+                    Location?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    listSubscriptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Les abonnements, par service. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionList"];
+                };
+            };
+            401: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    unsubscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Identifiant du service, par exemple `github`. */
+                service: components["parameters"]["Service"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Abonnement supprimé. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    getAbout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Le catalogue courant. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "version": 1,
+                     *       "currentTime": 1765213200,
+                     *       "services": [
+                     *         {
+                     *           "id": "github",
+                     *           "name": {
+                     *             "en": "GitHub",
+                     *             "fr": "GitHub"
+                     *           },
+                     *           "description": {
+                     *             "en": "Code hosting and issue tracking",
+                     *             "fr": "Hébergement de code et suivi des issues"
+                     *           },
+                     *           "auth": "oauth2",
+                     *           "actions": [
+                     *             {
+                     *               "type": "github.new_issue",
+                     *               "kind": "action",
+                     *               "name": {
+                     *                 "en": "New issue",
+                     *                 "fr": "Nouvelle issue"
+                     *               },
+                     *               "description": {
+                     *                 "en": "An issue is opened in a repository",
+                     *                 "fr": "Une issue est ouverte dans un dépôt"
+                     *               },
+                     *               "params": [
+                     *                 {
+                     *                   "key": "repository",
+                     *                   "type": "string",
+                     *                   "required": true,
+                     *                   "keyPaths": false,
+                     *                   "label": {
+                     *                     "en": "Repository (owner/name)",
+                     *                     "fr": "Dépôt (propriétaire/nom)"
+                     *                   }
+                     *                 }
+                     *               ],
+                     *               "publishes": [
+                     *                 {
+                     *                   "key": "number",
+                     *                   "type": "integer",
+                     *                   "label": {
+                     *                     "en": "Issue number",
+                     *                     "fr": "Numéro de l'issue"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "key": "title",
+                     *                   "type": "string",
+                     *                   "label": {
+                     *                     "en": "Title",
+                     *                     "fr": "Titre"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "key": "body",
+                     *                   "type": "string",
+                     *                   "label": {
+                     *                     "en": "Description",
+                     *                     "fr": "Description"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "key": "url",
+                     *                   "type": "url",
+                     *                   "label": {
+                     *                     "en": "Link",
+                     *                     "fr": "Lien"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "key": "author",
+                     *                   "type": "string",
+                     *                   "label": {
+                     *                     "en": "Author",
+                     *                     "fr": "Auteur"
+                     *                   }
+                     *                 }
+                     *               ]
+                     *             }
+                     *           ],
+                     *           "reactions": [
+                     *             {
+                     *               "type": "github.comment_issue",
+                     *               "kind": "reaction",
+                     *               "name": {
+                     *                 "en": "Comment on an issue",
+                     *                 "fr": "Commenter une issue"
+                     *               },
+                     *               "description": {
+                     *                 "en": "Adds a comment to an existing issue",
+                     *                 "fr": "Ajoute un commentaire à une issue existante"
+                     *               },
+                     *               "params": [
+                     *                 {
+                     *                   "key": "repository",
+                     *                   "type": "string",
+                     *                   "required": true,
+                     *                   "keyPaths": false,
+                     *                   "label": {
+                     *                     "en": "Repository (owner/name)",
+                     *                     "fr": "Dépôt (propriétaire/nom)"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "key": "issue",
+                     *                   "type": "string",
+                     *                   "required": true,
+                     *                   "keyPaths": true,
+                     *                   "label": {
+                     *                     "en": "Issue number",
+                     *                     "fr": "Numéro de l'issue"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "key": "body",
+                     *                   "type": "text",
+                     *                   "required": true,
+                     *                   "keyPaths": true,
+                     *                   "label": {
+                     *                     "en": "Comment",
+                     *                     "fr": "Commentaire"
+                     *                   }
+                     *                 }
+                     *               ],
+                     *               "publishes": [
+                     *                 {
+                     *                   "key": "url",
+                     *                   "type": "url",
+                     *                   "label": {
+                     *                     "en": "Comment link",
+                     *                     "fr": "Lien du commentaire"
+                     *                   }
+                     *                 }
+                     *               ]
+                     *             }
+                     *           ]
+                     *         },
+                     *         {
+                     *           "id": "telegram",
+                     *           "name": {
+                     *             "en": "Telegram",
+                     *             "fr": "Telegram"
+                     *           },
+                     *           "description": {
+                     *             "en": "Messaging through the AREA bot",
+                     *             "fr": "Messagerie par le bot AREA"
+                     *           },
+                     *           "auth": "bot",
+                     *           "actions": [],
+                     *           "reactions": [
+                     *             {
+                     *               "type": "telegram.send_message",
+                     *               "kind": "reaction",
+                     *               "name": {
+                     *                 "en": "Send a message",
+                     *                 "fr": "Envoyer un message"
+                     *               },
+                     *               "description": {
+                     *                 "en": "The AREA bot sends a message to a chat",
+                     *                 "fr": "Le bot AREA envoie un message dans une conversation"
+                     *               },
+                     *               "params": [
+                     *                 {
+                     *                   "key": "chat",
+                     *                   "type": "string",
+                     *                   "required": true,
+                     *                   "keyPaths": false,
+                     *                   "label": {
+                     *                     "en": "Chat identifier",
+                     *                     "fr": "Identifiant de la conversation"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "key": "text",
+                     *                   "type": "text",
+                     *                   "required": true,
+                     *                   "keyPaths": true,
+                     *                   "label": {
+                     *                     "en": "Message",
+                     *                     "fr": "Message"
+                     *                   }
+                     *                 }
+                     *               ],
+                     *               "publishes": [
+                     *                 {
+                     *                   "key": "message_id",
+                     *                   "type": "string",
+                     *                   "label": {
+                     *                     "en": "Message identifier",
+                     *                     "fr": "Identifiant du message"
+                     *                   }
+                     *                 }
+                     *               ]
+                     *             }
+                     *           ]
+                     *         }
+                     *       ],
+                     *       "logic": [
+                     *         {
+                     *           "type": "core.condition",
+                     *           "kind": "condition",
+                     *           "name": {
+                     *             "en": "Condition",
+                     *             "fr": "Condition"
+                     *           },
+                     *           "description": {
+                     *             "en": "Continues on one branch or the other; text comparison ignores case",
+                     *             "fr": "Poursuit sur une branche ou l'autre ; la comparaison de texte ignore la casse"
+                     *           },
+                     *           "params": [
+                     *             {
+                     *               "key": "left",
+                     *               "type": "string",
+                     *               "required": true,
+                     *               "keyPaths": true,
+                     *               "label": {
+                     *                 "en": "Value",
+                     *                 "fr": "Valeur"
+                     *               }
+                     *             },
+                     *             {
+                     *               "key": "operator",
+                     *               "type": "enum",
+                     *               "required": true,
+                     *               "keyPaths": false,
+                     *               "label": {
+                     *                 "en": "Operator",
+                     *                 "fr": "Opérateur"
+                     *               },
+                     *               "options": [
+                     *                 {
+                     *                   "value": "contains",
+                     *                   "label": {
+                     *                     "en": "contains",
+                     *                     "fr": "contient"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "value": "not_contains",
+                     *                   "label": {
+                     *                     "en": "does not contain",
+                     *                     "fr": "ne contient pas"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "value": "equals",
+                     *                   "label": {
+                     *                     "en": "equals",
+                     *                     "fr": "est égal à"
+                     *                   }
+                     *                 },
+                     *                 {
+                     *                   "value": "not_equals",
+                     *                   "label": {
+                     *                     "en": "is not equal to",
+                     *                     "fr": "est différent de"
+                     *                   }
+                     *                 }
+                     *               ]
+                     *             },
+                     *             {
+                     *               "key": "right",
+                     *               "type": "string",
+                     *               "required": false,
+                     *               "keyPaths": true,
+                     *               "label": {
+                     *                 "en": "Compared to",
+                     *                 "fr": "Comparé à"
+                     *               }
+                     *             }
+                     *           ],
+                     *           "publishes": [
+                     *             {
+                     *               "key": "result",
+                     *               "type": "boolean",
+                     *               "label": {
+                     *                 "en": "Result",
+                     *                 "fr": "Résultat"
+                     *               }
+                     *             }
+                     *           ]
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["About"];
+                };
+            };
+            default: components["responses"]["Error"];
+        };
+    };
+    listWorkflows: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Les workflows, avec leur dernier run. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkflowList"];
+                };
+            };
+            401: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    createWorkflow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkflowInput"];
+            };
+        };
+        responses: {
+            /** @description Workflow créé. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workflow"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    getWorkflow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workflowId: components["parameters"]["WorkflowId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Le workflow. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "6f1c2b0e-8d6a-4c1e-9f3b-2a7d5e4c1b90",
+                     *       "name": "Issues urgentes",
+                     *       "enabled": true,
+                     *       "trigger": {
+                     *         "id": "issue",
+                     *         "type": "github.new_issue",
+                     *         "params": {
+                     *           "repository": "area-team/area"
+                     *         }
+                     *       },
+                     *       "steps": [],
+                     *       "condition": {
+                     *         "node": {
+                     *           "id": "urgent",
+                     *           "type": "core.condition",
+                     *           "params": {
+                     *             "left": "{{issue.title}}",
+                     *             "operator": "contains",
+                     *             "right": "urgent"
+                     *           }
+                     *         },
+                     *         "then": [
+                     *           {
+                     *             "id": "alert",
+                     *             "type": "telegram.send_message",
+                     *             "params": {
+                     *               "chat": "123456789",
+                     *               "text": "Issue urgente : {{issue.title}} {{issue.url}}"
+                     *             }
+                     *           },
+                     *           {
+                     *             "id": "ack_urgent",
+                     *             "type": "github.comment_issue",
+                     *             "params": {
+                     *               "repository": "area-team/area",
+                     *               "issue": "{{issue.number}}",
+                     *               "body": "Prise en charge en priorité."
+                     *             }
+                     *           }
+                     *         ],
+                     *         "else": [
+                     *           {
+                     *             "id": "ack",
+                     *             "type": "github.comment_issue",
+                     *             "params": {
+                     *               "repository": "area-team/area",
+                     *               "issue": "{{issue.number}}",
+                     *               "body": "Merci, nous regardons."
+                     *             }
+                     *           }
+                     *         ]
+                     *       },
+                     *       "createdAt": "2026-12-12T10:00:00Z",
+                     *       "updatedAt": "2026-12-12T10:05:00Z"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Workflow"];
+                };
+            };
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    replaceWorkflow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workflowId: components["parameters"]["WorkflowId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkflowInput"];
+            };
+        };
+        responses: {
+            /** @description Workflow remplacé. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workflow"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    deleteWorkflow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workflowId: components["parameters"]["WorkflowId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Workflow supprimé, avec ses runs. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    updateWorkflow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workflowId: components["parameters"]["WorkflowId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorkflowPatch"];
+            };
+        };
+        responses: {
+            /** @description Workflow modifié. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Workflow"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            409: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    listWorkflowRuns: {
+        parameters: {
+            query?: {
+                limit?: number;
+                before?: string;
+            };
+            header?: never;
+            path: {
+                workflowId: components["parameters"]["WorkflowId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Les runs demandés. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunList"];
+                };
+            };
+            400: components["responses"]["Error"];
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
+            default: components["responses"]["Error"];
+        };
+    };
+    getRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                runId: components["parameters"]["RunId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Le run et ses étapes. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "0b6e1d52-3f4a-4b8e-a1c2-9d8f7e6a5b43",
+                     *       "workflowId": "6f1c2b0e-8d6a-4c1e-9f3b-2a7d5e4c1b90",
+                     *       "status": "failed",
+                     *       "createdAt": "2026-12-12T10:10:00Z",
+                     *       "startedAt": "2026-12-12T10:10:01Z",
+                     *       "finishedAt": "2026-12-12T10:10:03Z",
+                     *       "steps": [
+                     *         {
+                     *           "nodeId": "issue",
+                     *           "nodeType": "github.new_issue",
+                     *           "status": "succeeded",
+                     *           "output": {
+                     *             "number": 42,
+                     *             "title": "Serveur urgent",
+                     *             "body": "",
+                     *             "url": "https://github.com/area-team/area/issues/42",
+                     *             "author": "octocat"
+                     *           },
+                     *           "error": null,
+                     *           "startedAt": "2026-12-12T10:10:01Z",
+                     *           "finishedAt": "2026-12-12T10:10:01Z"
+                     *         },
+                     *         {
+                     *           "nodeId": "urgent",
+                     *           "nodeType": "core.condition",
+                     *           "status": "succeeded",
+                     *           "output": {
+                     *             "result": true
+                     *           },
+                     *           "error": null,
+                     *           "startedAt": "2026-12-12T10:10:01Z",
+                     *           "finishedAt": "2026-12-12T10:10:01Z"
+                     *         },
+                     *         {
+                     *           "nodeId": "alert",
+                     *           "nodeType": "telegram.send_message",
+                     *           "status": "failed",
+                     *           "output": null,
+                     *           "error": "Telegram answered 403: bot was blocked by the user",
+                     *           "startedAt": "2026-12-12T10:10:02Z",
+                     *           "finishedAt": "2026-12-12T10:10:03Z"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Run"];
+                };
+            };
+            401: components["responses"]["Error"];
+            404: components["responses"]["Error"];
             default: components["responses"]["Error"];
         };
     };
