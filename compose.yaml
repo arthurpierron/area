@@ -47,6 +47,15 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-info}
       # Adresse du client web, utilisée dans les liens de confirmation envoyés par e-mail
       WEB_PUBLIC_URL: ${WEB_PUBLIC_URL:-http://localhost:8081}
+      # Base des adresses de retour OAuth2 déclarées chez les services
+      SERVER_PUBLIC_URL: ${SERVER_PUBLIC_URL:-http://localhost:8080}
+      # Applications OAuth2 ; un service dont les deux valeurs sont vides n'est pas proposé
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      GMAIL_CLIENT_ID: ${GMAIL_CLIENT_ID:-}
+      GMAIL_CLIENT_SECRET: ${GMAIL_CLIENT_SECRET:-}
+      NOTION_CLIENT_ID: ${NOTION_CLIENT_ID:-}
+      NOTION_CLIENT_SECRET: ${NOTION_CLIENT_SECRET:-}
       # Rôle applicatif area_app : il lit et écrit les données, sans droit sur le schéma
       DATABASE_URL: postgres://area_app:${DB_APP_PASSWORD:?DB_APP_PASSWORD manquante, copiez .env.example en .env}@db:5432/${POSTGRES_DB:?POSTGRES_DB manquante, copiez .env.example en .env}
     ports:

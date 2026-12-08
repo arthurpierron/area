@@ -16,6 +16,7 @@ const SCHEMA_V1 = [
   'email_confirmations',
   'hook_events',
   'identities',
+  'oauth_states',
   'run_steps',
   'runs',
   'sessions',

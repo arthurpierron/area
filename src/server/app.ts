@@ -20,6 +20,9 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
   const deps: Deps = {
     mailer: consoleMailer(),
     webPublicUrl: 'http://localhost:8081',
+    serverPublicUrl: 'http://localhost:8080',
+    oauthClients: {},
+    fetch: globalThis.fetch,
     ...options.deps,
   };
   await registerApi(app, deps);
