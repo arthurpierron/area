@@ -17,13 +17,13 @@ Le critère de choix : des services que l'équipe utilise déjà, dont l'accès 
 
 | # | Service | Accès | Réalisé par | Livré le | Tâche | Pourquoi ce service |
 |---|---|---|---|---|---|---|
-| 1 | **GitHub** | OAuth2 | Thomas | 09/12/2026 | M-B5 | Utilisé tous les jours par l'équipe ; API très documentée ; premier service, donc le plus sûr |
-| 2 | **Telegram** | Bot | Thomas | 14/12/2026 | M-B6 | REAction la plus simple pour le MVP ; notes vocales et photos pour AI-MULTIMODAL |
+| 1 | **GitHub** | OAuth2 | Thomas | 12/12/2026 | M-B5 | Utilisé tous les jours par l'équipe ; API très documentée ; premier service, donc le plus sûr |
+| 2 | **Telegram** | Bot | Thomas | 12/12/2026 (REAction), 16/12/2026 (Action) | M-B6, F-B7 | REAction la plus simple pour le MVP ; notes vocales et photos pour AI-MULTIMODAL |
 | 3 | **Gmail** | OAuth2 | Thomas | 28/12/2026 | F-B2 | L'e-mail d'un tiers se trie, peut contenir une injection, et appelle une réponse à approuver |
 | 4 | **Notion** | OAuth2 | Thomas | 05/01/2027 | F-B5 | Base de suivi partagée : garder une trace structurée de ce que les workflows ont traité |
 | 5 | **Discord** | Bot | Léo | 04/01/2027 | F-D5 | Canal d'équipe : prévenir tout le monde au bon endroit |
 
-Les cinq services se détectent par interrogation périodique : aucune adresse publique n'est nécessaire pour développer en local. Le choix entre interrogation et webhooks reste une décision d'architecture, prise le 07/12/2026 (M-T3).
+Les cinq services se détectent par interrogation périodique : aucune adresse publique n'est nécessaire pour développer en local. Le choix entre interrogation et webhooks reste une décision d'architecture, prise le 09/12/2026 (M-T3).
 
 ---
 
@@ -33,11 +33,11 @@ Onze composants planifiés, plus un en réserve. L'identifiant d'occurrence est 
 
 | Service | Type | Composant | Cas d'usage réel | Identifiant d'occurrence | Livré le |
 |---|---|---|---|---|---|
-| GitHub | Action | Nouvelle issue dans un dépôt | Être prévenu et réagir dès qu'un bug est signalé | Identifiant de l'issue | 09/12/2026 |
-| GitHub | REAction | Commenter une issue | Accuser réception sans intervention | — | 09/12/2026 |
-| GitHub | REAction | Créer une issue | Transformer un message ou une note vocale en ticket | — | 09/12/2026 |
-| Telegram | Action | Message reçu : texte, note vocale ou photo | Signaler un problème depuis le terrain, sans ouvrir d'outil | Identifiant de la mise à jour | 14/12/2026 |
-| Telegram | REAction | Envoyer un message | Être alerté sur son téléphone | — | 14/12/2026 |
+| GitHub | Action | Nouvelle issue dans un dépôt | Être prévenu et réagir dès qu'un bug est signalé | Identifiant de l'issue | 12/12/2026 |
+| GitHub | REAction | Commenter une issue | Accuser réception sans intervention | — | 12/12/2026 |
+| GitHub | REAction | Créer une issue | Transformer un message ou une note vocale en ticket | — | 12/12/2026 |
+| Telegram | Action | Message reçu : texte, note vocale ou photo | Signaler un problème depuis le terrain, sans ouvrir d'outil | Identifiant de la mise à jour | 16/12/2026 |
+| Telegram | REAction | Envoyer un message | Être alerté sur son téléphone | — | 12/12/2026 |
 | Gmail | Action | Nouvel e-mail reçu | Traiter les demandes clients dès leur arrivée | Identifiant du message | 28/12/2026 |
 | Gmail | REAction | Envoyer un e-mail | Répondre au client, après approbation | — | 28/12/2026 |
 | Discord | Action | Nouveau message dans un salon | Capturer une demande faite dans le salon de l'équipe | Identifiant du message | 04/01/2027 |
@@ -54,14 +54,14 @@ Chaque composant est déclaré par le serveur dans `about.json` et apparaît sur
 
 | # | Disponible le | AREA | À quoi elle sert | Vérifiée à |
 |---|---|---|---|---|
-| 1 | 09/12/2026 | Nouvelle issue GitHub → commentaire d'accusé de réception | Première AREA de bout en bout, sans client ouvert | I-2 |
-| 2 | 16/12/2026 | Nouvelle issue GitHub → **si** le titre contient « urgent » : message Telegram, puis commentaire ; **sinon** : commentaire seul | Workflow du MVP : un trigger, deux réactions, une condition | I-3 |
+| 1 | 12/12/2026 | Nouvelle issue GitHub → commentaire d'accusé de réception | Première AREA de bout en bout, sans client ouvert | I-2 |
+| 2 | 13/12/2026 | Nouvelle issue GitHub → **si** le titre contient « urgent » : message Telegram, puis commentaire ; **sinon** : commentaire seul | Workflow du MVP : un trigger, deux réactions, une condition ; démontré à la défense du 14/12/2026 | I-3 |
 | 3 | 28/12/2026 | Note vocale Telegram → transcription → issue GitHub | Signaler un bug à la voix (AI-MULTIMODAL) | I-5 |
 | 4 | 30/12/2026 | E-mail reçu → réponse préparée → approbation humaine → envoi de l'e-mail | Répondre vite sans envoyer de texte non relu (AI-REVIEW) | I-5 |
 | 5 | 05/01/2027 | Nouvelle issue GitHub → page de suivi Notion → message Discord | Suivre les bugs et prévenir l'équipe ; atteint les quotas | I-6 |
 | 6 | 06/01/2027 | E-mail client → retrait des données personnelles → classement par l'IA → **si** c'est un bug : issue GitHub, page Notion, message Discord, e-mail de réponse ; **sinon** : message Telegram | Workflow à quatre réactions de la démonstration finale (AI-GUARD, AI-NODE) | I-6 |
 
-Les AREA 3, 4 et 6 dépendent des décisions du 14/12/2026 (M-T5) : modalité retenue pour AI-MULTIMODAL, cas d'usage d'AI-NODE. Elles seront précisées à la révision du 21/12/2026.
+Les AREA 3, 4 et 6 dépendent des décisions du 14/12/2026 (M-T5) : modalité retenue pour AI-MULTIMODAL, cas d'usage d'AI-NODE. Elles seront précisées au point d'étape du 21/12/2026 (F-T0).
 
 ---
 
