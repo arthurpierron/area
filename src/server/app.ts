@@ -4,6 +4,7 @@ import type { LogLevel } from './core/config.js';
 import type { Deps } from './core/deps.js';
 import { loggerOptions, type LogStream } from './core/logger.js';
 import { consoleMailer } from './core/mailer.js';
+import { createDefaultRegistry } from './nodes/index.js';
 
 export interface AppOptions {
   logLevel?: LogLevel;
@@ -24,7 +25,13 @@ export async function buildApp(options: AppOptions = {}): Promise<FastifyInstanc
     oauthClients: {},
     fetch: globalThis.fetch,
     ...options.deps,
+    // Construit ici, sauf si un registre est fourni : un enregistrement invalide empêche le démarrage
+    nodes: options.deps?.nodes ?? createDefaultRegistry(),
   };
+  app.log.info(
+    { services: deps.nodes.services().length, nodes: deps.nodes.nodes().length },
+    'node registry loaded',
+  );
   await registerApi(app, deps);
   return app;
 }

@@ -8,6 +8,7 @@ import type { Deps } from '../core/deps.js';
 import { AppError } from '../core/errors.js';
 import { registerErrorHandlers } from './errors.js';
 import { createAuthHandlers } from './auth.js';
+import { createDiscoveryHandlers } from './discovery.js';
 import { createSecurityHandlers } from './security.js';
 import { createSubscriptionHandlers } from './subscriptions.js';
 import { systemHandlers } from './system.js';
@@ -19,6 +20,7 @@ export const SPEC_PATH = fileURLToPath(new URL('./openapi.yaml', import.meta.url
 function createServiceHandlers(deps: Deps) {
   return {
     ...systemHandlers,
+    ...createDiscoveryHandlers(deps),
     ...createAuthHandlers(deps),
     ...createSubscriptionHandlers(deps),
   };
