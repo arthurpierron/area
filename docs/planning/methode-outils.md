@@ -15,9 +15,9 @@
 ## 1. Les contraintes qui guident le choix
 
 - **Trois jours travaillés par semaine** : lundi, mardi, mercredi. Quatre jours sans travail séparent deux séries.
-- **Trois échéances fixées de l'extérieur** : défense du jalon Plan le 02/12/2026, jalon MVP le 21/12/2026, rendu final le 17/01/2027.
+- **Trois échéances fixées de l'extérieur** : défense du jalon Plan le 02/12/2026, défense du jalon MVP le 14/12/2026 à 11 h 15 (le 21/12/2026 jusqu'à la révision v1.7 du planning), rendu final le 17/01/2027.
 - **Quatre membres, un périmètre chacun**, et des tâches d'une journée au plus.
-- **84 jours-personne au total**, sans marge : le temps passé en réunion est pris sur la construction.
+- **84 jours-personne au total**, sans marge : le temps passé en réunion est pris sur la construction. Le week-end des 12 et 13/12/2026 y ajoute 8 jours-personne pour la défense MVP (révision v1.7).
 
 ---
 
@@ -96,7 +96,7 @@ Chaque tâche de PLANNING.md devient un élément du Project, avec les mêmes in
 | Se branche sur | Les tâches auxquelles elle se raccorde au point d'intégration |
 | Terminée quand | Le critère observable |
 
-Le fichier [taches.tsv](taches.tsv) contient les 85 tâches du planning avec ces colonnes. Elles ont été importées le 01/12/2026 : une issue par tâche, ajoutée au Project, avec son responsable assigné et son jalon GitHub (Plan, MVP ou Final).
+Le fichier [taches.tsv](taches.tsv) contient les 94 tâches du planning avec ces colonnes. Les 85 premières ont été importées le 01/12/2026 : une issue par tâche, ajoutée au Project, avec son responsable assigné et son jalon GitHub (Plan, MVP ou Final). La révision v1.7 du 08/12/2026 ajoute M-T9, M-T10, M-T11, M-B9, M-C9, M-D9, M-A9, F-B7 et F-T0, et change les dates des tâches MVP : le Project est à réaligner sur ce fichier (M-T9).
 
 ### Issues et Project
 

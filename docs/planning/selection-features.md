@@ -7,7 +7,7 @@
 |---|---|
 | **Statut** | Sélection et attribution des rôles **validées par l'équipe le 30/11/2026** |
 | **Justification d'apprentissage** | Relue et validée par chaque membre ([section 4](#4-justification-dapprentissage)) |
-| **Révision possible** | Une seule fois, au jalon MVP du 21/12/2026. La sélection est ensuite gelée |
+| **Révision possible** | Une seule fois, au jalon MVP : décision le 13/12/2026, annoncée à la défense du 14/12/2026 à 11 h 15. La sélection est ensuite gelée |
 
 ---
 
@@ -135,5 +135,5 @@ Pourquoi c'est accepté :
 
 La sélection représente 2,5 fois le minimum exigé. Une feature dont un seul critère d'acceptation manque au rendu du 17/01/2027 ne rapporte aucun point, et le jalon final exige toutes les features retenues.
 
-- L'avancement est suivi critère par critère, les 14/12/2026 et 16/12/2026.
-- Le maintien ou la réduction de la sélection se décide le 21/12/2026, avec l'ordre de retrait proposé en [section 8.3 de PLANNING.md](../../ressources/PLANNING.md#83-décision-à-préparer-pour-le-21122026).
+- L'avancement est suivi critère par critère le 13/12/2026 (intégration I-3), puis le 21/12/2026.
+- Le maintien ou la réduction de la sélection se décide le 13/12/2026, avec l'ordre de retrait proposé en [section 8.3 de PLANNING.md](../../ressources/PLANNING.md#83-décision-à-prendre-le-13122026).

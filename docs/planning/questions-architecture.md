@@ -10,8 +10,8 @@
 
 | Membre | Rôle | Question | Tranchée le |
 |---|---|---|---|
-| Gabin | A — Moteur de workflows | Comment représenter et exécuter un workflow pour qu'un nouveau type de nœud s'ajoute sans modifier le moteur ? | 07/12/2026 |
-| Thomas | B — Authentification, services et hooks | Comment identifier, planifier et persister les événements des hooks pour ne jamais traiter deux fois la même occurrence ? | 07/12/2026 |
+| Gabin | A — Moteur de workflows | Comment représenter et exécuter un workflow pour qu'un nouveau type de nœud s'ajoute sans modifier le moteur ? | 09/12/2026 |
+| Thomas | B — Authentification, services et hooks | Comment identifier, planifier et persister les événements des hooks pour ne jamais traiter deux fois la même occurrence ? | 09/12/2026 |
 | Arthur | C — Client web | Quelle forme donner au builder pour qu'il reste utilisable au clavier et au lecteur d'écran ? | 01/12/2026 |
 | Léo | D — Client mobile et plateforme | Comment produire l'APK depuis Docker Compose de façon reproductible, et comment découper le produit en conteneurs ? | 01/12/2026 |
 
@@ -45,7 +45,7 @@ Une question est retenue si plusieurs réponses plausibles existent, si un essai
 2. la reprise d'un run en pause après un redémarrage du serveur ;
 3. la validation : un workflow à six réactions est accepté, un workflow à deux conditions est refusé à la sauvegarde.
 
-**Calendrier.** Signature de l'interface le 01/12/2026 (M-T1), première implémentation le 02/12/2026 (M-A2), décision le 07/12/2026 (M-T3) dans l'ADR sur le moteur. Vérification finale le 22/12/2026 (F-D8) : un membre extérieur au rôle A ajoute un nœud en suivant `HOWTOCONTRIBUTE.md`.
+**Calendrier.** Signature de l'interface le 01/12/2026 (M-T1), première implémentation le 08/12/2026 (M-A2), décision le 09/12/2026 (M-T3) dans l'ADR sur le moteur (M-A8, le 13/12/2026). Vérification finale le 22/12/2026 (F-D8) : un membre extérieur au rôle A ajoute un nœud en suivant `HOWTOCONTRIBUTE.md`.
 
 ### Résultat de l'exploration du 01/12/2026
 
@@ -86,7 +86,7 @@ L'exploration M-A1 porte sur la persistance : elle éclaire la représentation, 
 
 Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du service.
 
-**Calendrier.** Décision le 07/12/2026 (M-T3) dans l'ADR sur les hooks, implémentation le 08/12/2026 (M-B4), tests avec occurrences rejouées le 06/01/2027 (F-B6).
+**Calendrier.** Décision le 09/12/2026 (M-T3), implémentation du 08/12/2026 au 09/12/2026 (M-B4), ADR sur les hooks le 13/12/2026, tests avec occurrences rejouées le 06/01/2027 (F-B6).
 
 ---
 
@@ -115,7 +115,7 @@ Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du servic
 3. un key path s'insère en le choisissant parmi les clés déclarées ;
 4. un audit automatisé ne remonte aucune erreur bloquante.
 
-**Calendrier.** Décision le 01/12/2026 (M-T1), builder réalisé du 08/12/2026 au 14/12/2026 (M-C4 à M-C6), audit intermédiaire le 15/12/2026 (M-C7), audit complet le 06/01/2027 (F-C6).
+**Calendrier.** Décision le 01/12/2026 (M-T1), builder réalisé du 09/12/2026 au 13/12/2026 (M-C4 à M-C6), audit intermédiaire le 15/12/2026 (M-C7), audit complet le 06/01/2027 (F-C6).
 
 ---
 
