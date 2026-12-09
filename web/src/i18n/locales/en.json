@@ -7,7 +7,11 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "register": "Sign up"
+    "register": "Sign up",
+    "workflows": "My workflows",
+    "services": "Services",
+    "login": "Sign in",
+    "logout": "Sign out"
   },
   "language": {
     "label": "Language"
@@ -15,7 +19,8 @@
   "home": {
     "title": "Automate your services",
     "intro": "AREA connects your services: when an Action happens, REActions run without you having to open the app.",
-    "cta": "Create an account"
+    "cta": "Create an account",
+    "ctaSignedIn": "See my workflows"
   },
   "about": {
     "title": "About this client",
@@ -59,6 +64,131 @@
     "NOT_IMPLEMENTED": "This feature is not available on the server yet.",
     "INTERNAL_ERROR": "Something went wrong on the server. Try again later.",
     "NETWORK_ERROR": "The server is not responding. Check your connection and try again.",
-    "UNKNOWN_ERROR": "Something unexpected happened. Try again."
+    "UNKNOWN_ERROR": "Something unexpected happened. Try again.",
+    "INVALID_TOKEN": "This link is no longer valid.",
+    "EMAIL_NOT_CONFIRMED": "Your address is not confirmed yet.",
+    "INVALID_WORKFLOW": "The server rejected this workflow. Fix the fields shown.",
+    "SUBSCRIPTION_REQUIRED": "This workflow uses a service you have not connected.",
+    "REAUTHORIZATION_REQUIRED": "Access to a service expired: connect it again.",
+    "SERVICE_UNAVAILABLE": "A service is temporarily unavailable. Try again later."
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "cancel": "Cancel"
+  },
+  "form": {
+    "summaryTitle": "There is a problem with the form"
+  },
+  "login": {
+    "title": "Sign in",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "noAccount": "No account yet?",
+    "createAccount": "Create an account",
+    "errors": {
+      "passwordRequired": "Enter your password.",
+      "wrongCredentials": "Incorrect email address or password.",
+      "notConfirmed": "Your address is not confirmed yet. Open the link sent by email, then sign in again."
+    }
+  },
+  "confirm": {
+    "title": "Email confirmation",
+    "pending": "Confirming…",
+    "confirmed": "The address {{email}} is confirmed. You can sign in.",
+    "signIn": "Sign in",
+    "registerAgain": "Create an account",
+    "errors": {
+      "INVALID_TOKEN": "This link is no longer valid: it was already used or expired after 24 hours.",
+      "MISSING_TOKEN": "This link is incomplete: open the whole link from the email."
+    }
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Connect the services your workflows use. The list comes from the server: a new service appears here without updating this application.",
+    "counts": "Actions: {{actions}} · REActions: {{reactions}}",
+    "state": {
+      "notConnected": "Not connected.",
+      "connected": "Connected.",
+      "reauthorize": "Access expired: connect this service again."
+    },
+    "auth": {
+      "bot": "No account to connect: the server acts with its own bot.",
+      "none": "No account to connect."
+    },
+    "connect": "Connect {{service}}",
+    "reconnect": "Reconnect {{service}}",
+    "disconnect": "Disconnect {{service}}",
+    "confirmDisconnect": "Confirm disconnecting {{service}}",
+    "connected": "{{service}} is connected.",
+    "disconnected": "{{service}} is disconnected. Workflows using it can no longer be enabled.",
+    "callbackErrors": {
+      "denied": "You refused access to {{service}}. Nothing was connected.",
+      "invalid_state": "Connecting {{service}} failed: the request had expired or was invalid. Try again.",
+      "exchange_failed": "Connecting {{service}} failed: the service did not confirm access. Try again.",
+      "unknown": "Connecting {{service}} failed. Try again."
+    },
+    "errors": {
+      "notConfigured": "{{service}} is not set up on this server: ask the administrator to add its OAuth2 application."
+    }
+  },
+  "workflows": {
+    "title": "My workflows",
+    "create": "Create a workflow",
+    "empty": "You have no workflow yet.",
+    "trigger": "Trigger:",
+    "neverRun": "Never run.",
+    "lastRun": "Last run: {{status}}, on {{date}}.",
+    "enabled": "Enable “{{name}}”",
+    "edit": "Edit “{{name}}”",
+    "delete": "Delete “{{name}}”",
+    "confirmDelete": "Confirm deleting “{{name}}”",
+    "enabledNow": "“{{name}}” is enabled.",
+    "disabledNow": "“{{name}}” is disabled.",
+    "deleted": "“{{name}}” is deleted, with its history.",
+    "saved": "“{{name}}” is saved.",
+    "goToServices": "Connect the required services"
+  },
+  "runs": {
+    "status": {
+      "pending": "pending",
+      "running": "running",
+      "succeeded": "succeeded",
+      "failed": "failed"
+    }
+  },
+  "builder": {
+    "title": "New workflow",
+    "editTitle": "Edit workflow",
+    "intro": "A workflow starts with an Action, the trigger, then runs its REActions in order.",
+    "name": "Workflow name",
+    "trigger": "Trigger",
+    "chooseAction": "Action that triggers the workflow",
+    "reactions": "REActions, in running order",
+    "noReaction": "No REAction yet.",
+    "reactionNumber": "REAction {{number}}",
+    "chooseReaction": "REAction to run",
+    "choose": "Choose…",
+    "addReaction": "Add a REAction",
+    "moveUp": "Move REAction {{number}} up",
+    "moveDown": "Move REAction {{number}} down",
+    "remove": "Remove REAction {{number}}",
+    "stepAdded": "REAction {{number}} added.",
+    "stepMoved": "REAction moved from position {{from}} to position {{to}}.",
+    "stepRemoved": "REAction {{number}} removed.",
+    "optional": "{{label}} (optional)",
+    "keyPathsHint": "Can reuse data from a previous step, for example {{example}}.",
+    "conditionKept": "This workflow has a condition. It is kept as is; editing it comes with the next version of the builder.",
+    "enable": "Enable the workflow when saving",
+    "save": "Save",
+    "saving": "Saving…",
+    "errors": {
+      "nameRequired": "Give the workflow a name.",
+      "triggerRequired": "Choose the Action that triggers the workflow.",
+      "typeRequired": "Choose a REAction or remove this step.",
+      "paramRequired": "Fill in “{{label}}”.",
+      "reactionRequired": "Add at least one REAction.",
+      "server": "Rejected by the server: {{message}}"
+    }
   }
 }

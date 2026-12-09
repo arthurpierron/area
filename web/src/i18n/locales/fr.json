@@ -7,7 +7,11 @@
   "nav": {
     "home": "Accueil",
     "about": "À propos",
-    "register": "Créer un compte"
+    "register": "Créer un compte",
+    "workflows": "Mes workflows",
+    "services": "Services",
+    "login": "Se connecter",
+    "logout": "Se déconnecter"
   },
   "language": {
     "label": "Langue"
@@ -15,7 +19,8 @@
   "home": {
     "title": "Automatisez vos services",
     "intro": "AREA relie vos services : quand une Action se produit, des REActions s'exécutent sans que vous ayez à ouvrir l'application.",
-    "cta": "Créer un compte"
+    "cta": "Créer un compte",
+    "ctaSignedIn": "Voir mes workflows"
   },
   "about": {
     "title": "À propos de ce client",
@@ -59,6 +64,131 @@
     "NOT_IMPLEMENTED": "Cette fonction n'est pas encore disponible sur le serveur.",
     "INTERNAL_ERROR": "Une erreur est survenue sur le serveur. Réessayez plus tard.",
     "NETWORK_ERROR": "Le serveur ne répond pas. Vérifiez votre connexion et réessayez.",
-    "UNKNOWN_ERROR": "Une erreur inattendue est survenue. Réessayez."
+    "UNKNOWN_ERROR": "Une erreur inattendue est survenue. Réessayez.",
+    "INVALID_TOKEN": "Ce lien n'est plus valide.",
+    "EMAIL_NOT_CONFIRMED": "Votre adresse n'est pas encore confirmée.",
+    "INVALID_WORKFLOW": "Le serveur a refusé ce workflow. Corrigez les champs signalés.",
+    "SUBSCRIPTION_REQUIRED": "Ce workflow utilise un service que vous n'avez pas connecté.",
+    "REAUTHORIZATION_REQUIRED": "L'accès à un service a expiré : reconnectez-le.",
+    "SERVICE_UNAVAILABLE": "Un service est momentanément indisponible. Réessayez plus tard."
+  },
+  "common": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "cancel": "Annuler"
+  },
+  "form": {
+    "summaryTitle": "Le formulaire contient des erreurs"
+  },
+  "login": {
+    "title": "Se connecter",
+    "submit": "Se connecter",
+    "submitting": "Connexion en cours…",
+    "noAccount": "Pas encore de compte ?",
+    "createAccount": "Créer un compte",
+    "errors": {
+      "passwordRequired": "Saisissez votre mot de passe.",
+      "wrongCredentials": "Adresse e-mail ou mot de passe incorrect.",
+      "notConfirmed": "Votre adresse n'est pas encore confirmée. Ouvrez le lien reçu par e-mail, puis reconnectez-vous."
+    }
+  },
+  "confirm": {
+    "title": "Confirmation de l'adresse",
+    "pending": "Confirmation en cours…",
+    "confirmed": "L'adresse {{email}} est confirmée. Vous pouvez vous connecter.",
+    "signIn": "Se connecter",
+    "registerAgain": "Créer un compte",
+    "errors": {
+      "INVALID_TOKEN": "Ce lien n'est plus valide : il a déjà servi ou a expiré, au bout de 24 heures.",
+      "MISSING_TOKEN": "Ce lien est incomplet : ouvrez le lien reçu par e-mail en entier."
+    }
+  },
+  "services": {
+    "title": "Services",
+    "intro": "Connectez les services que vos workflows utilisent. La liste vient du serveur : un nouveau service y apparaît sans mise à jour de cette application.",
+    "counts": "Actions : {{actions}} · REActions : {{reactions}}",
+    "state": {
+      "notConnected": "Non connecté.",
+      "connected": "Connecté.",
+      "reauthorize": "L'accès a expiré : reconnectez ce service."
+    },
+    "auth": {
+      "bot": "Aucun compte à connecter : le serveur agit avec son propre bot.",
+      "none": "Aucun compte à connecter."
+    },
+    "connect": "Connecter {{service}}",
+    "reconnect": "Reconnecter {{service}}",
+    "disconnect": "Déconnecter {{service}}",
+    "confirmDisconnect": "Confirmer la déconnexion de {{service}}",
+    "connected": "{{service}} est connecté.",
+    "disconnected": "{{service}} est déconnecté. Les workflows qui l'utilisent ne pourront plus s'activer.",
+    "callbackErrors": {
+      "denied": "Vous avez refusé l'accès à {{service}}. Rien n'a été connecté.",
+      "invalid_state": "La connexion à {{service}} a échoué : la demande était expirée ou invalide. Réessayez.",
+      "exchange_failed": "La connexion à {{service}} a échoué : le service n'a pas confirmé l'accès. Réessayez.",
+      "unknown": "La connexion à {{service}} a échoué. Réessayez."
+    },
+    "errors": {
+      "notConfigured": "{{service}} n'est pas configuré sur ce serveur : demandez à l'administrateur d'ajouter son application OAuth2."
+    }
+  },
+  "workflows": {
+    "title": "Mes workflows",
+    "create": "Créer un workflow",
+    "empty": "Vous n'avez encore aucun workflow.",
+    "trigger": "Déclencheur :",
+    "neverRun": "Jamais exécuté.",
+    "lastRun": "Dernière exécution : {{status}}, le {{date}}.",
+    "enabled": "Activer « {{name}} »",
+    "edit": "Modifier « {{name}} »",
+    "delete": "Supprimer « {{name}} »",
+    "confirmDelete": "Confirmer la suppression de « {{name}} »",
+    "enabledNow": "« {{name}} » est activé.",
+    "disabledNow": "« {{name}} » est désactivé.",
+    "deleted": "« {{name}} » est supprimé, avec son historique.",
+    "saved": "« {{name}} » est enregistré.",
+    "goToServices": "Connecter les services nécessaires"
+  },
+  "runs": {
+    "status": {
+      "pending": "en attente",
+      "running": "en cours",
+      "succeeded": "réussie",
+      "failed": "échouée"
+    }
+  },
+  "builder": {
+    "title": "Nouveau workflow",
+    "editTitle": "Modifier le workflow",
+    "intro": "Un workflow commence par une Action, le déclencheur, puis exécute ses REActions dans l'ordre.",
+    "name": "Nom du workflow",
+    "trigger": "Déclencheur",
+    "chooseAction": "Action qui déclenche le workflow",
+    "reactions": "REActions, dans l'ordre d'exécution",
+    "noReaction": "Aucune REAction pour l'instant.",
+    "reactionNumber": "REAction {{number}}",
+    "chooseReaction": "REAction à exécuter",
+    "choose": "Choisissez…",
+    "addReaction": "Ajouter une REAction",
+    "moveUp": "Monter la REAction {{number}}",
+    "moveDown": "Descendre la REAction {{number}}",
+    "remove": "Supprimer la REAction {{number}}",
+    "stepAdded": "REAction {{number}} ajoutée.",
+    "stepMoved": "REAction déplacée de la position {{from}} à la position {{to}}.",
+    "stepRemoved": "REAction {{number}} supprimée.",
+    "optional": "{{label}} (facultatif)",
+    "keyPathsHint": "Peut reprendre une donnée d'une étape précédente, par exemple {{example}}.",
+    "conditionKept": "Ce workflow contient une condition. Elle est conservée telle quelle ; son édition arrive avec la prochaine version du builder.",
+    "enable": "Activer le workflow à l'enregistrement",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "errors": {
+      "nameRequired": "Donnez un nom au workflow.",
+      "triggerRequired": "Choisissez l'Action qui déclenche le workflow.",
+      "typeRequired": "Choisissez une REAction ou supprimez cette étape.",
+      "paramRequired": "Renseignez « {{label}} ».",
+      "reactionRequired": "Ajoutez au moins une REAction.",
+      "server": "Refusé par le serveur : {{message}}"
+    }
   }
 }

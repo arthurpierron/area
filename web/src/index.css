@@ -150,6 +150,7 @@ button[aria-disabled='true'] {
   font-weight: 600;
 }
 
+input:not([type]),
 input[type='email'],
 input[type='password'],
 input[type='text'] {
@@ -228,4 +229,128 @@ input[aria-invalid='true'] {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* Signed-in account in the header. */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+a.button {
+  color: var(--accent);
+}
+
+button.danger {
+  border-color: var(--error);
+  background: var(--error);
+  color: #ffffff;
+}
+
+/* Cards: services and workflows. */
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 0.25rem 0;
+}
+
+.state {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Builder: one fieldset per node, in running order. */
+.builder {
+  max-width: 40rem;
+}
+
+.node {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+}
+
+.node legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+}
+
+.steps ol {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steps h2 {
+  font-size: 1.25rem;
+}
+
+select,
+textarea {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  width: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+input[type='number'] {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  width: 100%;
+}
+
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.note {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: #eff6ff;
 }
