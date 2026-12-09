@@ -147,7 +147,8 @@
     "disabledNow": "« {{name}} » est désactivé.",
     "deleted": "« {{name}} » est supprimé, avec son historique.",
     "saved": "« {{name}} » est enregistré.",
-    "goToServices": "Connecter les services nécessaires"
+    "goToServices": "Connecter les services nécessaires",
+    "history": "Historique de « {{name}} »"
   },
   "runs": {
     "status": {
@@ -155,7 +156,22 @@
       "running": "en cours",
       "succeeded": "réussie",
       "failed": "échouée"
-    }
+    },
+    "title": "Historique des exécutions",
+    "titleOf": "Historique de « {{name}} »",
+    "backToWorkflows": "Retour à mes workflows",
+    "empty": "Ce workflow ne s'est encore jamais exécuté.",
+    "caption": "Exécutions, de la plus récente à la plus ancienne",
+    "columns": {
+      "created": "Déclenchée le",
+      "status": "État",
+      "duration": "Durée",
+      "detail": "Détail"
+    },
+    "seconds_one": "{{count}} s",
+    "seconds_other": "{{count}} s",
+    "open": "Détail de l'exécution du {{date}}",
+    "more": "Afficher les exécutions plus anciennes"
   },
   "builder": {
     "title": "Nouveau workflow",
@@ -165,20 +181,16 @@
     "trigger": "Déclencheur",
     "chooseAction": "Action qui déclenche le workflow",
     "reactions": "REActions, dans l'ordre d'exécution",
-    "noReaction": "Aucune REAction pour l'instant.",
-    "reactionNumber": "REAction {{number}}",
     "chooseReaction": "REAction à exécuter",
     "choose": "Choisissez…",
-    "addReaction": "Ajouter une REAction",
-    "moveUp": "Monter la REAction {{number}}",
-    "moveDown": "Descendre la REAction {{number}}",
-    "remove": "Supprimer la REAction {{number}}",
-    "stepAdded": "REAction {{number}} ajoutée.",
-    "stepMoved": "REAction déplacée de la position {{from}} à la position {{to}}.",
-    "stepRemoved": "REAction {{number}} supprimée.",
+    "moveUp": "Monter la {{label}}",
+    "moveDown": "Descendre la {{label}}",
+    "remove": "Supprimer la {{label}}",
+    "stepAdded": "{{label}} ajoutée.",
+    "stepMoved": "REAction déplacée de la position {{from}} à la position {{to}}{{where}}.",
+    "stepRemoved": "{{label}} supprimée.",
     "optional": "{{label}} (facultatif)",
-    "keyPathsHint": "Peut reprendre une donnée d'une étape précédente, par exemple {{example}}.",
-    "conditionKept": "Ce workflow contient une condition. Elle est conservée telle quelle ; son édition arrive avec la prochaine version du builder.",
+    "keyPathsHint": "Peut reprendre une donnée d'une étape précédente : choisissez-la dans la liste ci-dessous.",
     "enable": "Activer le workflow à l'enregistrement",
     "save": "Enregistrer",
     "saving": "Enregistrement…",
@@ -188,7 +200,61 @@
       "typeRequired": "Choisissez une REAction ou supprimez cette étape.",
       "paramRequired": "Renseignez « {{label}} ».",
       "reactionRequired": "Ajoutez au moins une REAction.",
-      "server": "Refusé par le serveur : {{message}}"
+      "server": "Refusé par le serveur : {{message}}",
+      "unknownRef": "Donnée inconnue à cet endroit : {{refs}}. Choisissez-la dans la liste des données disponibles.",
+      "emptyBranches": "Ajoutez au moins une REAction dans l'une des deux branches de la condition."
+    },
+    "reactionsBeforeCondition": "REActions communes, avant la condition",
+    "item": {
+      "steps": "REAction {{number}}",
+      "then": "REAction {{number}} si vrai",
+      "else": "REAction {{number}} si faux"
+    },
+    "add": {
+      "steps": "Ajouter une REAction",
+      "then": "Ajouter une REAction si vrai",
+      "else": "Ajouter une REAction si faux"
+    },
+    "empty": {
+      "steps": "Aucune REAction commune pour l'instant.",
+      "then": "Aucune REAction si la condition est vraie.",
+      "else": "Aucune REAction si la condition est fausse."
+    },
+    "where": {
+      "then": " (si vrai)",
+      "else": " (si faux)"
+    },
+    "keyPaths": {
+      "label": "Insérer une donnée dans « {{field}} »",
+      "insert": "Insérer",
+      "none": "Aucune donnée disponible ici : les étapes précédentes n'en publient pas.",
+      "inserted": "{{ref}} inséré dans « {{field}} ».",
+      "insertInto": "Insérer dans « {{field}} »"
+    },
+    "condition": {
+      "title": "Condition",
+      "optionalTitle": "Condition (facultative)",
+      "hint": "Une condition sépare la suite du workflow en deux branches : ce qui s'exécute si elle est vraie, et ce qui s'exécute si elle est fausse. Elle vient après les REActions communes.",
+      "add": "Ajouter une condition",
+      "remove": "Supprimer la condition",
+      "confirmRemove": "Confirmer la suppression de la condition et de ses deux branches",
+      "then": "Si la condition est vraie",
+      "else": "Si la condition est fausse",
+      "added": "Condition ajoutée, avec deux branches vides.",
+      "removed": "Condition supprimée.",
+      "choose": "Type de condition"
     }
+  },
+  "run": {
+    "title": "Exécution",
+    "titleAt": "Exécution du {{date}}",
+    "backToHistory": "Retour à l'historique du workflow",
+    "started": "Démarrée le",
+    "finished": "Terminée le",
+    "steps": "Étapes, dans l'ordre d'exécution",
+    "noStep": "Aucune étape n'a encore été exécutée.",
+    "branchThen": "Condition vraie : la branche « si vrai » a été suivie.",
+    "branchElse": "Condition fausse : la branche « si faux » a été suivie.",
+    "error": "Cause de l'échec :"
   }
 }

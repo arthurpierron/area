@@ -60,7 +60,7 @@ export function RegisterPage() {
   // Bumped on every failed submit, so the summary takes focus again even if it was already shown.
   const [attempt, setAttempt] = useState(0)
 
-  const summaryRef = useRef<HTMLDivElement>(null)
+  const summaryRef = useRef<HTMLElement>(null)
   const successRef = useRef<HTMLHeadingElement>(null)
   const inputRefs = {
     email: useRef<HTMLInputElement>(null),
@@ -145,7 +145,7 @@ export function RegisterPage() {
       <p>{t('register.intro')}</p>
 
       {hasErrors && (
-        <div
+        <section
           ref={summaryRef}
           className="error-summary"
           tabIndex={-1}
@@ -167,7 +167,7 @@ export function RegisterPage() {
                 ),
             )}
           </ul>
-        </div>
+        </section>
       )}
 
       <form className="form" noValidate onSubmit={onSubmit}>

@@ -114,7 +114,30 @@ export const ABOUT: About = {
       ],
     },
   ],
-  logic: [],
+  logic: [
+    {
+      type: 'core.condition',
+      kind: 'condition',
+      name: { en: 'Condition', fr: 'Condition' },
+      description: { en: 'Continues on one branch or the other', fr: "Poursuit sur une branche ou l'autre" },
+      params: [
+        { key: 'left', type: 'string', required: true, keyPaths: true, label: { en: 'Value', fr: 'Valeur' } },
+        {
+          key: 'operator',
+          type: 'enum',
+          required: true,
+          keyPaths: false,
+          label: { en: 'Operator', fr: 'Opérateur' },
+          options: [
+            { value: 'contains', label: { en: 'contains', fr: 'contient' } },
+            { value: 'equals', label: { en: 'equals', fr: 'est égal à' } },
+          ],
+        },
+        { key: 'right', type: 'string', required: false, keyPaths: true, label: { en: 'Compared to', fr: 'Comparé à' } },
+      ],
+      publishes: [{ key: 'result', type: 'boolean', label: { en: 'Result', fr: 'Résultat' } }],
+    },
+  ],
 }
 
 export async function audit(container: HTMLElement): Promise<string[]> {

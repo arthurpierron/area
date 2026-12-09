@@ -354,3 +354,115 @@ textarea[aria-invalid='true'] {
   border-left: 4px solid var(--accent);
   background: #eff6ff;
 }
+
+/* Key path picker under a parameter that accepts references. */
+.param {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.keypath {
+  display: grid;
+  gap: 0.35rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--border);
+}
+
+.keypath label {
+  color: var(--muted);
+}
+
+.inline {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.inline select {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The two branches of the condition, indented under it. */
+.branch {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--accent);
+}
+
+.branch h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+/* Run history. Status colours keep 4.5:1 with their text; the status is always written, never colour only. */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+td.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+
+.badge-succeeded {
+  color: #166534; /* 7.1:1 on white */
+}
+
+.badge-failed {
+  color: var(--error);
+}
+
+.badge-pending,
+.badge-running {
+  color: var(--muted);
+}
+
+.facts,
+.output {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 1rem 0;
+}
+
+.facts div,
+.output div {
+  display: contents;
+}
+
+.facts dt,
+.output dt {
+  font-weight: 600;
+}
+
+.facts dd,
+.output dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
