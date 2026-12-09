@@ -117,7 +117,7 @@ Mesurer aussi le nombre d'appels d'API par heure, à comparer au quota du servic
 
 **Calendrier.** Décision le 01/12/2026 (M-T1), builder réalisé du 09/12/2026 au 13/12/2026 (M-C4 à M-C6), audit intermédiaire le 15/12/2026 (M-C7), audit complet le 06/01/2027 (F-C6).
 
-**État au 09/12/2026.** Forme retenue : **liste d'étapes**. Elle suit le modèle de l'[ADR-0002](../adr/0002-moteur-de-workflows.md) (une liste par branche) et le builder v1 (M-C4) la met en œuvre. Vérifié pour le trigger et les réactions : point 1 (workflow composé sans souris, dans le navigateur, avec le catalogue réel du serveur) et point 4 (audit axe-core sans violation, dans les tests). Reste à vérifier : les deux branches de la condition (M-C6, 13/12/2026), l'annonce au lecteur d'écran (point 2) et l'insertion d'un key path (point 3, M-C5). La décision sera ensuite écrite dans un ADR, avec le canvas et l'assistant comme alternatives rejetées.
+**État au 09/12/2026.** Forme retenue : **liste d'étapes**, une liste par branche, comme le modèle de l'[ADR-0002](../adr/0002-moteur-de-workflows.md). Le builder la met en œuvre en entier (M-C4 à M-C6). Vérifié : point 1, le workflow du MVP se compose sans souris, condition et deux branches comprises (constaté dans le navigateur et couvert par les tests) ; point 3, un key path s'insère en le choisissant parmi les clés publiées par les nœuds exécutés avant ; point 4, aucune violation axe-core sur le builder, contrastes compris ([audit intermédiaire](../accessibility/web-audit-intermediaire.md)). Reste à vérifier : point 2, l'annonce de l'ordre des nœuds et des deux branches par un lecteur d'écran. La décision sera ensuite écrite dans un ADR, avec le canvas et l'assistant comme alternatives rejetées.
 
 ---
 
