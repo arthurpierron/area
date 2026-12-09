@@ -155,6 +155,9 @@ export function WorkflowsPage() {
                     <Link to={`/workflows/${workflow.id}`} className="button">
                       {t('workflows.edit', { name: workflow.name })}
                     </Link>
+                    <Link to={`/workflows/${workflow.id}/runs`} className="button">
+                      {t('workflows.history', { name: workflow.name })}
+                    </Link>
                     {confirming !== workflow.id ? (
                       <button type="button" onClick={() => setConfirming(workflow.id)}>
                         {t('workflows.delete', { name: workflow.name })}
