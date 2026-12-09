@@ -18,7 +18,7 @@ export interface SummaryItem {
 // `attempt` changes, so keyboard and screen reader users hear what went wrong.
 export function ErrorSummary({ items, attempt }: { items: SummaryItem[]; attempt: number }) {
   const { t } = useTranslation()
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLElement>(null)
   const titleId = useId()
 
   useEffect(() => {
@@ -33,7 +33,8 @@ export function ErrorSummary({ items, attempt }: { items: SummaryItem[]; attempt
   }
 
   return (
-    <div ref={ref} className="error-summary" tabIndex={-1} aria-labelledby={titleId}>
+    // A named section is a region: aria-labelledby is supported there, and screen readers list it.
+    <section ref={ref} className="error-summary" tabIndex={-1} aria-labelledby={titleId}>
       <h2 id={titleId}>{t('form.summaryTitle')}</h2>
       <ul>
         {items.map((item) => (
@@ -48,7 +49,7 @@ export function ErrorSummary({ items, attempt }: { items: SummaryItem[]; attempt
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   )
 }
 

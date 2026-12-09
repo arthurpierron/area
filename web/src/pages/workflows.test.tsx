@@ -167,7 +167,7 @@ describe('builder v1 (M-C4)', () => {
       'GET /about.json': { status: 200, body: ABOUT },
       'POST /workflows': {
         status: 400,
-        body: { error: { code: 'INVALID_WORKFLOW', message: 'x', details: [{ path: 'steps[0].params.text', message: 'unknown key trigger.nope' }] } },
+        body: { error: { code: 'INVALID_WORKFLOW', message: 'x', details: [{ path: 'steps[0].params.chat', message: 'unknown chat' }] } },
       },
     })
     const user = userEvent.setup()
@@ -179,12 +179,12 @@ describe('builder v1 (M-C4)', () => {
     await user.click(screen.getByRole('button', { name: 'Ajouter une REAction' }))
     await user.selectOptions(screen.getByLabelText('REAction à exécuter'), 'telegram.send_message')
     await user.type(screen.getByLabelText('Identifiant de la conversation'), '42')
-    await user.type(screen.getByLabelText('Message'), '{{{{trigger.nope}}')
+    await user.type(screen.getByLabelText('Message'), 'Bonjour')
     await user.click(screen.getByRole('button', { name: 'Enregistrer' }))
 
-    const message = await screen.findByLabelText('Message')
-    expect(message).toHaveAttribute('aria-invalid', 'true')
-    expect(message).toHaveAccessibleDescription(/Refusé par le serveur : unknown key trigger.nope/)
+    const chat = await screen.findByLabelText('Identifiant de la conversation')
+    expect(chat).toHaveAttribute('aria-invalid', 'true')
+    expect(chat).toHaveAccessibleDescription(/Refusé par le serveur : unknown chat/)
   })
 
   it('reorders reactions with buttons and keeps focus on the moved one', async () => {
@@ -204,7 +204,7 @@ describe('builder v1 (M-C4)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('REAction déplacée de la position 1 à la position 2.')
   })
 
-  it('edits an existing workflow and keeps its condition', async () => {
+  it('edits an existing workflow, its condition included', async () => {
     const server = fakeServer({
       'GET /about.json': { status: 200, body: ABOUT },
       [`GET /workflows/${WORKFLOW_ID}`]: { status: 200, body: WORKFLOW },
@@ -216,14 +216,17 @@ describe('builder v1 (M-C4)', () => {
 
     const name = await screen.findByLabelText('Nom du workflow')
     expect(name).toHaveValue('Issues urgentes')
-    expect(screen.getByText(/Ce workflow contient une condition/)).toBeInTheDocument()
-    await user.clear(name)
-    await user.type(name, 'Issues')
+    expect(screen.getByLabelText('Comparé à (facultatif)')).toHaveValue('urgent')
+    const thenBranch = screen.getByRole('region', { name: 'Si la condition est vraie' })
+    expect(within(thenBranch).getByRole('group', { name: 'REAction 1 si vrai' })).toBeInTheDocument()
+
+    await user.clear(screen.getByLabelText('Comparé à (facultatif)'))
+    await user.type(screen.getByLabelText('Comparé à (facultatif)'), 'critique')
     await user.click(screen.getByRole('button', { name: 'Enregistrer' }))
 
     const body = server.find('PUT', `/workflows/${WORKFLOW_ID}`)[0].body as typeof WORKFLOW
-    expect(body.name).toBe('Issues')
-    expect(body.condition).toEqual(WORKFLOW.condition)
+    expect(body.condition.node.params).toEqual({ left: '{{trigger.title}}', operator: 'contains', right: 'critique' })
+    expect(body.condition.then).toEqual(WORKFLOW.condition.then)
     expect(body.steps).toEqual(WORKFLOW.steps)
   })
 

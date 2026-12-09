@@ -150,3 +150,19 @@ describe('accessibility audit (axe-core)', () => {
     expect(await audit(container)).toEqual([])
   })
 })
+
+describe('session validity is the server’s call', () => {
+  it('keeps a session whose expiresAt is in the past until the server refuses it', async () => {
+    fakeServer({
+      'POST /auth/login': { status: 200, body: { ...SESSION, expiresAt: '2019-08-24T14:15:22Z' } },
+      'GET /workflows': { status: 200, body: { workflows: [] } },
+      'GET /about.json': { status: 200, body: ABOUT },
+    })
+    const user = userEvent.setup()
+    renderAt('/login')
+
+    await signInWith(user)
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Mes workflows' })).toBeInTheDocument()
+  })
+})

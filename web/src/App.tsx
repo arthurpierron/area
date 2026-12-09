@@ -12,6 +12,8 @@ import { ConfirmPage } from './pages/ConfirmPage'
 import { HomePage } from './pages/HomePage'
 import { LoginPage } from './pages/LoginPage'
 import { RegisterPage } from './pages/RegisterPage'
+import { RunPage } from './pages/RunPage'
+import { RunsPage } from './pages/RunsPage'
 import { ServicesPage } from './pages/ServicesPage'
 import { WorkflowsPage } from './pages/WorkflowsPage'
 
@@ -94,6 +96,8 @@ export function App() {
           <Route path="/workflows" element={<RequireAuth><WorkflowsPage /></RequireAuth>} />
           <Route path="/workflows/new" element={<RequireAuth><BuilderPage /></RequireAuth>} />
           <Route path="/workflows/:workflowId" element={<RequireAuth><BuilderPage key="edit" /></RequireAuth>} />
+          <Route path="/workflows/:workflowId/runs" element={<RequireAuth><RunsPage /></RequireAuth>} />
+          <Route path="/runs/:runId" element={<RequireAuth><RunPage /></RequireAuth>} />
         </Routes>
       </main>
     </>

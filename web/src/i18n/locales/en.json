@@ -147,7 +147,8 @@
     "disabledNow": "“{{name}}” is disabled.",
     "deleted": "“{{name}}” is deleted, with its history.",
     "saved": "“{{name}}” is saved.",
-    "goToServices": "Connect the required services"
+    "goToServices": "Connect the required services",
+    "history": "History of “{{name}}”"
   },
   "runs": {
     "status": {
@@ -155,7 +156,22 @@
       "running": "running",
       "succeeded": "succeeded",
       "failed": "failed"
-    }
+    },
+    "title": "Run history",
+    "titleOf": "History of “{{name}}”",
+    "backToWorkflows": "Back to my workflows",
+    "empty": "This workflow has never run yet.",
+    "caption": "Runs, most recent first",
+    "columns": {
+      "created": "Triggered on",
+      "status": "Status",
+      "duration": "Duration",
+      "detail": "Detail"
+    },
+    "seconds_one": "{{count}} s",
+    "seconds_other": "{{count}} s",
+    "open": "Detail of the run of {{date}}",
+    "more": "Show older runs"
   },
   "builder": {
     "title": "New workflow",
@@ -165,20 +181,16 @@
     "trigger": "Trigger",
     "chooseAction": "Action that triggers the workflow",
     "reactions": "REActions, in running order",
-    "noReaction": "No REAction yet.",
-    "reactionNumber": "REAction {{number}}",
     "chooseReaction": "REAction to run",
     "choose": "Choose…",
-    "addReaction": "Add a REAction",
-    "moveUp": "Move REAction {{number}} up",
-    "moveDown": "Move REAction {{number}} down",
-    "remove": "Remove REAction {{number}}",
-    "stepAdded": "REAction {{number}} added.",
-    "stepMoved": "REAction moved from position {{from}} to position {{to}}.",
-    "stepRemoved": "REAction {{number}} removed.",
+    "moveUp": "Move {{label}} up",
+    "moveDown": "Move {{label}} down",
+    "remove": "Remove {{label}}",
+    "stepAdded": "{{label}} added.",
+    "stepMoved": "REAction moved from position {{from}} to position {{to}}{{where}}.",
+    "stepRemoved": "{{label}} removed.",
     "optional": "{{label}} (optional)",
-    "keyPathsHint": "Can reuse data from a previous step, for example {{example}}.",
-    "conditionKept": "This workflow has a condition. It is kept as is; editing it comes with the next version of the builder.",
+    "keyPathsHint": "Can reuse data from a previous step: choose it from the list below.",
     "enable": "Enable the workflow when saving",
     "save": "Save",
     "saving": "Saving…",
@@ -188,7 +200,61 @@
       "typeRequired": "Choose a REAction or remove this step.",
       "paramRequired": "Fill in “{{label}}”.",
       "reactionRequired": "Add at least one REAction.",
-      "server": "Rejected by the server: {{message}}"
+      "server": "Rejected by the server: {{message}}",
+      "unknownRef": "Unknown data at this place: {{refs}}. Choose it from the list of available data.",
+      "emptyBranches": "Add at least one REAction to one of the two branches of the condition."
+    },
+    "reactionsBeforeCondition": "Common REActions, before the condition",
+    "item": {
+      "steps": "REAction {{number}}",
+      "then": "REAction {{number}} if true",
+      "else": "REAction {{number}} if false"
+    },
+    "add": {
+      "steps": "Add a REAction",
+      "then": "Add a REAction if true",
+      "else": "Add a REAction if false"
+    },
+    "empty": {
+      "steps": "No common REAction yet.",
+      "then": "No REAction when the condition is true.",
+      "else": "No REAction when the condition is false."
+    },
+    "where": {
+      "then": " (if true)",
+      "else": " (if false)"
+    },
+    "keyPaths": {
+      "label": "Insert data into “{{field}}”",
+      "insert": "Insert",
+      "none": "No data available here: the previous steps publish none.",
+      "inserted": "{{ref}} inserted into “{{field}}”.",
+      "insertInto": "Insert into “{{field}}”"
+    },
+    "condition": {
+      "title": "Condition",
+      "optionalTitle": "Condition (optional)",
+      "hint": "A condition splits the rest of the workflow into two branches: what runs when it is true, and what runs when it is false. It comes after the common REActions.",
+      "add": "Add a condition",
+      "remove": "Remove the condition",
+      "confirmRemove": "Confirm removing the condition and both its branches",
+      "then": "If the condition is true",
+      "else": "If the condition is false",
+      "added": "Condition added, with two empty branches.",
+      "removed": "Condition removed.",
+      "choose": "Condition type"
     }
+  },
+  "run": {
+    "title": "Run",
+    "titleAt": "Run of {{date}}",
+    "backToHistory": "Back to the workflow history",
+    "started": "Started on",
+    "finished": "Finished on",
+    "steps": "Steps, in running order",
+    "noStep": "No step has run yet.",
+    "branchThen": "Condition true: the “if true” branch was followed.",
+    "branchElse": "Condition false: the “if false” branch was followed.",
+    "error": "Cause of the failure:"
   }
 }

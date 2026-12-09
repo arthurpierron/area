@@ -20,7 +20,10 @@ function read(): Session | null {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     const session = JSON.parse(raw) as Session
-    if (typeof session.token !== 'string' || Date.parse(session.expiresAt) <= Date.now()) {
+    // Only the shape is checked here. Whether the session is still valid is the server's call:
+    // an expired or revoked token gets a 401, which forgets it (src/api/client.ts). Judging
+    // `expiresAt` here would depend on the client's clock, and on mock data dated in the past.
+    if (typeof session.token !== 'string') {
       localStorage.removeItem(STORAGE_KEY)
       return null
     }
@@ -56,7 +59,6 @@ export function clearSession(): void {
 }
 
 export function currentSession(): Session | null {
-  if (memory && Date.parse(memory.expiresAt) <= Date.now()) memory = null
   return read() ?? memory
 }
 

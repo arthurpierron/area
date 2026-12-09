@@ -2,7 +2,7 @@
 
 Application cliente pure (React + TypeScript, Vite). Aucune logique métier : tout passe par l'API du serveur.
 
-État au 09/12/2026 : inscription, confirmation, connexion et session (M-C2), écrans des services (M-C3), liste des workflows et builder v1 (M-C4).
+État au 09/12/2026 : inscription, confirmation, connexion et session (M-C2), services (M-C3), liste des workflows et builder complet : étapes, key paths et condition à deux branches (M-C4 à M-C6), historique des runs (M-C7, en partie). Architecture : [`docs/architecture/web.md`](../docs/architecture/web.md). Audit : [`docs/accessibility/web-audit-intermediaire.md`](../docs/accessibility/web-audit-intermediaire.md).
 
 ## Commandes
 
@@ -41,6 +41,8 @@ Le build de l'image lance le linter et les tests : une erreur bloque l'image.
 | `/services` | Catalogue lu depuis `about.json`, abonnement OAuth2, désabonnement ; affiche le résultat du retour du service (`?service=…&status=…`) | Connecté |
 | `/workflows` | Liste, activation, désactivation, suppression | Connecté |
 | `/workflows/new`, `/workflows/:id` | Builder | Connecté |
+| `/workflows/:id/runs` | Historique des runs d'un workflow, 20 par page | Connecté |
+| `/runs/:id` | Détail d'un run : étapes, données publiées, branche prise, cause d'un échec | Connecté |
 
 ## Session
 
@@ -48,7 +50,12 @@ Le build de l'image lance le linter et les tests : une erreur bloque l'image.
 
 ## Builder
 
-Forme retenue : **une liste d'étapes**, dans l'ordre d'exécution (question d'architecture d'Arthur, voir `docs/planning/questions-architecture.md`). Le trigger puis chaque REAction sont un `fieldset`. Les champs de paramètres sont générés depuis `params` dans `about.json` (`string`, `text`, `integer`, `boolean`, `enum`). L'ordre se change avec des boutons Monter et Descendre, sans glisser-déposer : le focus suit l'étape déplacée et une zone `role="status"` annonce le changement. Les erreurs `INVALID_WORKFLOW` du serveur (`steps[1].params.body`) sont affichées sur le champ concerné. À venir : key paths choisis parmi les clés publiées (M-C5), condition à deux branches (M-C6) ; une condition existante est conservée telle quelle en attendant.
+Forme retenue : **une liste d'étapes**, dans l'ordre d'exécution (question d'architecture d'Arthur, voir `docs/planning/questions-architecture.md`) : le trigger, les REActions communes, puis au plus une condition et ses deux branches (« si vrai », « si faux »), chacune une liste. Chaque nœud est un `fieldset` dont les champs sont générés depuis `params` dans `about.json` (`string`, `text`, `integer`, `boolean`, `enum`).
+
+- **Ordre** : boutons Monter et Descendre, sans glisser-déposer ; le focus suit l'étape déplacée et une zone `role="status"` annonce le changement.
+- **Key paths** : sous chaque paramètre qui les accepte, une liste des clés publiées par les nœuds **exécutés avant** (dans une branche : le trigger, les étapes communes, la condition, puis les étapes précédentes de la branche). Le bouton « Insérer » place `{{noeud.cle}}` à la position du curseur. Une référence inconnue est refusée avant l'envoi.
+- **Identifiants** : `trigger`, `condition` et `step_N`, attribués une fois et jamais réutilisés, pour qu'une référence reste juste quand l'ordre change.
+- **Erreurs du serveur** : les chemins d'`INVALID_WORKFLOW` (`steps[1].params.body`, `condition.then[0].type`, `condition.else`…) sont affichés sur le champ concerné.
 
 ## Appels à l'API
 
