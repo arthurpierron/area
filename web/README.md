@@ -2,7 +2,7 @@
 
 Application cliente pure (React + TypeScript, Vite). Aucune logique métier : tout passe par l'API du serveur.
 
-État au 03/12/2026 : exploration de code (M-C1), puis écran d'inscription branché sur le contrat (M-C2, en partie : la connexion et la confirmation attendent leurs endpoints dans le contrat).
+État au 09/12/2026 : inscription, confirmation, connexion et session (M-C2), écrans des services (M-C3), liste des workflows et builder v1 (M-C4).
 
 ## Commandes
 
@@ -30,6 +30,25 @@ docker run --rm -p 8081:80 area-web   # http://localhost:8081
 ```
 
 Le build de l'image lance le linter et les tests : une erreur bloque l'image.
+
+## Écrans
+
+| Adresse | Écran | Accès |
+|---|---|---|
+| `/register` | Inscription | Public |
+| `/confirm?token=…` | Confirmation de l'adresse, ouverte depuis l'e-mail ; le jeton n'est envoyé qu'une fois | Public |
+| `/login?next=…` | Connexion, puis retour à la page demandée | Public |
+| `/services` | Catalogue lu depuis `about.json`, abonnement OAuth2, désabonnement ; affiche le résultat du retour du service (`?service=…&status=…`) | Connecté |
+| `/workflows` | Liste, activation, désactivation, suppression | Connecté |
+| `/workflows/new`, `/workflows/:id` | Builder | Connecté |
+
+## Session
+
+`POST /auth/login` renvoie un jeton de session (7 jours). Le client le garde dans `localStorage`, pour qu'il survive à un rechargement, et l'envoie en `Authorization: Bearer` sur chaque appel (`src/api/client.ts`). Un 401 sur un appel authentifié efface la session et renvoie vers `/login`. Une connexion ou une déconnexion dans un autre onglet est suivie. Le risque XSS de ce stockage est limité par les règles ci-dessous : pas de `dangerouslySetInnerHTML`, pas de script tiers.
+
+## Builder
+
+Forme retenue : **une liste d'étapes**, dans l'ordre d'exécution (question d'architecture d'Arthur, voir `docs/planning/questions-architecture.md`). Le trigger puis chaque REAction sont un `fieldset`. Les champs de paramètres sont générés depuis `params` dans `about.json` (`string`, `text`, `integer`, `boolean`, `enum`). L'ordre se change avec des boutons Monter et Descendre, sans glisser-déposer : le focus suit l'étape déplacée et une zone `role="status"` annonce le changement. Les erreurs `INVALID_WORKFLOW` du serveur (`steps[1].params.body`) sont affichées sur le champ concerné. À venir : key paths choisis parmi les clés publiées (M-C5), condition à deux branches (M-C6) ; une condition existante est conservée telle quelle en attendant.
 
 ## Appels à l'API
 
